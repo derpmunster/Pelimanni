@@ -1,0 +1,102 @@
+PELIMANNI 0.2.0 - INSTALLING ON WINDOWS
+=======================================
+
+Pelimanni is freeware. There is no activation and no account, and it never
+goes online.
+
+The quick way is the installer, Pelimanni-0.2.0-Windows-Installer.exe, a
+download of its own beside this one. It finds your FL Studio, puts every part
+in its place and can take all of it away again.
+
+This folder is for doing it by hand. It holds three versions of Pelimanni:
+use the one you need.
+
+
+1) FL STUDIO NATIVE PLUGIN  (recommended in FL Studio)
+------------------------------------------------------
+Only the native version gets FL Studio's per-note slides, per-note pitch,
+pan, volume, release and Mod X / Mod Y from the piano roll.
+
+  1. Close FL Studio.
+  2. Copy the folder "FL Studio\Pelimanni" (it holds Pelimanni_x64.dll) into
+     FL Studio's generator folder, so that you end up with:
+
+       C:\Program Files\Image-Line\FL Studio <version>\Plugins\Fruity\Generators\Pelimanni\Pelimanni_x64.dll
+
+     Windows asks for permission because it is under Program Files.
+  3. Start FL Studio. Open Options > Manage plugins and press "Find installed
+     plugins" (Start scan). Pelimanni appears under Generators.
+     Tick its star to add it to your plugin database / favorites.
+  4. Add it to the Channel rack like any other instrument.
+
+  In the piano roll:
+    - Slide notes and per-note pitch bend only the note they belong to.
+    - Mod X (shown as "Mod X (brightness)") changes the note's brightness.
+    - Mod Y (shown as "Mod Y (pressure)") opens the note's filter and adds
+      vibrato, like aftertouch.
+    - Note pan, velocity and release velocity work per note. A slower
+      release velocity gives a longer release.
+  Forgeruns: the button "To piano roll" puts the phrase into this channel's
+  piano roll, at the start of the pattern.
+  Right-click any knob, box or switch for FL Studio's own menu: Edit events,
+  Create automation clip, Link to controller and so on.
+
+
+2) VST3  (any VST3 host)
+------------------------
+  Copy "VST3\Pelimanni.vst3" to  C:\Program Files\Common Files\VST3\
+  In FL Studio the VST3 works too, but FL gives VST plugins per-note velocity
+  only (no slides). Use the native version above in FL Studio.
+
+
+3) STANDALONE APP
+-----------------
+  "Standalone\Pelimanni.exe" runs on its own. Choose the audio output under
+  Options. No installation needed: it can live on a USB stick.
+
+  MIDI controllers are found by themselves, also when you plug one in later.
+  The line under "Keyboard" at the top shows them, and a click on it switches
+  each on or off. To move a control with a knob of yours, right-click the
+  control, choose "Link to controller" and move the knob.
+
+  You can play it from the computer keyboard, laid out like FL Studio's
+  typing keyboard:
+      Z S X D C V G B H N J M , L .     one octave from C (S D G H J are the black keys)
+      Q 2 W 3 E R 5 T 6 Y 7 U I 9 O 0 P the next octave
+      Page Up / Page Down               move both an octave up or down
+  Click the window once first if the keys do nothing.
+
+
+PRESETS, PACKS AND YOUR OWN SOUNDS
+----------------------------------
+  The Browser is the first page. It lists the factory presets from A to Z.
+  Narrow them down on the left (what it is, style, favorites, recent, your
+  own, packs), by character, by how they play, or type a word. Click one to
+  load it and hear it: Play on click, above the list, switches the hearing
+  off, and it is quiet while a song plays. The star marks a favorite; the
+  arrows beside the name of the preset walk the list as it is filtered.
+  Three small pictures beside a name say that the preset plays by itself:
+      bars            a trance gate
+      steps           a filter that moves in time with the song
+      joined notes    a phrase of Forgeruns
+
+  Your own files live in  Documents\Pelimanni :
+      Presets\        your presets, one .preset file each (Save)
+      Packs\          expansion packs, one .jbank file each (Add a pack)
+      Favourites.txt  your stars
+  When you save, pick a category, genre and character from the menus or type
+  new ones of your own: they appear in the lists at once.
+  Save to a file and Load a file write and read a preset anywhere.
+  My presets as a pack writes all your presets into one .jbank file that
+  someone else can add with Add a pack.
+  Nothing is ever sent anywhere: these are plain files on your disk.
+
+
+WHAT IS NEW
+-----------
+  This is the first version. Everything is.
+
+
+Removing Pelimanni: delete the files you copied. Nothing else is installed.
+(What the installer put in goes away under Settings > Apps in Windows.)
+See LICENSE.txt for the license.
