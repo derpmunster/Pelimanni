@@ -88,23 +88,23 @@ def tango(style, name, number, rng, T):
 
 
 # ---- Blues: triplets, twelve bars, a call and its answer, sung twice and then resolved -----------------------------------------------------------------
-# What a harp played in the key of its drawn notes can do, and nothing else: the fifth is drawn down to the b5 and the 4, the third to the b3 and the 2, the
+# What a harp played in the key of its drawn notes can do, and nothing else: the fifth is drawn down to the 4 in one curve, the third to the b3 and the 2, the
 # root to the b7 under it (a ~ and then b); the shake is the fifth with the b7 over it; the root on top is blown and stays where it is.
 HARP = dict(
-    calls=["r/3 5/2 b7/1 8/3 r/1 8/1 b7/1 | 5/2~ b5/1b~ 4/2b 3/1~ b3/1b~ 1/2w r/3", "1/2. 1/1. 3/1~ b3/1b~ 1/1 4/2 3/1 1/3 | 3/1~ b3/2b~ 1/6w r/3", "5/9b b5/1b~ 4/1b b3/1 | 3/1~ b3/2b~ 1/5w r/4", "5/6s b7/2 8/1 b7/2 5/1 | 5/1~ b5/1b~ 4/1b 3/1~ b3/1b~ 1/4 r/3",
-           "r/2 5/1~ b5/1b~ 4/1b b3/1 1/3 r/3 | r/2 5/1~ b5/1b~ 4/1b b3/1 1/4w r/2", "5/2b 5/1 5/2 5/1 b7/2 5/1 4/3 | 3/1~ b3/2b~ 1/6w r/3", "r/6 4/2 b5/1~ 5/3b | b7/2 5/1 5/1~ b5/1b~ 4/1b 1/3 r/3"],
-    answers=["r/6 8/2 b7/1 5/3 | b7/2 5/1 4/2 3/1~ b3/1b~ 1/2. r/3", "r/3 1/1 b3/1 4/1 5/3b 5/3 | 5/1~ b5/1b~ 4/1b 3/1~ b3/2b~ 1/3w r/3", "8/2. 8/1. r/3 8/2. 8/1. r/3 | b7/1~ 5/1~ 4/1 3/1~ b3/2b~ 1/3 r/3",
+    calls=["r/3 5/2 b7/1 8/3 r/1 8/1 b7/1 | 5/2~ 4/3b 3/1~ b3/1b 1/2w r/3", "1/2. 1/1. 3/1~ b3/1b 1/1 4/2 3/1 1/3 | 3/1~ b3/2b 1/6w r/3", "5/9b b5/1b~ 4/1b b3/1 | 3/1~ b3/2b 1/5w r/4", "5/6s b7/2 8/1 b7/2 5/1 | 5/1~ 4/2b 3/1~ b3/1b 1/4 r/3",
+           "r/2 5/1~ 4/2b b3/1 1/3 r/3 | r/2 5/1~ 4/2b b3/1 1/4w r/2", "5/2b 5/1 5/2 5/1 b7/2 5/1 4/3 | 3/1~ b3/2b 1/6w r/3", "r/6 4/2 b5/1~ 5/3b | b7/2 5/1 5/1~ 4/2b 1/3 r/3"],
+    answers=["r/6 8/2 b7/1 5/3 | b7/2 5/1 4/2 3/1~ b3/1b 1/2. r/3", "r/3 1/1 b3/1 4/1 5/3b 5/3 | 5/1~ 4/2b 3/1~ b3/2b 1/3w r/3", "8/2. 8/1. r/3 8/2. 8/1. r/3 | b7/1~ 5/1~ 4/1 3/1~ b3/2b 1/3 r/3",
              "r/3 3/2b 4/1 5/6w | 5/2 b7/1 5/6f r/3", "5/6s 4/1 3/1~ b3/1b 1/1 r/2 | 1/2 3/1b 1/6w r/3", "r/6 1/1~ -b7/1b~ -5/1 1/2 3/1b | 1/2. 1/1. r/3 1/3g r/3"],
-    turns=["9/2b 9/1 b7/2 5/1 9/3b b7/3 | 8/2 b7/1 5/2~ b5/1b~ 4/3b r/3", "5/3b 5/2 b7/1 8/2 b7/1 5/3 | 4/3 3/1~ b3/1b~ 1/1 1/3w r/3", "r/3 8/1 b7/1 5/1 b7/3 5/3 | 5/1~ b5/1b~ 4/1b 3/2~ b3/1b~ 1/3 r/3", "5/9s r/3 | 5/5~ b5/2b~ 4/2b r/3"],
-    home=["1/2 3/1b 1/2 1/1 5/3b b7/3 | 8/3 b7/1 5/1 3/1b 1/3. 5/3.", "8/1 b7/1 5/1 b7/1 5/1 4/1 5/1 4/1 3/1 1/3 | 3/1~ b3/1b~ 1/1 1/3w r/3 5/3.", "1/3. r/3 5/1~ b5/1b~ 4/1b 3/2~ b3/1b | 1/6w r/3 5/3."],
+    turns=["9/2b 9/1 b7/2 5/1 9/3b b7/3 | 8/2 b7/1 5/2~ 4/4b r/3", "5/3b 5/2 b7/1 8/2 b7/1 5/3 | 4/3 3/1~ b3/1b 1/1 1/3w r/3", "r/3 8/1 b7/1 5/1 b7/3 5/3 | 5/1~ 4/2b 3/2~ b3/1b 1/3 r/3", "5/9s r/3 | 5/5~ 4/4b r/3"],
+    home=["1/2 3/1b 1/2 1/1 5/3b b7/3 | 8/3 b7/1 5/1 3/1b 1/3. 5/3.", "8/1 b7/1 5/1 b7/1 5/1 4/1 5/1 4/1 3/1 1/3 | 3/1~ b3/1b 1/1 1/3w r/3 5/3.", "1/3. r/3 5/1~ 4/2b 3/2~ b3/1b | 1/6w r/3 5/3."],
     # a boogie and a shuffle: hands that never rest, runs in half triplets, shakes, the low draw as an engine under it
     busy=dict(
-        calls=["1/1. 1/1. 3/1b 5/1 6/1 b7/1 (8 b7 5)/1 6/1 5/1 3/1b 1/1. 1/1. | (4 5)/1 b7/1 5/1 5/1~ b5/1b~ 4/1b 3/1~ b3/1b~ 1/1 -b7/1 -5/1 1/1.", "(5 b7)/1 8/2 (b7 8)/1 b7/1 5/1 5/3s (b7 5)/1 4/1 3/1b | 1/2. 1/1. -5/1 -6/1 -b7/1 1/3w (1 2)/1 3/1b 4/1",
-               "5/5s (b7 5)/1 5/1~ b5/1b~ 4/1b (3 4)/1 3/1 1/1 | 1/1. 1/1. 3/1b 1/1. 1/1. 3/1b (4 5)/1 b7/1 8/1 b7/1 5/1 3/1", "8/1. 8/1. (b7 8)/1 b7/1 5/2 8/1. 8/1. (b7 8)/1 b7/1 5/2 | (5 b7 5)/1 4/1 3/1 3/1~ b3/1b~ 1/1 -b7/1 -5/1 -b7/1 1/3g"],
-        answers=["(8 9)/1 8/1 b7/1 (8 b7)/1 5/1 4/1 (5 4)/1 3/1 1/1 3/1b 1/2 | -5/1 -6/1 -b7/1 1/2. 1/1. 5/3s 5/1~ b5/1b~ 4/1b", "1/1 3/1b 5/1 6/1 b7/1 6/1 5/1 3/1b 5/1 (6 b7)/1 8/2 | (8 b7)/1 5/1 4/1 3/1~ b3/1b~ 1/1 1/1. 1/1. -5/1 1/3w",
-                 "9/2b (8 b7)/1 8/1 b7/1 5/1 9/2b (8 b7)/1 8/1 b7/1 5/1 | (4 b5)/1 5/2 (b7 5)/1 4/1 3/1b 1/3w -5/1 -b7/1 1/1", "5/3s 5/1~ b5/1b~ 4/1b 5/3s (4 3)/1 1/1 -b7/1 | 1/1. 1/1. (3 4)/1 5/1 b7/1 5/1 (4 3)/1 1/1 -b7/1 1/3g"],
-        turns=["9/2b 9/1 (8 9)/1 8/1 b7/1 9/2b b7/1 5/1 4/1 5/1 | 8/2 (b7 8)/1 b7/1 5/1 4/1 5/1~ b5/1b~ 4/1b 3/1~ b3/1b~ 1/1", "5/3s (b7 8)/1 9/1 8/1 b7/1 8/1 b7/1 5/3s | 4/1 (4 5)/1 b7/1 (8 b7)/1 5/1 4/1 3/1b 4/1 3/1 1/3w"],
-        home=["1/1 3/1b 5/1 (6 b7)/1 8/1 b7/1 (9 8)/1 b7/1 5/1 (b7 5)/1 4/1 3/1 | 3/1~ b3/1b~ 1/1 -b7/1 -5/1 -b7/1 1/3g 5/3.", "8/1 (b7 8)/1 5/1 b7/1 (5 b7)/1 4/1 5/1 (4 5)/1 3/1 4/1 (3 4)/1 1/1 | 3/1~ b3/1b~ 1/1 1/3w -5/1 -6/1 -b7/1 5/3."]),
+        calls=["1/1. 1/1. 3/1b 5/1 6/1 b7/1 (8 b7 5)/1 6/1 5/1 3/1b 1/1. 1/1. | (4 5)/1 b7/1 5/1 5/1~ 4/2b 3/1~ b3/1b 1/1 -b7/1 -5/1 1/1.", "(5 b7)/1 8/2 (b7 8)/1 b7/1 5/1 5/3s (b7 5)/1 4/1 3/1b | 1/2. 1/1. -5/1 -6/1 -b7/1 1/3w (1 2)/1 3/1b 4/1",
+               "5/5s (b7 5)/1 5/1~ 4/2b (3 4)/1 3/1 1/1 | 1/1. 1/1. 3/1b 1/1. 1/1. 3/1b (4 5)/1 b7/1 8/1 b7/1 5/1 3/1", "8/1. 8/1. (b7 8)/1 b7/1 5/2 8/1. 8/1. (b7 8)/1 b7/1 5/2 | (5 b7 5)/1 4/1 3/1 3/1~ b3/1b 1/1 -b7/1 -5/1 -b7/1 1/3g"],
+        answers=["(8 9)/1 8/1 b7/1 (8 b7)/1 5/1 4/1 (5 4)/1 3/1 1/1 3/1b 1/2 | -5/1 -6/1 -b7/1 1/2. 1/1. 5/3s 5/1~ 4/2b", "1/1 3/1b 5/1 6/1 b7/1 6/1 5/1 3/1b 5/1 (6 b7)/1 8/2 | (8 b7)/1 5/1 4/1 3/1~ b3/1b 1/1 1/1. 1/1. -5/1 1/3w",
+                 "9/2b (8 b7)/1 8/1 b7/1 5/1 9/2b (8 b7)/1 8/1 b7/1 5/1 | (4 b5)/1 5/2 (b7 5)/1 4/1 3/1b 1/3w -5/1 -b7/1 1/1", "5/3s 5/1~ 4/2b 5/3s (4 3)/1 1/1 -b7/1 | 1/1. 1/1. (3 4)/1 5/1 b7/1 5/1 (4 3)/1 1/1 -b7/1 1/3g"],
+        turns=["9/2b 9/1 (8 9)/1 8/1 b7/1 9/2b b7/1 5/1 4/1 5/1 | 8/2 (b7 8)/1 b7/1 5/1 4/1 5/1~ 4/2b 3/1~ b3/1b 1/1", "5/3s (b7 8)/1 9/1 8/1 b7/1 8/1 b7/1 5/3s | 4/1 (4 5)/1 b7/1 (8 b7)/1 5/1 4/1 3/1b 4/1 3/1 1/3w"],
+        home=["1/1 3/1b 5/1 (6 b7)/1 8/1 b7/1 (9 8)/1 b7/1 5/1 (b7 5)/1 4/1 3/1 | 3/1~ b3/1b 1/1 -b7/1 -5/1 -b7/1 1/3g 5/3.", "8/1 (b7 8)/1 5/1 b7/1 (5 b7)/1 4/1 5/1 (4 5)/1 3/1 4/1 (3 4)/1 1/1 | 3/1~ b3/1b 1/1 1/3w -5/1 -6/1 -b7/1 5/3."]),
     major=["I7 IV7 I7 I7 IV7 IV7 I7 I7 V7 IV7 I7 V7", "I7 I7 I7 I7 IV7 IV7 I7 I7 V7 IV7 I7 V7", "I7 IV7 I7 I7 IV7 IV7 I7 VI7 ii7 V7 I7 V7"], minor=["i7 iv7 i7 i7 iv7 iv7 i7 i7 bVI7 V7 i7 V7", "i7 i7 i7 i7 iv7 iv7 i7 i7 v7 iv7 i7 V7"],
     left=["0R2 2R.8 3T2 5T.8 6F2 8F.8 9T2 11T.8 3c1 9c1", "0R2.5 3c1 6F2.5 9c1", "0R2 3c.8 5c.8 6F2 9c.8 11c.8", "0R5 3c1.2 5c3 6F3 11c1"])
 
@@ -193,6 +193,42 @@ def sung(T, scale, lead, bar, unit, low, high, swell, rng, strong):
     return out, bars
 
 
+def breathe(kind, rows, bar, total):
+    """How loud each note is, beside the others: what a player does with the bellows and the breath. No dice here, so the notes stay what they are."""
+    lead, chords, basses = rows[0], rows[-2], rows[-1]
+    again = lambda row, by: [(t, d, n, min(.98, max(.22, v + by(i, t, d, n))), *more) for i, (t, d, n, v, *more) in enumerate(row)]
+    if kind == "blues":
+        # What is said comes in phrases: it leans on the notes it wants (long ones, the top, the one after a breath), swallows the ones on the way, and
+        # falls off at the end. The answer is softer than the call, the turn is the loudest place of the twelve bars.
+        order = sorted(range(len(lead)), key=lambda i: lead[i][0]); spoken = [[]]
+        for i in order:
+            if spoken[-1] and lead[i][0] - (lead[spoken[-1][-1]][0] + lead[spoken[-1][-1]][1]) >= 7: spoken.append([])
+            spoken[-1].append(i)
+        by = {}
+        for one in spoken:
+            top, first, last = max(lead[i][2] for i in one), lead[one[0]][0], lead[one[-1]][0]
+            for k, i in enumerate(one):
+                t, d, n = lead[i][:3]; x = (t - first) / max(1, last - first)
+                part = {0: .02, 1: -.05, 2: .04, 3: -.03, 4: .10, 5: 0}[min(5, t * 6 // total)]
+                by[i] = part + .10 * (1 - (2 * x - .9) ** 2) - .05 + (.09 if d >= 9 else -.13 if d <= 4 and t % 12 else 0) + (.05 if n == top else 0) + (.05 if k == 0 else 0) - (.10 if k == len(one) - 1 and d < 9 and len(one) > 2 else 0)
+        rows[0] = again(lead, lambda i, t, d, n: by[i])
+        rows[-2] = again(chords, lambda i, t, d, n: -.06 + .05 * (t % 48 >= 24)); rows[-1] = again(basses, lambda i, t, d, n: .03 if t % 24 == 0 else -.03)
+    if kind == "tango":
+        # The passion is in the hands that go along: every four bars begin nearly whispered and press on to the last one, one and three bite, two and four
+        # step back, and the drag into the next bar grows. The part that sings lies on softer ground than the one that marches.
+        def press(t, bites):
+            at, inside = (t // bar) % 4, t % bar
+            return (-.19, -.09, .03, .15)[at] + .06 * inside / bar + (bites if inside in (0, 24) else .05 if inside == 18 else .06 if inside >= 42 else -.05) + (.05 if t >= total * 3 // 4 else 0)
+        rows[-2] = again(chords, lambda i, t, d, n: press(t, .07)); rows[-1] = again(basses, lambda i, t, d, n: press(t, .10))
+        rows[0] = again(lead, lambda i, t, d, n: .5 * ((-.08, -.02, .04, .08)[(t // bar) % 4]))
+    if kind == "house":
+        # On top of a kick on every beat: what falls on the kick gives way to it, the offbeats push, the sixteenths between them are ghosts.
+        step = lambda t: {0: -.12, 1: -.16, 2: .12, 3: -.08}[t % 12 // 3]
+        rows[0] = again(lead, lambda i, t, d, n: .7 * step(t) + (.05 if d >= 12 else 0) + .04 * ((t // bar) % 4 == 3))
+        rows[-2] = again(chords, lambda i, t, d, n: step(t) + (.05 if t % 24 >= 12 else 0) + .02 * ((t // bar) % 4)); rows[-1] = again(basses, lambda i, t, d, n: .5 * step(t) + .03)
+    return rows
+
+
 def write(style, name, number, rng, mood, T):
     kind, unit, bar = style["licks"], style["unit"], style["bar"]
     book = rng.choice([q for q in style["books"] if mood in q.get("moods", T.MOODS)] or style["books"])
@@ -207,6 +243,7 @@ def write(style, name, number, rng, mood, T):
     if second: rows.append(T.seconds_voice(style, bars, chords, rng, unit, bar, writer, second))
     c, b = T.left_hand(left, chords, unit, bar)
     rows += [c, b]
+    rows = breathe(kind, rows, bar, total)
     rows = [[n for n in sorted(r) if n[0] < total] for r in rows]
     bpm = rng.randrange(style["bpm"][0], style["bpm"][1] + 1, 2)
     made = T.played(name, "Players", bpm, total // T.BAR, rows, struck=style.get("struck", (T.LEFT,)), life=style.get("life", 1.0), build=.06, breath=style.get("breath", 0), apart=style.get("apart", .007),

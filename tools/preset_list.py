@@ -29,7 +29,7 @@ add("Bayan", "Classical", "Noble", reeds("bayan"), [
 
 # ---- Harmonicas ----------------------------------------------------------------------------------------------------------------
 add("Harmonicas", "Blues", "Raw", reeds("harp"), [
-    ("Blues Harp", dict(reedHands=.4, reedVibrato=.3), "Ten holes and two hands around them."),
+    ("Blues Harp", dict(reedHands=.4, reedVibrato=.45), "Ten holes and two hands around them."),
     ("Amplified Harp", dict(reedHands=.15, reedAmp=.6, reedVibrato=.35), "Cupped around a microphone, into a small tube amplifier."),
 ])
 add("Harmonicas", "Jazz", "Sweet", reeds("chromatic"), [("Chromatic Harmonica", dict(reedVibrato=.35), "Every note of the scale, sweet and slow.")])

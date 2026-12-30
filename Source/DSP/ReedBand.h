@@ -155,7 +155,7 @@ public:
             {
                 only->held = false; only->slid = true; slurred = true;
                 // Slurred and bent: the mouth draws the same reed from the note before, up to a whole step.
-                if (const int from = only->note - note; drawn && from != 0 && std::abs (from) <= 2) { r.bendFrom = (float) from; r.bendFor = 0.05f; }
+                if (const int from = only->note - note; drawn && from != 0 && std::abs (from) <= 2) { r.bendFrom = (float) from; r.bendFor = want.choice == idBluesHarp ? clampf (0.3f * e.lasts, 0.06f, 0.2f) : 0.05f; }
                 // (and so does a slur of half a step on a blues harp, whatever the note is colored)
                 else if (from != 0 && std::abs (from) == 1 && want.choice == idBluesHarp && want.bends == (int) ReedBends::natural) { r.bendFrom = (float) from; r.bendFor = 0.05f; }
             }
@@ -208,6 +208,7 @@ public:
 private:
     static constexpr double kTogether = 0.035;
     static constexpr float  kGain = 0.085f;
+    static constexpr float  kHarpBright = 0.35f, kHarpOpens = 0.55f;
 
 #if defined (PELIMANNI_WORKED_OUT_REEDS)
     using Tongue = ReedTongue;                               // (only to compare the two: docs/REED_NOTES.md)
@@ -219,6 +220,7 @@ private:
     struct Note
     {
         NoteKey key = kInvalidNoteKey; bool on = false, held = false, left = false, slid = false; int note = 60, color = 0, rows = 0, row[kRows] {}, reedKey[kRows] {}; uint8_t in = 0;
+        float beats = 0.25f, uneven = 0.0f;                     // the tremolo of a harp: where it is, and how unsteady
         float velocity = 0.7f, own = 1.0f, share = 1.0f, pan = 0.0f, tuned[kRows] {}, level[kRows] {}, bright[kRows] {};
         NoteExpression expression; Read how; double began = -10.0, ended = 0.0; uint64_t age = 0; float blooms = 0.0f, leans = 0.0f;
         float volume = 1.0f, bend = 0.0f, ran = 0.0f, key0 = 0.0f, target = 0.0f, pressure = 0.0f, timbre = 0.5f, swell = 0.0f, vibrato = 1.0f, modBend = 0.0f, modGain = 1.0f, modBright = 0.0f, octaves = 0.0f, envelope = 0.0f, filterMix = 0.0f, gainL = 0.0f, gainR = 0.0f, loud = -100.0f, sways = 0.0f, offset = 0.0f, thin = 0.0f, thinState = 0.0f;
@@ -250,7 +252,7 @@ private:
                 case ReedFrill::grace: r.grace = harp && ! slides ? -2.0f : -1.0f; break;
                 case ReedFrill::trill: r.trill = slides ? 1.0f : harp ? 3.0f : 2.0f; break;
                 case ReedFrill::shake: r.shake = std::min (1.0f, much); break;
-                case ReedFrill::bend:  r.bendFrom = harp ? -0.72f * much * (1.0f + 0.25f * rng.nextBipolar()) : -0.45f * much; r.bendFor = harp ? 0.044f * (1.0f + 0.25f * rng.nextBipolar()) : 0.16f; break;
+                case ReedFrill::bend:  r.bendFrom = harp ? -0.72f * much * (1.0f + 0.25f * rng.nextBipolar()) : -0.45f * much; r.bendFor = harp ? 0.044f * (1.0f + 0.25f * rng.nextBipolar()) * (slides ? 1.0f : 1.0f + 2.2f * clampf ((e.lasts - 0.35f) / 0.8f, 0.0f, 1.0f)) : 0.16f; break;      // (into a long note a player slides at leisure)
                 case ReedFrill::fall:  r.fall = -1.0f * much; break;
                 case ReedFrill::wah:   r.wah = std::min (1.0f, much); break;
                 case ReedFrill::rough: r.rough = std::min (1.0f, much); break;
@@ -300,7 +302,7 @@ private:
         for (auto& t : n.reed) t.rest();
         n.key = key; n.on = n.held = true; n.left = left; n.slid = false; n.note = note; n.color = clampi (e.colour, 0, 15); n.velocity = velocity; n.share = share; n.expression = e; n.how = r; n.began = clock; n.blooms = r.swells > 0.0f ? 0.0f : rng.nextBipolar() + 0.6f; n.leans = rng.nextBipolar() - 0.2f; n.age = ++ages;
         n.volume = e.volume * e.part; n.bend = e.pitchBendSemis; n.pressure = e.pressure; n.timbre = e.timbre; n.swell = e.swell; n.vibrato = e.vibrato; n.modBend = 0.0f; n.modGain = 1.0f; n.modBright = 0.0f; n.octaves = 0.0f; n.envelope = 1.0f; n.filterMix = 0.0f;
-        n.gainL = n.gainR = 0.0f; n.loud = -100.0f; n.sways = 0.0f; n.offset = n.ran = n.key0 = n.target = 0.0f; n.step = 0; n.thin = n.thinState = 0.0f; for (auto& z : n.z) for (auto& v : z) v = 0.0f;
+        n.gainL = n.gainR = 0.0f; n.loud = -100.0f; n.sways = 0.0f; n.beats = 0.25f; n.uneven = 0.0f; n.offset = n.ran = n.key0 = n.target = 0.0f; n.step = 0; n.thin = n.thinState = 0.0f; for (auto& z : n.z) for (auto& v : z) v = 0.0f;
         n.pan = left ? -0.45f : clampf (0.25f + ((float) note - 72.0f) * 0.012f, 0.0f, 0.55f); if (I.oneBreath > 0.5f || ! hasLeft (I)) n.pan = clampf (((float) note - 72.0f) * 0.008f, -0.2f, 0.2f);
         n.in = rows.in; n.rows = 0;
         const int who = want.choice; const float spread = 2.0f * want.musette, tuner = 2.0f * want.tuning;
@@ -406,20 +408,20 @@ private:
             if (n.held && n.how.shortens > 0.0f && age > n.how.shortens) { n.held = false; n.ended = clock; }
             n.volume += (e.volume * e.part - n.volume) * near; n.bend += (e.pitchBendSemis - n.bend) * std::min (1.0f, 2.0f * near); n.pressure += (e.pressure - n.pressure) * near; n.timbre += (e.timbre - n.timbre) * near; n.swell += (e.swell - n.swell) * near; n.vibrato += (e.vibrato - n.vibrato) * near;
             // The air at this key: the hand's, and what the finger adds.
-            const float grown = clampf ((age - want.vibDelay) / 0.5f, 0.0f, 1.0f), deep = clampf (want.vibrato * n.vibrato * grown + 0.6f * n.pressure + (harp ? 0.8f * wheel : 0.0f), 0.0f, 1.3f), wave = std::sin (kTwoPi * vibPhase);
+            const float grown = harp ? smooth ((age - want.vibDelay * (1.0f + 0.35f * n.leans)) / 0.8f) * (1.0f + 0.5f * n.blooms * n.vibrato) : clampf ((age - want.vibDelay) / 0.5f, 0.0f, 1.0f), deep = clampf (want.vibrato * n.vibrato * grown + 0.6f * n.pressure + (harp ? 0.8f * wheel : 0.0f), 0.0f, 1.3f), wave = harp ? throat (n, age, deep, e.lasts) : std::sin (kTwoPi * vibPhase);
             const float shakes = n.how.shake > 0.0f ? 1.0f - 0.9f * n.how.shake * std::pow (0.5f + 0.5f * std::cos (kTwoPi * shakeAt), 3.0f) : 1.0f;
             const float swells = n.how.swells > 0.0f ? 0.35f + 0.65f * clampf (age / 0.35f, 0.0f, 1.0f) : 1.0f;
             // (A swell is written in dB of loudness: a reed gets about .7 dB louder for a pressure .6 dB higher.)
             const float accent = dbToGain (0.85f * n.swell + 0.6f * (n.how.louder + 9.0f * n.pressure + 12.0f * want.dynamics * (n.velocity - 0.63f) * 0.35f));
             // No breath stays where it began: a note blooms and gives way, or leans into its end.
             const float shape = harp || I.family == ReedFamily::melodica ? dbToGain (0.6f * life * (2.2f * n.blooms * std::exp (-age / 0.18f) + 2.4f * n.leans * std::min (1.0f, age / 0.7f))) : dbToGain (0.6f * life * 0.7f * n.leans * std::min (1.0f, age / 0.9f));
-            const float kpa = clampf (h.kpa * accent * shape * shakes * swells * (1.0f + h.hit) * (1.0f + 0.16f * deep * wave), 0.0f, 4.5f);
+            const float kpa = clampf (h.kpa * accent * shape * shakes * swells * (1.0f + h.hit) * (1.0f + (harp ? 0.42f : 0.16f) * deep * wave), 0.0f, 4.5f);
             // Its pitch: a bend is the finger's, the lips', or the pressure's own.
             float bend = n.bend, run = 0.0f; if (want.bends == (int) ReedBends::real) bend = realBend (I, n.note, bend); else if (want.bends == (int) ReedBends::natural) run = slideOn (I, n, bend);
             float goes = 0.0f;
             if (n.how.bendFrom != 0.0f) goes += n.how.bendFrom * (harp ? std::exp (-std::pow (age / n.how.bendFor, 1.6f)) : std::exp (-3.0f * age / n.how.bendFor));      // (185 slides of recorded harmonicas: .6 of a half step in 50 ms, most of it early)
             if (n.how.fall != 0.0f && n.held && e.lasts > 0.0f) goes += n.how.fall * clampf ((age - e.lasts + 0.22f) / 0.22f, 0.0f, 1.0f);
-            goes += 0.01f * deep * wave * (harp ? 6.0f : 3.0f); n.sways = goes;
+            goes += 0.01f * deep * wave * (harp ? 5.0f : 3.0f); n.sways = goes;
             float step = run;
             if (n.how.grace != 0.0f && age < 0.045f) step += n.how.grace;
             if (n.how.trill != 0.0f && age > 0.09f) step += std::fmod (age * (6.5f + 2.5f * want.frills), 1.0f) < 0.5f ? n.how.trill : 0.0f;
@@ -437,6 +439,7 @@ private:
                 ask.midi = key + n.tuned[i] + bend + goes + n.modBend + want.tune - 0.01f * sinks; ask.kpa = kpa; ask.open = open; ask.unrest = life; if (want.choice == idTransistor || want.choice == idTubeAccordion) ask.tab = electricTab (rowsOf (n));
                 const bool synthRow = want.choice == idSynthAccordion && n.row[i] != rowMiddle; if (synthRow) { ask.tab = 2.0f; ask.midi += 0.01f * sinks; ask.unrest = 0.15f * life; }      // (its module stands in tune whatever the bellows do)
                 ask.bright = n.bright[i] + 2.2f * (want.bright - 0.5f) + 1.2f * (n.timbre - 0.5f) + 0.35f * n.modBright - 0.45f * std::min (2.0f, bent);
+                if (want.choice == idBluesHarp) ask.bright += kHarpBright + kHarpOpens * clampf (std::log2 (std::max (0.1f, kpa)), -1.5f, 1.8f);          // (the harder it is blown, the more treble)
                 ask.gain = n.level[i] * kGain * n.share * rowGain (n, i);
                 const bool in = ((n.in >> n.row[i]) & 1) != 0; boxedHere = boxedHere || in;
                 #if defined (PELIMANNI_WORKED_OUT_REEDS)
@@ -527,6 +530,16 @@ private:
         A mouth draws a reed down as far as its hole lets it, and takes the next hole for more; whoever comes from below meets each reed bent and lets it rise.
         A finger cannot: a reed of an accordion sags by a third of a half step at most, so whatever is farther is a run over the keys, white ones on a piano
         keyboard and every one on buttons. A slide that comes to rest always rests on the note that was asked for. */
+    static float smooth (float x) noexcept { x = clampf (x, 0.0f, 1.0f); return x * x * (3.0f - 2.0f * x); }
+    /** The tremolo of a harp comes from the throat: it starts slowly, runs a little faster as the note goes on, never beats quite evenly, and it is
+        dips in the air more than a wave (recorded players: 4 to 8 a second, 1 to 4 dB of loudness, and only 3 to 9 cents of pitch). */
+    float throat (Note& n, float age, float deep, float) noexcept
+    {
+        if (deep <= 0.0f) { n.beats = 0.25f; return 0.0f; }
+        n.uneven += (0.9f * rng.nextBipolar() * std::sqrt (dt) * 3.0f) - n.uneven * dt * 3.0f;
+        n.beats += dt * want.vibRate * (0.86f + 0.24f * smooth (age / 2.2f) + 0.10f * n.blooms * 0.6f) * (1.0f + 0.16f * clampf (n.uneven, -1.5f, 1.5f)); n.beats -= std::floor (n.beats);
+        const float up = 0.5f + 0.5f * std::sin (kTwoPi * n.beats); return 2.0f * std::pow (up, 0.6f) - 1.2f;
+    }
     static float slideOn (const ReedInstrument& I, Note& n, float& bend) noexcept
     {
         const float asked = bend, moves = asked - n.target; n.target = asked;
@@ -535,9 +548,8 @@ private:
         {
             const float rel = asked - n.key0;
             if (rel > 0.15f) n.key0 = std::ceil (asked - 0.04f); else if (rel < -most - 0.04f) n.key0 = std::ceil (asked - 0.04f);
-            // (pitch follows the lips: it leans on each half step and is quick between them)
-            const float whole = std::floor (asked), x = asked - whole, leans = clampf (2.0f * std::abs (asked), 0.0f, 1.0f);
-            bend = std::min (0.15f, asked - 0.55f * leans * std::sin (kTwoPi * x) / kTwoPi - n.key0);
+            // (Pitch follows the lips, in one curve from one rest to the other: recorded players have no steps on the way. It leaned on every half step before, and sounded like a keyboard.)
+            bend = std::min (0.15f, asked - n.key0);
             return n.key0;
         }
         const bool resting = std::abs (moves) < 0.0004f; const float rel = asked - n.key0;
@@ -595,6 +607,11 @@ private:
         const float wave = wah > 0.0f ? wah * 0.5f * (0.5f + 0.5f * std::sin (kTwoPi * (vibPhase - 0.25f))) : 0.0f, open = clampf (want.hands - wave, 0.0f, 1.0f); handsNow += (open - handsNow) * (1.0f - std::exp (-dt / 0.015f));
         static constexpr float kCup[kBodyPoints] { 0.0f, 1.0f, 3.0f, 6.0f, 7.0f, 4.0f, -2.0f, -8.0f, -12.0f, -15.0f, -18.0f, -20.0f }; float curve[kBodyPoints]; const float shut = clampf (1.0f - 2.0f * handsNow, 0.0f, 1.0f), wide = clampf (2.0f * handsNow - 1.0f, 0.0f, 1.0f);
         for (int i = 0; i < kBodyPoints; ++i) curve[i] = shut * kCup[i] + wide * (i > 6 ? 1.2f : i < 4 ? -1.0f : 0.0f);
+        if (want.choice == idBluesHarp)      // (the harder it is blown, the more treble: 2 dB more at an even breath, 7 at a hard one, and less than it had when it is soft)
+        {
+            const float blown = clampf (std::log2 (std::max (0.1f, hand[0].kpa)), -1.2f, 1.6f), treble = 2.0f + (blown > 0.0f ? 3.4f : 2.6f) * blown;
+            for (int i = 6; i < kBodyPoints; ++i) curve[i] += (i == 6 ? 0.5f : 1.0f) * treble;
+        }
         cup.set (curve, block); cup.process (x[0], x[1], block);
     }
 

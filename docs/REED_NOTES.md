@@ -79,3 +79,12 @@ The owner heard a "granular hiss" and slides that "sound off". Measured on 160 h
 - Electronic ones slide as they are told. The mod wheel remains breath and vibrato.
 - A slur of half a step on a blues harp is drawn on one reed. A note in the lane Bend in that is slurred comes from the note before it, up to a whole step (before, it dipped under itself and came back).
 - FL Studio: `TNoteParams.Vol` is a float from 0 to 1, although the C++ header of the SDK says int; as a whole number every note arrived silent.
+
+## The blues harp beside recorded players (30 December 2026, after listening round 7)
+The owner: "still sounds very midi-liek", "a bit filtered, louder blows should bring more treble tones", "real players introduce more nuanced tremolo". Twelve recordings from Freesound were measured (`match.py`: a player's own notes, lengths and slides played on our harp, then the two compared band by band).
+- **Slides:** no recorded player has steps on the way. The leaning on every half step is gone; a line is one curve. A slur into a bent note takes up to .2 s, and a scoop into a long note is slower than one into a short one. The tunes draw the fifth down to the fourth in one go.
+- **Tremolo:** from the throat (`throat`), per note. 4 to 8 a second, a little faster as the note goes on, never even, 1 to 4 dB of loudness and only some cents of pitch.
+- **Tone:** against ours the players had 5 dB more at 1.5 to 2.2 kHz, 7 dB less at 450 Hz and 4 dB less from 3 to 5 kHz (medians of twelve). That is the instrument's `body` now; what is left is within 2.5 dB.
+- **Loud is bright:** from the softest to the hardest blow the treble rises by about 8 to 11 dB (before: 4 to 6). The recordings do not show it clearly; the owner's ear asked for it.
+- The start of a note was right already (players reach it in 15 to 45 ms).
+- `breathe` in `tools/tunes_licks.py` says how loud the notes of blues, tango and house are: phrases, the pressing on over four bars, and what gives way to a kick.
