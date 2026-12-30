@@ -44,3 +44,10 @@ TinySOL is one careful player in one studio: its notes are more alike than any o
 - Air between the overtones: 38 to 53 dB under the tone, the most in the lowest reeds.
 - Start, until 6 dB under full: 140 to 210 ms soft, 36 to 75 middle, 22 to 50 loud. In low reeds the high overtones come 50 to 100 ms later. Pelimanni is quicker when loud, for the fingers.
 - End: 10 dB down in 10 to 70 ms, then the room.
+
+## The other instruments (stage 5)
+- **Melodica**, against 37 recorded ones: its air was 8 dB too loud. With none added the straight judge finds 82 % and the forest 88 % (before: 91 and 95). More unrest (2.8) and more light at the top both made it worse.
+- **Accordion with a synth module**: its rows are two kinds. "Reeds" are the middle reeds as in the others; the "Synth" rows are the transistor accordion's waves, which do not sink with the bellows.
+- **Digital accordion**: the accordion's own waves with little unrest, clean on purpose.
+- **Jazz, diatonic, garmon** play the measured accordion reeds with their own rows, tuning and case. **Concertina, garmon, bass and chord harmonica**: hardly any free recordings were found, so they are built from their makers' layouts and from their relatives, not measured.
+- A swell in a phrase is given in dB of loudness. The reeds took it as pressure and came out a third too even (-9 dB was heard as -6): `ReedBand::render` makes up for it.

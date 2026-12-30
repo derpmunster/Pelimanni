@@ -319,6 +319,25 @@
     <Param id="reedRegister" value="1"/>
     <Param id="outputGain" value="-3.56"/>
   </PelimanniPreset>
+  <PelimanniPreset name="Chord Harmonica" category="Harmonicas" genre="Folk" character="Full" version="1"
+                   description="Whole chords on one breath.">
+    <Param id="reedOn" value="1"/>
+    <Param id="synthLevel" value="0"/>
+    <Param id="filterEnvAmt" value="0"/>
+    <Param id="granMix" value="0"/>
+    <Param id="ensMix" value="0"/>
+    <Param id="saturation" value="0"/>
+    <Param id="ampAttack" value="0.02"/>
+    <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
+    <Param id="reedWho" value="13"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="outputGain" value="-4.49"/>
+  </PelimanniPreset>
   <PelimanniPreset name="Melodica" category="Harmonicas" genre="Dub" character="Plain" version="1"
                    description="A keyboard that is blown.">
     <Param id="reedOn" value="1"/>
@@ -393,7 +412,7 @@
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="16"/>
     <Param id="reedRegister" value="1"/>
-    <Param id="outputGain" value="-3.06"/>
+    <Param id="outputGain" value="-2.53"/>
   </PelimanniPreset>
   <PelimanniPreset name="Digital Accordion" category="Electronic Accordions" genre="Dance" character="Clean" version="1"
                    description="The newest one, clean and even.">

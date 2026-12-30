@@ -387,7 +387,8 @@ private:
             const float grown = clampf ((age - want.vibDelay) / 0.5f, 0.0f, 1.0f), deep = clampf (want.vibrato * n.vibrato * grown + 0.6f * n.pressure + (harp ? 0.8f * wheel : 0.0f), 0.0f, 1.3f), wave = std::sin (kTwoPi * vibPhase);
             const float shakes = n.how.shake > 0.0f ? 1.0f - 0.9f * n.how.shake * std::pow (0.5f + 0.5f * std::cos (kTwoPi * shakeAt), 3.0f) : 1.0f;
             const float swells = n.how.swells > 0.0f ? 0.35f + 0.65f * clampf (age / 0.35f, 0.0f, 1.0f) : 1.0f;
-            const float accent = dbToGain (0.6f * (n.how.louder + n.swell + 9.0f * n.pressure + 12.0f * want.dynamics * (n.velocity - 0.63f) * 0.35f));
+            // (A swell is written in dB of loudness: a reed gets about .7 dB louder for a pressure .6 dB higher.)
+            const float accent = dbToGain (0.85f * n.swell + 0.6f * (n.how.louder + 9.0f * n.pressure + 12.0f * want.dynamics * (n.velocity - 0.63f) * 0.35f));
             // No breath stays where it began: a note blooms and gives way, or leans into its end.
             const float shape = harp || I.family == ReedFamily::melodica ? dbToGain (0.6f * life * (2.2f * n.blooms * std::exp (-age / 0.18f) + 2.4f * n.leans * std::min (1.0f, age / 0.7f))) : dbToGain (0.6f * life * 0.7f * n.leans * std::min (1.0f, age / 0.9f));
             const float kpa = clampf (h.kpa * accent * shape * shakes * swells * (1.0f + h.hit) * (1.0f + 0.16f * deep * wave), 0.0f, 4.5f);
@@ -411,13 +412,14 @@ private:
                 ReedAsked ask; const float key = (float) (n.note + kReedRowSemis[n.row[i]]) + n.offset;
                 const float sinks = nature.sinks * (0.7f + 0.5f * clampf ((60.0f - key) / 24.0f, -0.8f, 1.6f)) * (kpa - 1.0f);
                 ask.midi = key + n.tuned[i] + bend + goes + n.modBend + want.tune - 0.01f * sinks; ask.kpa = kpa; ask.open = open; ask.unrest = life; if (want.choice == idTransistor || want.choice == idTubeAccordion) ask.tab = electricTab (rowsOf (n));
+                const bool synthRow = want.choice == idSynthAccordion && n.row[i] != rowMiddle; if (synthRow) { ask.tab = 2.0f; ask.midi += 0.01f * sinks; ask.unrest = 0.15f * life; }      // (its module stands in tune whatever the bellows do)
                 ask.bright = n.bright[i] + 2.2f * (want.bright - 0.5f) + 1.2f * (n.timbre - 0.5f) + 0.35f * n.modBright;
                 ask.gain = n.level[i] * kGain * n.share * rowGain (n, i);
                 const bool in = ((n.in >> n.row[i]) & 1) != 0; boxedHere = boxedHere || in;
                 #if defined (PELIMANNI_WORKED_OUT_REEDS)
                 t.render (nature, ask, key, own[in ? 1 : 0], block);
 #else
-                t.render (nature, ask, key, reedSet (I, want.choice, n.row[i]), 0, own[in ? 1 : 0], block);
+                t.render (synthRow ? moduleNature : nature, ask, key, synthRow ? (int) ReedWaves::transistor : reedSet (I, want.choice, n.row[i]), 0, own[in ? 1 : 0], block);
 #endif
                 any = true;
             }
@@ -469,6 +471,7 @@ private:
         static constexpr int kSet[kReedRows] { 1, 0, 1, 2, 2, 0 }; return (kSet[row] + who) % 3;
     }
 
+    static constexpr ReedNature moduleNature = nature (0.0f, 0.007f, 0.0f, -80.0f);
     static int rowsOf (const Note& n) noexcept { int r = 0; for (int i = 0; i < n.rows; ++i) r |= 1 << n.row[i]; return r; }
     /** The tabs of an electric accordion: a single row is a flute, two rows are reedy, all of them something between. */
     static float electricTab (int rows) noexcept { using namespace reeds; return rows == rL || rows == rM || rows == rH ? 0.0f : rows == (rM | rS) ? 3.0f : rows == (rM | rH) ? 2.5f : rows == (rL | rM) ? 1.6f : 2.0f; }

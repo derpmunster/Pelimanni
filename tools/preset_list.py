@@ -35,6 +35,7 @@ add("Harmonicas", "Blues", "Raw", reeds("harp"), [
 add("Harmonicas", "Jazz", "Sweet", reeds("chromatic"), [("Chromatic Harmonica", dict(reedVibrato=.35), "Every note of the scale, sweet and slow.")])
 add("Harmonicas", "Folk", "Wide", reeds("tremolo"), [("Tremolo Harmonica", dict(), "Two reeds a note, a little apart.")])
 add("Harmonicas", "Folk", "Deep", reeds("bassharp"), [("Bass Harmonica", dict(), "Octaves at the bottom.")])
+add("Harmonicas", "Folk", "Full", reeds("chordharp"), [("Chord Harmonica", dict(), "Whole chords on one breath.")])
 add("Harmonicas", "Dub", "Plain", reeds("melodica"), [("Melodica", dict(), "A keyboard that is blown.")])
 
 # ---- Electronic accordions -----------------------------------------------------------------------------------------------------

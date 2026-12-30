@@ -89,6 +89,11 @@ namespace reeds
         { "All stops", rL | rM | rH, 0 },           { "Flute 16",  rL, 0 },           { "Flute 8",   rM, 0 },            { "Flute 4",   rH, 0 },
         { "Reedy 8",   rM | rS, 0 },                { "Full 16",   rL | rM, 0 },      { "Bright",    rM | rH, 0 } };
 
+    // Late 1970s: the middle row is reeds, the others are the synth module in the same case
+    inline constexpr ReedRegister module[] {
+        { "Reeds and synth", rL | rM | rH, 0 },     { "Reeds",     rM, 0 },           { "Synth 16",  rL, 0 },            { "Synth 8",   rS, 0 },
+        { "Synth 4",   rH, 0 },                     { "Synth full", rL | rS | rH, 0 }, { "Reeds and 16", rL | rM, 0 },   { "Reeds and 8", rM | rS, 0 } };
+
     // The left hand: the basses, or both reeds of a bandoneon
     inline constexpr ReedRegister bass[] { { "Full", rD | rL | rM | rH, 0 }, { "Soft", rL | rM, 0 }, { "Deep", rD | rL, 0 }, { "Tenor", rM | rH, 0 }, { "One reed", rL, 0 } };
     inline constexpr ReedRegister freeBass[] { { "Two reeds", rM | rH, 0 }, { "One reed", rM, 0 }, { "Full", rL | rM | rH, 0 } };
@@ -120,9 +125,9 @@ inline const ReedInstrument* reedInstruments() noexcept
         { "tremolo",   "Tremolo Harmonica",       ReedFamily::harmonica, 55, 96, PELIMANNI_REG (tremolo), 0,   0, 0, 0, nullptr, 26.0f, 1.0f, nature (4.0f, 0.026f, 1.5f, 7.0f), { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f } },
         { "bassharp",  "Bass Harmonica",          ReedFamily::harmonica, 28, 55, PELIMANNI_REG (octave), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, nature (4.0f, 0.036f, 1.5f, 7.0f), { 3.0f, 3.0f, 2.0f, 1.0f, 0.0f, -2.0f, -3.0f, -4.0f, -6.0f, -8.0f, -10.0f, -12.0f } },
         { "chordharp", "Chord Harmonica",         ReedFamily::harmonica, 43, 84, PELIMANNI_REG (octave), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, nature (4.0f, 0.028f, 1.6f, 11.0f), {} },
-        { "melodica",  "Melodica",                ReedFamily::melodica,  48, 96, PELIMANNI_REG (single), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, nature (8.0f, 0.024f, 1.4f, 5.0f), {} },
+        { "melodica",  "Melodica",                ReedFamily::melodica,  48, 96, PELIMANNI_REG (single), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, nature (8.0f, 0.024f, 1.4f, 0.0f), {} },
         { "tube",      "Tube Accordion",          ReedFamily::electric,  41, 96, PELIMANNI_REG (electric), 0,  28, 64, PELIMANNI_REG (bass), 8.0f, 0.0f, nature (0.0f, 0.006f, 0.0f, -80.0f), { 1.0f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f, -1.0f, -2.0f, -4.0f, -7.0f, -11.0f, -15.0f } },
-        { "module",    "Synth Module Accordion",  ReedFamily::electric,  41, 96, PELIMANNI_REG (electric), 0,  28, 64, PELIMANNI_REG (bass), 10.0f, 0.0f, nature (3.0f, 0.026f, 0.8f, 0.0f), {} },
+        { "module",    "Synth Module Accordion",  ReedFamily::electric,  41, 96, PELIMANNI_REG (module), 0,  28, 64, PELIMANNI_REG (bass), 10.0f, 0.0f, nature (3.0f, 0.026f, 0.8f, 0.0f), {} },
         { "digital",   "Digital Accordion",       ReedFamily::electric,  41, 96, PELIMANNI_REG (piano), 7,     28, 64, PELIMANNI_REG (bass), 15.0f, 0.0f, nature (3.0f, 0.022f, 0.25f, -12.0f), { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f } },
     };
 #undef PELIMANNI_REG
