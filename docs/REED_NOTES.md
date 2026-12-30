@@ -57,3 +57,11 @@ TinySOL is one careful player in one studio: its notes are more alike than any o
 - `reedWay` Endless: the bellows never turns, only breathes (one breath in about ten seconds, 1.4 dB either way).
 - One bellows is one pressure: a soft chord struck under a loud melody note comes out as loud as the melody, as on the real thing. Write melody and chords apart in time, or give the chords to the left hand or the synth.
 - With "Start from" at the reeds, the synth has to be about as loud as the reeds: Fog After the Reed has the reeds at 42 %.
+
+## Breath and slides of the harmonicas (after listening round 1)
+The owner heard a "granular hiss" and slides that "sound off". Measured on 160 held notes from 59 recordings, how much of an overtone's strength stands beside it:
+- 12 to 30 Hz away ours had 10 to 25 dB more than recorded ones: a pitch that trembled too fast. Now the breath leaves the pitch nearly still.
+- Between the overtones ours had 6 to 10 dB more from the seventh on, and noise up to 15 kHz: air that stood beside the tone. It is 17 dB down now, and in its place the breath roughens every overtone itself (`ReedNature::breath`, `kWind` in `ReedVoice.h`), least the first ones. All five bands now lie between the cleanest and the middle recording.
+- 185 slides in 46 recordings: .6 of a half step (a fifth of them .9), 50 ms from a tenth to nine tenths, half of the way done after a third of the time, 6 dB louder and brighter when the note arrives. Ours took 95 ms and changed its reed on the way. A reed bent by a mouth now stays the same reed, softer and darker.
+- The chromatic one's grace and trill are its button, half a step; the blues harp's trill is a shake with the next hole.
+- Clips: a slide written as a few points is a staircase. Write it every 4 ms.

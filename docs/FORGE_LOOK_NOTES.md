@@ -1,5 +1,12 @@
 # The look of the window: a brassworks at night, and two plain looks
 
+**Since 30 December 2026 Pelimanni has its own look, and where this file differs, these lines hold.** The owner: "Let's lose the fantasy theme here and go more for a folk music/Finnish iskelmä vibe", "The setting could be a traditional Finnish "Tanssilava" dance venue", "Make the fonts more contemporary as well, and stray away from GenAI often used fonts".
+- **Scene** is a tanssilava by a lake in the white night: boards in red ochre and white, a honey-colored floor, dark trusses, colored bulbs, birches; petrol boards at the front of the stage. All five rooms come from `tools/look/pavilion.py` (`PANELS` has the frames of the four other pages, which stand between the parts, clear of their words).
+- **Knobs** are drawn by the window (`Knob::paint`), dark with a thin metal ring and a pale pointer. The rooms have none.
+- **Letters:** Sofia Sans Semi Condensed in three weights, Familjen Grotesk Bold for the titles and the preset's name in the Scene. The name Pelimanni is an outline after Dela Gothic One.
+- **Colors:** petrol, red ochre, cream, warm yellow for what sounds or is on. Dark and Light have the same, flat.
+
+
 The layout and the controls are those of Jousimies 0.6.0. The surfaces are Pelimanni' own. The owner, 28 Dec 2026: "I want classic
 brassworks scenes to inspire the look", picked from three moods as "Night shift", with "Make the large knobs background a matte, darker
 brass to improve clarity", and then: "let's include dark and light mode variations for the look, that focus on accessibility and clarity".
