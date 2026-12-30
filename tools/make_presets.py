@@ -37,7 +37,8 @@ def fenv(amt, a, d, s, r=.6): return dict(filterEnvAmt=amt, fAttack=a, fDecay=d,
 
 ROOM, HALL, CHURCH, CLUB, STUDIO = room(.15, .5, 1.7), room(.22, .75, 2.6), room(.3, .92, 4.4, .5), room(.1, .35, 1.0, .5), room(.07, .3, .8)
 # Reeds alone: no synth, no effects, only the instrument and the room it stands in.
-ALONE = dict(reedOn=1, synthLevel=0, filterEnvAmt=0, granMix=0, ensMix=0, saturation=0, ampAttack=.02, ampRelease=.3)
+ALONE = dict(reedOn=1, synthLevel=0, filterEnvAmt=0, granMix=0, ensMix=0, saturation=0, ampAttack=.02, ampRelease=.3,
+             fxRvOn=1, fxRvMix=.12, fxRvSize=.34, fxRvDecay=.9, fxRvDamp=.5)
 # Reeds and synth on one bellows.
 BLEND = dict(reedOn=1, granMix=0, ensMix=.4, saturation=1, hybBreath=.7)
 SYNTH = dict(reedOn=0, granMix=0, saturation=1)

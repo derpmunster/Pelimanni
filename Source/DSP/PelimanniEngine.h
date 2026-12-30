@@ -43,6 +43,7 @@
 namespace pelimanni::dsp
 {
 
+static constexpr float kReedsBesideSynth = 1.6f;   // both levels at full: reeds and synth weigh about the same
 struct LayerParams
 {
     // Granular pad send
@@ -527,7 +528,7 @@ public:
             // ---- Layer levels -----------------------------------------------------
             const bool  reedsOn = targets.reeds.on;
             const float synthTarget = levelGain (L.synthLevel + globalMod[(size_t) ModDest::synthLevel]);
-            const float reedTarget  = reedsOn ? levelGain (L.reedLevel + globalMod[(size_t) ModDest::reedLevel]) : 0.0f;
+            const float reedTarget  = reedsOn ? kReedsBesideSynth * levelGain (L.reedLevel + globalMod[(size_t) ModDest::reedLevel]) : 0.0f;
             const float granTarget    = clampf (L.granularMix
                                                 + globalMod[(size_t) ModDest::granularMix], 0.0f, 0.4f);
             sSynth.setTarget (synthTarget);
@@ -848,7 +849,7 @@ private:
 
         if (snap)
         {
-            sReeds.reset (targets.reeds.on ? levelGain (L.reedLevel) : 0.0f);
+            sReeds.reset (targets.reeds.on ? kReedsBesideSynth * levelGain (L.reedLevel) : 0.0f);
             sSynth.reset (levelGain (L.synthLevel));
             sGranSend.reset (clampf (L.granularMix, 0.0f, 0.4f));
             ensemble.setParameters (targets.ensemble, true);

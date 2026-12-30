@@ -11,9 +11,14 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="0"/>
     <Param id="reedRegister" value="8"/>
-    <Param id="outputGain" value="-2.1"/>
+    <Param id="outputGain" value="-2.61"/>
   </PelimanniPreset>
   <PelimanniPreset name="Dance Night, Both Hands" category="Accordions" genre="Folk" character="Classic" version="1"
                    description="Melody on the right, bass notes and chords under middle C: one low key is a bass note, the octave above it a chord.">
@@ -25,11 +30,16 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="0"/>
     <Param id="reedRegister" value="8"/>
     <Param id="reedLeft" value="1"/>
     <Param id="reedSplit" value="60"/>
-    <Param id="outputGain" value="-2.1"/>
+    <Param id="outputGain" value="-2.61"/>
   </PelimanniPreset>
   <PelimanniPreset name="Clarinet Switch" category="Accordions" genre="Folk" character="Classic" version="1"
                    description="One middle row alone, round and plain.">
@@ -41,9 +51,14 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="0"/>
     <Param id="reedRegister" value="3"/>
-    <Param id="outputGain" value="0.43"/>
+    <Param id="outputGain" value="-4.17"/>
   </PelimanniPreset>
   <PelimanniPreset name="Paris Musette" category="Accordions" genre="Musette" character="Bright" version="1"
                    description="Three middle rows a little apart from each other, wide awake.">
@@ -55,8 +70,13 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="1"/>
-    <Param id="outputGain" value="0.92"/>
+    <Param id="outputGain" value="-4"/>
   </PelimanniPreset>
   <PelimanniPreset name="Midnight Chamber" category="Accordions" genre="Jazz" character="Warm" version="1"
                    description="Low and middle row from inside the tone chamber.">
@@ -68,10 +88,15 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="7"/>
     <Param id="reedBright" value="0.35"/>
     <Param id="reedRoom" value="0.3"/>
-    <Param id="outputGain" value="-2.32"/>
+    <Param id="outputGain" value="-6.51"/>
   </PelimanniPreset>
   <PelimanniPreset name="Swamp Porch" category="Accordions" genre="Folk" character="Raw" version="1"
                    description="A small diatonic box with all its stops out.">
@@ -83,9 +108,14 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="8"/>
     <Param id="reedBite" value="0.7"/>
-    <Param id="outputGain" value="0.38"/>
+    <Param id="outputGain" value="-6.11"/>
   </PelimanniPreset>
   <PelimanniPreset name="Harbor Concertina" category="Accordions" genre="Folk" character="Small" version="1"
                    description="Small, dry and close.">
@@ -97,8 +127,13 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="9"/>
-    <Param id="outputGain" value="1.05"/>
+    <Param id="outputGain" value="-4.06"/>
   </PelimanniPreset>
   <PelimanniPreset name="Village Garmon" category="Accordions" genre="Folk" character="Bright" version="1"
                    description="Two rows and quick fingers.">
@@ -110,8 +145,13 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="10"/>
-    <Param id="outputGain" value="-1.73"/>
+    <Param id="outputGain" value="-3.82"/>
   </PelimanniPreset>
   <PelimanniPreset name="Bandoneon" category="Bandoneon" genre="Tango" character="Dark" version="1"
                    description="Two reeds an octave apart, both hands on one bellows.">
@@ -123,9 +163,14 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="2"/>
     <Param id="reedBite" value="0.5"/>
-    <Param id="outputGain" value="5.33"/>
+    <Param id="outputGain" value="-1.11"/>
   </PelimanniPreset>
   <PelimanniPreset name="Concert Bayan" category="Bayan" genre="Concert" character="Noble" version="1"
                    description="Broad reeds without tremolo, down to the lowest E.">
@@ -137,8 +182,13 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="3"/>
-    <Param id="outputGain" value="0.39"/>
+    <Param id="outputGain" value="-4.36"/>
   </PelimanniPreset>
   <PelimanniPreset name="Bayan Organ Bass" category="Bayan" genre="Concert" character="Noble" version="1"
                    description="The low rows for slow chords.">
@@ -150,11 +200,16 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="3"/>
     <Param id="reedRegister" value="1"/>
     <Param id="reedLeft" value="2"/>
     <Param id="reedRoom" value="0.45"/>
-    <Param id="outputGain" value="-2.54"/>
+    <Param id="outputGain" value="-5.28"/>
   </PelimanniPreset>
   <PelimanniPreset name="Blues Harp" category="Harmonicas" genre="Blues" character="Raw" version="1"
                    description="Ten holes and two hands around them.">
@@ -166,10 +221,15 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="4"/>
     <Param id="reedHands" value="0.4"/>
     <Param id="reedVibrato" value="0.3"/>
-    <Param id="outputGain" value="-0.5"/>
+    <Param id="outputGain" value="-5.38"/>
   </PelimanniPreset>
   <PelimanniPreset name="Amplified Harp" category="Harmonicas" genre="Blues" character="Raw" version="1"
                    description="Cupped around a microphone, into a small tube amplifier.">
@@ -181,11 +241,16 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="4"/>
     <Param id="reedHands" value="0.15"/>
     <Param id="reedAmp" value="0.6"/>
     <Param id="reedVibrato" value="0.35"/>
-    <Param id="outputGain" value="-4.42"/>
+    <Param id="outputGain" value="-8.01"/>
   </PelimanniPreset>
   <PelimanniPreset name="Chromatic Harmonica" category="Harmonicas" genre="Jazz" character="Sweet" version="1"
                    description="Every note of the scale, sweet and slow.">
@@ -197,9 +262,14 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="5"/>
     <Param id="reedVibrato" value="0.35"/>
-    <Param id="outputGain" value="-0.88"/>
+    <Param id="outputGain" value="-2.49"/>
   </PelimanniPreset>
   <PelimanniPreset name="Tremolo Harmonica" category="Harmonicas" genre="Folk" character="Wide" version="1"
                    description="Two reeds a note, a little apart.">
@@ -211,8 +281,13 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="11"/>
-    <Param id="outputGain" value="0.42"/>
+    <Param id="outputGain" value="-4"/>
   </PelimanniPreset>
   <PelimanniPreset name="Bass Harmonica" category="Harmonicas" genre="Folk" character="Deep" version="1"
                    description="Octaves at the bottom.">
@@ -224,8 +299,13 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="12"/>
-    <Param id="outputGain" value="-1.04"/>
+    <Param id="outputGain" value="-4.74"/>
   </PelimanniPreset>
   <PelimanniPreset name="Melodica" category="Harmonicas" genre="Dub" character="Plain" version="1"
                    description="A keyboard that is blown.">
@@ -237,8 +317,13 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="14"/>
-    <Param id="outputGain" value="0.72"/>
+    <Param id="outputGain" value="-4.15"/>
   </PelimanniPreset>
   <PelimanniPreset name="Transistor Accordion" category="Electronic Accordions" genre="Dance" character="Electric" version="1"
                    description="Buzzing tabs of the 1960s.">
@@ -250,8 +335,13 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="6"/>
-    <Param id="outputGain" value="-0.85"/>
+    <Param id="outputGain" value="-3.3"/>
   </PelimanniPreset>
   <PelimanniPreset name="Tube Accordion" category="Electronic Accordions" genre="Dance" character="Electric" version="1"
                    description="The warm one with glowing glass inside.">
@@ -263,8 +353,13 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="15"/>
-    <Param id="outputGain" value="-0.05"/>
+    <Param id="outputGain" value="-4.8"/>
   </PelimanniPreset>
   <PelimanniPreset name="Accordion with a Module" category="Electronic Accordions" genre="Dance" character="Electric" version="1"
                    description="Late 1970s: reeds and a synth in one case.">
@@ -276,8 +371,13 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="16"/>
-    <Param id="outputGain" value="-1.2"/>
+    <Param id="outputGain" value="-3.77"/>
   </PelimanniPreset>
   <PelimanniPreset name="Digital Accordion" category="Electronic Accordions" genre="Dance" character="Clean" version="1"
                    description="The newest one, clean and even.">
@@ -289,8 +389,13 @@
     <Param id="saturation" value="0"/>
     <Param id="ampAttack" value="0.02"/>
     <Param id="ampRelease" value="0.3"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.12"/>
+    <Param id="fxRvSize" value="0.34"/>
+    <Param id="fxRvDecay" value="0.9"/>
+    <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="17"/>
-    <Param id="outputGain" value="-1.16"/>
+    <Param id="outputGain" value="-3.46"/>
   </PelimanniPreset>
   <PelimanniPreset name="Pavilion Pad" category="Synth Blends" genre="Cinematic" character="Wide" version="1"
                    description="Bayan and a slow string machine on one bellows.">
@@ -307,7 +412,7 @@
     <Param id="ampRelease" value="0.9"/>
     <Param id="fxRvOn" value="1"/>
     <Param id="fxRvMix" value="0.2"/>
-    <Param id="outputGain" value="-4.07"/>
+    <Param id="outputGain" value="-9.41"/>
   </PelimanniPreset>
   <PelimanniPreset name="Reed Stab" category="Synth Blends" genre="House" character="Hard" version="1"
                    description="An accordion and saws, short and hard.">
@@ -323,7 +428,7 @@
     <Param id="ampDecay" value="0.35"/>
     <Param id="ampSustain" value="0.4"/>
     <Param id="ampRelease" value="0.15"/>
-    <Param id="outputGain" value="-3.31"/>
+    <Param id="outputGain" value="-5.45"/>
   </PelimanniPreset>
   <PelimanniPreset name="Lake Strings" category="Synth Blends" genre="Synthwave" character="Soft" version="1"
                    description="The synth alone: a string machine by the water.">
@@ -375,7 +480,7 @@
     <Param id="cutoff" value="4200"/>
     <Param id="detune" value="10"/>
     <Param id="ampRelease" value="0.5"/>
-    <Param id="outputGain" value="-1.42"/>
+    <Param id="outputGain" value="-6.55"/>
   </PelimanniPreset>
   <PelimanniPreset name="Lake Procession" category="Synth Blends" genre="Trance" character="Moving" version="1"
                    description="Hold one key: a progression plays itself.">
@@ -392,6 +497,6 @@
     <Param id="detune" value="10"/>
     <Param id="ampAttack" value="0.15"/>
     <Param id="ampRelease" value="0.8"/>
-    <Param id="outputGain" value="-4.61"/>
+    <Param id="outputGain" value="-10.29"/>
   </PelimanniPreset>
 </PelimanniBank>

@@ -201,7 +201,7 @@ private:
     {
         NoteKey key = kInvalidNoteKey; bool on = false, held = false, left = false, slid = false; int note = 60, color = 0, rows = 0, row[kRows] {}; uint8_t in = 0;
         float velocity = 0.7f, own = 1.0f, share = 1.0f, pan = 0.0f, tuned[kRows] {}, level[kRows] {}, bright[kRows] {};
-        NoteExpression expression; Read how; double began = -10.0, ended = 0.0; uint64_t age = 0;
+        NoteExpression expression; Read how; double began = -10.0, ended = 0.0; uint64_t age = 0; float blooms = 0.0f, leans = 0.0f;
         float volume = 1.0f, bend = 0.0f, pressure = 0.0f, timbre = 0.5f, swell = 0.0f, vibrato = 1.0f, modBend = 0.0f, modGain = 1.0f, modBright = 0.0f, octaves = 0.0f, envelope = 0.0f, filterMix = 0.0f, gainL = 0.0f, gainR = 0.0f, loud = -100.0f, sways = 0.0f, offset = 0.0f, thin = 0.0f, thinState = 0.0f;
         int step = 0; float z[2][4] {};
         Tongue reed[kRows];
@@ -279,7 +279,7 @@ private:
     {
         Note& n = *freeNote(); const int side = left ? 1 : 0; const bool out = hand[side].opening;
         for (auto& t : n.reed) t.rest();
-        n.key = key; n.on = n.held = true; n.left = left; n.slid = false; n.note = note; n.color = clampi (e.colour, 0, 15); n.velocity = velocity; n.share = share; n.expression = e; n.how = r; n.began = clock; n.age = ++ages;
+        n.key = key; n.on = n.held = true; n.left = left; n.slid = false; n.note = note; n.color = clampi (e.colour, 0, 15); n.velocity = velocity; n.share = share; n.expression = e; n.how = r; n.began = clock; n.blooms = r.swells > 0.0f ? 0.0f : rng.nextBipolar() + 0.6f; n.leans = rng.nextBipolar() - 0.2f; n.age = ++ages;
         n.volume = e.volume * e.part; n.bend = e.pitchBendSemis; n.pressure = e.pressure; n.timbre = e.timbre; n.swell = e.swell; n.vibrato = e.vibrato; n.modBend = 0.0f; n.modGain = 1.0f; n.modBright = 0.0f; n.octaves = 0.0f; n.envelope = 1.0f; n.filterMix = 0.0f;
         n.gainL = n.gainR = 0.0f; n.loud = -100.0f; n.sways = 0.0f; n.offset = 0.0f; n.step = 0; n.thin = n.thinState = 0.0f; for (auto& z : n.z) for (auto& v : z) v = 0.0f;
         n.pan = left ? -0.45f : clampf (0.25f + ((float) note - 72.0f) * 0.012f, 0.0f, 0.55f); if (I.oneBreath > 0.5f || ! hasLeft (I)) n.pan = clampf (((float) note - 72.0f) * 0.008f, -0.2f, 0.2f);
@@ -362,13 +362,13 @@ private:
         const float near = 1.0f - std::exp (-dt / 0.012f), life = 2.0f * want.human;
         // ---- The air ------------------------------------------------------------
         const float swellDb = (breathUsed ? 30.0f * (breath - 0.7f) : 0.0f) + 14.0f * wheel * (harp ? 0.4f : 1.0f) + 24.0f * (want.bellows - 0.5f) + want.blow;
-        int sounding[2] {}; for (const auto& n : *notes) if (n.on && n.held) ++sounding[one ? 0 : n.left ? 1 : 0];
+        int sounding[2] {}, reeds[2] {}; for (const auto& n : *notes) if (n.on && n.held) { ++sounding[one ? 0 : n.left ? 1 : 0]; reeds[one ? 0 : n.left ? 1 : 0] += n.rows; }
         shakeAt += dt / std::max (0.03f, want.shakeSeconds); shakeAt -= std::floor (shakeAt);
         for (int s = 0; s < 2; ++s)
         {
             auto& h = hand[s]; h.sound = sounding[s]; h.sinceTurn += (double) dt; if (h.turn > -1.0f) h.turn -= dt;
             h.drift += (life * 0.12f * (rng.nextBipolar()) * std::sqrt (dt) * 3.0f) - h.drift * dt * 1.3f;
-            const float to = sounding[s] == 0 ? 0.6f * h.wants : h.wants * dbToGain (0.6f * swellDb) * (1.0f + h.drift) * (h.turn > 0.0f ? 0.25f : 1.0f);
+            const float to = sounding[s] == 0 ? 0.6f * h.wants : h.wants * dbToGain (0.6f * swellDb) * (1.0f + h.drift) / (1.0f + 0.025f * (float) std::max (0, reeds[s] - 4)) * (h.turn > 0.0f ? 0.25f : 1.0f);
             const float rises = sounding[s] == 0 ? 0.15f : h.turn > 0.0f ? 0.012f : want.strikes ? 0.006f : 0.055f - 0.03f * want.bite;
             h.kpa += (to - h.kpa) * (1.0f - std::exp (-dt / rises)); h.hit *= std::exp (-dt / 0.09f);
         }
@@ -388,7 +388,9 @@ private:
             const float shakes = n.how.shake > 0.0f ? 1.0f - 0.9f * n.how.shake * std::pow (0.5f + 0.5f * std::cos (kTwoPi * shakeAt), 3.0f) : 1.0f;
             const float swells = n.how.swells > 0.0f ? 0.35f + 0.65f * clampf (age / 0.35f, 0.0f, 1.0f) : 1.0f;
             const float accent = dbToGain (0.6f * (n.how.louder + n.swell + 9.0f * n.pressure + 12.0f * want.dynamics * (n.velocity - 0.63f) * 0.35f));
-            const float kpa = clampf (h.kpa * accent * shakes * swells * (1.0f + h.hit) * (1.0f + 0.16f * deep * wave), 0.0f, 4.5f);
+            // No breath stays where it began: a note blooms and gives way, or leans into its end.
+            const float shape = harp || I.family == ReedFamily::melodica ? dbToGain (0.6f * life * (2.2f * n.blooms * std::exp (-age / 0.18f) + 2.4f * n.leans * std::min (1.0f, age / 0.7f))) : dbToGain (0.6f * life * 0.7f * n.leans * std::min (1.0f, age / 0.9f));
+            const float kpa = clampf (h.kpa * accent * shape * shakes * swells * (1.0f + h.hit) * (1.0f + 0.16f * deep * wave), 0.0f, 4.5f);
             // Its pitch: a bend is the finger's, the lips', or the pressure's own.
             float bend = n.bend; if (want.bends == (int) ReedBends::real) bend = realBend (I, n.note, bend);
             float goes = 0.0f;
@@ -543,7 +545,7 @@ private:
         float y[kBlock];
         for (int i = 0; i < block; ++i)
         {
-            a += step; const float in = 0.5f * (x[0][i] + x[1][i]); ampLow += kl * (in - ampLow); const float drive = 4.0f + 46.0f * a * a, v = drive * (in - 0.6f * ampLow) + 0.18f * a;
+            a += step; const float in = 0.5f * (x[0][i] + x[1][i]); ampLow += kl * (in - ampLow); const float drive = 3.0f + 34.0f * a * a, v = drive * (in - 0.6f * ampLow) + 0.18f * a;
             const float bent = fastTanh (v) + 0.12f * fastTanh (2.5f * v); ampDc += 0.0008f * (bent - ampDc); ampHigh += kh * (bent - ampDc - ampHigh); y[i] = ampHigh * 0.30f * (1.0f - 0.45f * a);
         }
         static constexpr float kCab[kBodyPoints] { 1.0f, 2.0f, 2.0f, 0.0f, -1.0f, 1.0f, 3.0f, 4.0f, 2.0f, -6.0f, -16.0f, -24.0f }; cab.set (kCab, block); cab.process (y, nullptr, block);

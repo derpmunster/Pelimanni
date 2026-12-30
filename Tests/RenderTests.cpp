@@ -52,6 +52,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include <mutex>
 #include <thread>
 #include <atomic>
 #include <memory>
@@ -499,7 +500,9 @@ int main (int argc, char** argv)
     };
     if (section ("9", "Reeds: every instrument speaks on every key, in every register, soft and loud, at every rate, and stops"))
     {
+        std::vector<std::thread> rates; std::mutex told;       // each rate on a core of its own
         for (const double rate : { 44100.0, 48000.0, 96000.0 })
+        rates.emplace_back ([&, rate]
         {
             const auto e = std::make_unique<PelimanniEngine>(); e->prepare (rate); std::vector<float> L, R;
             int silent = 0, bad = 0, flat = 0, hangs = 0, keys = 0; std::string which;
@@ -521,8 +524,9 @@ int main (int argc, char** argv)
                         e->noteOff (1); L.clear(); R.clear(); render (*e, 1.2 * rate / kSampleRate, L, R); hangs += e->getReeds().countPlayers() != 0;
                     }
             }
-            check (silent + bad + flat + hangs == 0, std::to_string ((int) rate) + " Hz, " + std::to_string (keys) + " notes: " + std::to_string (silent) + " silent, " + std::to_string (bad) + " bad, " + std::to_string (flat) + " that do not follow the key, " + std::to_string (hangs) + " that hang " + which);
-        }
+            const std::lock_guard<std::mutex> lock (told); check (silent + bad + flat + hangs == 0, std::to_string ((int) rate) + " Hz, " + std::to_string (keys) + " notes: " + std::to_string (silent) + " silent, " + std::to_string (bad) + " bad, " + std::to_string (flat) + " that do not follow the key, " + std::to_string (hangs) + " that hang " + which);
+        });
+        for (auto& t : rates) t.join();
     }
     if (section ("9b", "Reeds: in tune"))
     {
@@ -547,7 +551,8 @@ int main (int argc, char** argv)
         render (*e, 0.4, L, R); check (e->getReeds().countNotes() == 4, "four keys are four notes"); check (centsOff (L, 9600, 9000, 60) > -30.0, "and the lowest is there");
         for (int i = 0; i < 4; ++i) e->noteOff (1 + i);
         render (*e, 1.5, L, R); check (e->getReeds().countPlayers() == 0 && dB (1.7, 1.9) < -85.0, "then there is silence (" + std::to_string (dB (1.7, 1.9)) + " dB)");
-        fresh (reedsOnly (idPianoAccordion)); e->noteOn (1, 60, 0.7f); e->noteOn (2, 72, 0.7f); render (*e, 0.2, L, R); e->setNotePitchBend (2, 2.0f); render (*e, 0.9, L, R);
+        auto free = reedsOnly (idPianoAccordion); free.reeds.musette = 0.0f;   // (tremolo reeds beside each other: the measure would jump from one to the next)
+        fresh (free); e->noteOn (1, 60, 0.7f); e->noteOn (2, 72, 0.7f); render (*e, 0.2, L, R); e->setNotePitchBend (2, 2.0f); render (*e, 0.9, L, R);
         const double low = centsOff (L, 24000, 16384, 60), high = centsOff (L, 24000, 16384, 74); check (std::abs (low) < 14.0 && std::abs (high) < 20.0, "Free: a bend moves its own note (" + std::to_string (high) + " cents from two semitones up) and leaves the other (" + std::to_string (low) + ")");
         auto real = reedsOnly (idPianoAccordion, 2); real.reeds.bends = 1; fresh (real); e->noteOn (1, 60, 0.7f); render (*e, 1.0, L, R); const double home = centsOff (L, 24000, 16384, 60); fresh (real); e->noteOn (1, 60, 0.7f); e->setNotePitchBend (1, -2.0f); render (*e, 1.0, L, R); const double down = centsOff (L, 24000, 16384, 60) - home;
         check (down < -8.0 && down > -45.0, "Real: an accordion bends down only as far as it can (" + std::to_string (down) + " cents)");
