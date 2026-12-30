@@ -24,6 +24,18 @@ Load, a C major chord on the full register (20 reeds): under 1.4 % of a core for
 | PhonosUPF and Pelimanni now | 93 | 93 |
 | TinySOL and Pelimanni now | 99 | 100 |
 
+After the notes learned to bloom and lean (f292572): PhonosUPF and Pelimanni 92 / 90.
+
+Harmonicas (two groups of players from Freesound, and the blues harp from key 59 up):
+
+| who | straight line | forest |
+| --- | --- | --- |
+| the two groups of players | 73 % | 74 % |
+| first group and Pelimanni | 90 | 88 |
+| second group and Pelimanni | 90 | 94 |
+
+The gap is wider than ten points. Tried and thrown out: more unrest (2.4 and 3.0 for 1.8), more air (18 dB for 13), another body; each made it 92 to 99. The players differ from each other in opposite directions (one group is calmer than Pelimanni, the other livelier), so no single figure closes it.
+
 TinySOL is one careful player in one studio: its notes are more alike than any other's, and a program knows it from everybody.
 
 ## What recorded reeds do (TinySOL)
