@@ -206,7 +206,6 @@ def write(style, name, number, rng, mood, T):
     rows = [notes]
     if second: rows.append(T.seconds_voice(style, bars, chords, rng, unit, bar, writer, second))
     c, b = T.left_hand(left, chords, unit, bar)
-    if style.get("bass_from"): b = [(t, d, n + 12 if n < style["bass_from"] else n, *more) for t, d, n, *more in b]
     rows += [c, b]
     rows = [[n for n in sorted(r) if n[0] < total] for r in rows]
     bpm = rng.randrange(style["bpm"][0], style["bpm"][1] + 1, 2)

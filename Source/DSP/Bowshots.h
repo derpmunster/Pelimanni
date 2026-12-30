@@ -186,6 +186,16 @@ inline int bowRootNote (int role, int pc)
 }
 /** The MIDI note: one that would fall off the piano (A0 to C8) in this key is played an octave nearer. */
 inline int bowOnPiano (int note) noexcept { while (note < 21) note += 12; while (note > 108) note -= 12; return note; }
+/** Where the left hand of a tune lies in every key: the basses from G2 to F#3, the chords from G3 up (kBassReeds and kChordReeds in ReedInstruments.h).
+    A note in the piano roll says only its pitch, and it is told from this which reeds it is for. */
+inline int bowSeat (int note, int role, uint8_t colour) noexcept
+{
+    if (! bowInParts (role)) return note;
+    const BowPart part = bowPartOf (colour);
+    if (part == BowPart::chords) while (note < 55) note += 12;
+    if (part == BowPart::bass) return 43 + ((note - 43) % 12 + 12) % 12;
+    return note;
+}
 // The scale a phrase plays in: as written, or the player's, or as written turned major or minor to fit a held chord.
 // A minor phrase over a major chord becomes Mixolydian and a major one over a minor chord Dorian: the chords keep their place.
 inline int bowScaleFor (const BowSettings& s, int written, int chordMinor /* -1 none, 0 major, 1 minor */)
@@ -666,7 +676,7 @@ private:
     {
         if (startCount >= (int) starts.size()) return;
         const BowInfo& info = kBowPhrases[std::clamp ((int) live.phrase, 0, kNumBowPhrases - 1)];
-        const int note = bowOnPiano (bowRootNote (info.role, run.rootPc) + 12 * live.octave + bowSemis (x.deg, bowScaleFor (live, info.scale, run.minor), x.alt));
+        const int note = bowOnPiano (bowSeat (bowRootNote (info.role, run.rootPc) + bowSemis (x.deg, bowScaleFor (live, info.scale, run.minor), x.alt), info.role, x.colour) + 12 * live.octave);
         // (Players read how hard a note is struck: in parts, a key struck plainly, 78 %, plays the phrase as it is written.)
         const float plain = bowInParts (info.role) ? 0.55f + 0.45f * 0.78f : 1.0f;
         const float vel = std::clamp (x.vel * (0.55f + 0.45f * run.keyVelocity) / plain, 0.05f, 1.0f);

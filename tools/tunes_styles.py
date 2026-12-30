@@ -53,7 +53,7 @@ style("Finnish Tango", bar=48, unit=6, bpm=(116, 126), strong=(0, 4), accents=(0
       ways={GRACE: .1, SHAKE: .05}, slurs=.8, short=.1, second=.5, breath=.08, range=(60, 82),
       names=(["September", "Lonely Road", "Dark Water", "Autumn Rain", "Fallen Rose", "Northern", "Last Bus", "Window Light", "Pine Forest", "Far Shore"], ["Tango", "Longing", "Promise", "Goodbye"]))
 
-style("Argentine Tango", licks="tango", bass_from=36, bar=48, unit=3, bpm=(112, 128), strong=(0, 4, 8, 12), accents=(0, 8), forms=["AABA", "ABAC", "AB"], moods=["Dark", "Melancholic", "Groovy", "Dark"], range=(59, 82), long=6,
+style("Argentine Tango", licks="tango", bar=48, unit=3, bpm=(112, 128), strong=(0, 4, 8, 12), accents=(0, 8), forms=["AABA", "ABAC", "AB"], moods=["Dark", "Melancholic", "Groovy", "Dark"], range=(59, 82), long=6,
       cells=[(2, 2, 2, 2, 4, 4), (3, 1, 2, 2, 4, 4), (-2, 2, 2, 2, 2, 2, 4), (6, 2, 4, 4), (1, 1, 1, 1, 4, 4, 4), (4, 4, 2, 2, 2, 2), (8, 2, 2, 2, 2)], ends=[(4, 4, 4, -4), (4, 4, 8), (8, 2, -6), (12, -4)],
       left=["0R2 4c2 8F2 12c2", "0R2> 3c2 8F2 12c2", "0R2> 0c2 4c1 8R2> 8c2 12c1", "0R4 6c2 8F3 12c2 14L2", "0R2> 6c2 12c2"], books=[
           dict(scale="harmonic", a=["i iv V7 i", "i iiø V7 V7", "i,V7 i iv V7", "i bVI iiø V7"], e=["iv i V7 i", "iiø V7 i,V7 i", "bVI iv V7 i"], b=["iv bVII bIII bVI", "bVI bIII iiø V7", "iv i V7 V7"])],
@@ -144,7 +144,7 @@ style("Jazz", bar=48, unit=6, bpm=(104, 148), swing=65, strong=(0, 4), accents=(
 
 # ---- Clubs -----------------------------------------------------------------------------------------------------------------------
 CLUB_MINOR = dict(scale="minor", a=["i bVI bIII bVII", "i iv bVI v", "i i bVI bVII", "bVI bVII i i", "i bVII bVI bVII"], e=["bVI bVII i i", "iv bVI bVII i", "bVI bIII bVII i"])
-style("House", licks="house", bass_from=36, bar=48, unit=3, bpm=(120, 126), strong=(0, 6, 12), accents=(0, 6), forms=["AA", "AB"], moods=["Groovy", "Beautiful", "Groovy", "Dark"], range=(62, 82), long=6,
+style("House", licks="house", bar=48, unit=3, bpm=(120, 126), strong=(0, 6, 12), accents=(0, 6), forms=["AA", "AB"], moods=["Groovy", "Beautiful", "Groovy", "Dark"], range=(62, 82), long=6,
       cells=[(3, 3, 2, -8), (-2, 2, 2, 3, 3, 4), (2, 2, 2, 4, 2, 4), (3, 3, 4, 3, 3), (4, 2, 4, 2, 4), (-4, 2, 2, 2, 2, 4)], ends=[(3, 3, 6, -4), (6, 6, -4), (4, 4, -8)], plans=["abab", "aaab", "abac"],
       left=["2c2 6c2 10c2 14c2 0R1.5 3R1 6R1.5 11O1 14F1", "0c3 3c2 6c2 10c2 0R3 6R2 10R2 14L1", "2c1 5c1 10c1 13c1 0R2 4R2 8R2 12R2"], books=[
           dict(CLUB_MINOR, moods=["Dark", "Groovy"]), dict(scale="dorian", a=["i7 IV7 i7 IV7", "i7 i7 IV7 IV7"], e=["i7 IV7 bVIImaj7 i7"], moods=["Groovy"]), dict(scale="major", a=["IVmaj7 iii7 vi7 V", "ii7 iii7 IVmaj7 vi7"], e=["IVmaj7 V vi7 vi7"], moods=["Beautiful"])],

@@ -191,7 +191,7 @@ class Writer:
         return out, made, prev
 
 
-def voicing(ch, low=52):
+def voicing(ch, low=55):                      # (kChordReeds in ReedInstruments.h: written where it sounds)
     """A chord for the left hand: three notes within an octave (a seventh chord leaves out its fifth)."""
     pcs = ch[1]
     three = [pcs[0], pcs[1], pcs[2]] if len(pcs) == 3 else [pcs[0], pcs[1], pcs[3]]
@@ -238,7 +238,7 @@ def left_hand(pattern, bars, unit, bar):
                 v = voicing(ch) + [voicing(ch)[0] + 12]
                 chords.append((at, d, v[int(what[1]) - 1], .64 + loud, LEFT, ""))
             else:
-                basses.append((at, d, bass_note(ch, what, later), .74 + loud, LEFT | BASS, "." if d <= 6 else ""))
+                basses.append((at, d, 43 + (bass_note(ch, what, later) - 43) % 12, .74 + loud, LEFT | BASS, "." if d <= 6 else ""))
     return chords, basses
 
 

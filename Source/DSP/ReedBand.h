@@ -124,6 +124,7 @@ public:
     {
         const auto& I = reedInstrumentAt (want.choice);
         const int color = clampi (e.colour, 0, 15); const int lane = clampi (want.lanes[(size_t) color], 0, (int) ReedLane::count - 1);
+        if (I.leftRegisters == 0 && (e.hand > 1 || lane == (int) ReedLane::left)) while (note < I.low) note += 12;      // (no left hand: its notes go up to where the instrument has reeds, instead of a hum below them)
         letGo (key, true);                                                                    // (the same key again: its old note ends)
         const bool left = I.leftRegisters > 0 && e.hand != 1 && (e.hand > 1 || lane == (int) ReedLane::left || (want.leftHand != (int) LeftHand::off && note < want.split));
         const bool written = left && (e.hand > 1 || lane == (int) ReedLane::left);              // (every note is there as it is written: nothing makes a chord of one key)
@@ -135,9 +136,11 @@ public:
             chordKey (I, key, note, velocity, e, r);
             return;
         }
-        if (written && I.left == reeds::bass && (e.hand == 2 || (e.hand == 0 && note >= 50)))       // a note of a chord: on the chord reeds, which lie in one octave
+        if (written && I.left == reeds::bass && (e.hand == 2 || (e.hand == 0 && note >= kChordReeds)))       // a note of a chord: on the chord reeds, as it is written
         {
-            add (I, key, 55 + ((note - 55) % 12 + 12) % 12, velocity, e, r, true, ReedRegister { "", (uint8_t) (rM | rH), 0 }, 0.62f, false);
+            while (note < kChordReeds) note += 12;
+            while (note > 79) note -= 12;
+            add (I, key, note, velocity, e, r, true, ReedRegister { "", (uint8_t) (rM | rH), 0 }, 0.62f, false);
             pushAir (1, velocity, r, false);
             return;
         }

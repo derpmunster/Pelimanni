@@ -68,6 +68,7 @@ The owner heard a "granular hiss" and slides that "sound off". Measured on 160 h
 
 ## The bass buttons and the written styles (30 December 2026, after listening round 5)
 - The owner heard it: "does the instrument reach those lows in reality?" It does not. The bass rows were counted down from the written note, so the deepest reeds stood at 14 to 27 Hz. Now every bass row has twelve reeds as in the instrument, the deepest from A1 (`bassReed`); the chord buttons and the right hand are what they were.
+- And again (FL Studio, 22:42): "when i play a not of that color in the piano roll they sound way too low, out of the accordion's natural register". The reed at A1 went with every bass button, whatever was written. Now nothing sounds below what is written: the basses lie from G2 to F#3 (`kBassReeds`), the chords from G3 up (`kChordReeds`), in the tunes, in the piano roll and on the reeds alike, in every key (`bowSeat`). Only the register Deep keeps the row from A1. An instrument without a left hand plays such notes in the octave where its reeds begin.
 - Argentine tango, blues and house are put together from bars written by hand (`tools/tunes_licks.py`). Blues is in triplets, a call and its answer; its melody lies 22 to 30 ms behind the beat.
 - Approved in round 5, leave alone: humppa, jenkka, polka, waltz, musette, Cajun, norteno, country, jazz, classical, trance.
 

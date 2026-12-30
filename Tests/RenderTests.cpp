@@ -569,9 +569,26 @@ int main (int argc, char** argv)
         const int chord = e->getReeds().countNotes(); check (chord == 3, "Standard bass: a chord key is a chord (" + std::to_string (chord) + " notes)");
         e->noteOff (1); render (*e, 1.0, L, R); check (e->getReeds().countPlayers() == 0, "and all of it stops with the key");
         fresh (bass); e->noteOn (1, 36, 0.7f); render (*e, 0.4, L, R); check (e->getReeds().countNotes() == 1, "a bass key is one note");
-        {   // no reed of the left hand is lower than A1: a real accordion has none
-            double low = 0.0, all = 0.0; for (double hz = 10.0; hz < 1000.0; hz += 1.0) { double re = 0.0, im = 0.0; const size_t n = L.size(), from = n / 4; for (size_t i = from; i < n; i += 8) { const double w = 0.5 - 0.5 * std::cos (6.283185307 * (double) (i - from) / (double) (n - from)), x = w * (L[i] + R[i]), a2 = 6.283185307 * hz * (double) i / 48000.0; re += x * std::cos (a2); im += x * std::sin (a2); } const double e2 = re * re + im * im; all += e2; if (hz < 45.0) low += e2; }
-            check (low < 0.003 * all, "a bass button has nothing under 45 Hz (" + std::to_string (10.0 * std::log10 (low / all + 1e-12)) + " dB)");
+        {   // no reed of the left hand is lower than G2, where its basses are written (owner, 30 Dec: "way too low, out of the accordion's natural register")
+            double low = 0.0, all = 0.0; for (double hz = 10.0; hz < 1000.0; hz += 1.0) { double re = 0.0, im = 0.0; const size_t n = L.size(), from = n / 4; for (size_t i = from; i < n; i += 8) { const double w = 0.5 - 0.5 * std::cos (6.283185307 * (double) (i - from) / (double) (n - from)), x = w * (L[i] + R[i]), a2 = 6.283185307 * hz * (double) i / 48000.0; re += x * std::cos (a2); im += x * std::sin (a2); } const double e2 = re * re + im * im; all += e2; if (hz < 90.0) low += e2; }
+            check (low < 0.003 * all, "a bass button has nothing under 90 Hz (" + std::to_string (10.0 * std::log10 (low / all + 1e-12)) + " dB)");
+        }
+        {   // and a note in the left hand's color sounds where it is written, on every key and with every instrument that has no left hand too
+            for (const int who : { (int) idPianoAccordion, (int) idBluesHarp, (int) idConcertina })
+            {
+                auto way = reedsOnly (who); fresh (way); NoteExpression e14; e14.colour = 14; e->noteOn (1, 33, 0.7f, e14); render (*e, 0.4, L, R);
+                double under = 0.0, all = 0.0; const size_t n = L.size(), from = n / 4;
+                for (double hz = 20.0; hz < 1500.0; hz += 1.0) { double re = 0.0, im = 0.0; for (size_t i = from; i < n; i += 8) { const double w = 0.5 - 0.5 * std::cos (6.283185307 * (double) (i - from) / (double) (n - from)); re += w * L[i] * std::cos (6.283185307 * hz * (double) i / 48000.0); im += w * L[i] * std::sin (6.283185307 * hz * (double) i / 48000.0); } const double p = re * re + im * im; all += p; if (hz < 90.0) under += p; }
+                check (under < 0.003 * all, "the left hand's color has no hum under 90 Hz on instrument " + std::to_string (who) + " (" + std::to_string (10.0 * std::log10 (under / all + 1e-12)) + " dB)");
+            }
+            int wrong = 0; BowSettings bow;
+            for (int p = 0; p < kNumBowPhrases; ++p) for (int key = 0; key < 12; ++key)
+            {
+                if (! bowInParts (kBowPhrases[p].role)) continue;
+                bow.phrase = p; bow.key = key; const auto ev = bowPassNotes (bow, 0, 0, 0);
+                for (const auto& x : ev) if (x.colour == 14 && (x.note < 43 || x.note > 82)) ++wrong;
+            }
+            check (wrong == 0, "every tune's left hand lies from G2 up, in every key (" + std::to_string (wrong) + " notes do not)");
         }
         fresh (reedsOnly (idPianoAccordion)); e->setModWheel (0.0f); e->noteOn (1, 60, 0.3f); render (*e, 0.6, L, R); e->setModWheel (1.0f); render (*e, 0.6, L, R);
         check (dB (0.9, 1.15) > dB (0.35, 0.6) + 5.0, "the mod wheel moves the bellows: " + std::to_string (dB (0.9, 1.15) - dB (0.35, 0.6)) + " dB");

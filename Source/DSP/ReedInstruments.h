@@ -25,12 +25,14 @@ namespace pelimanni::dsp
 enum ReedRow : int { rowLow = 0, rowMiddle, rowSharp, rowFlat, rowHigh, rowDeep, kReedRows };
 inline constexpr int kReedRowSemis[kReedRows] { -12, 0, 0, 0, 12, -24 };
 
-/** The bass buttons of an accordion: every row has only twelve reeds, one octave above the other, the deepest row from A1 up (55 Hz: the lowest
-    tones found in nine recordings of dance accordions were A1 to F2). So a bass button sounds in all of its octaves at once, whichever one is written. */
+/** The bass buttons of an accordion: every row has only twelve reeds, one octave above the other. The rows of every register but Deep begin at G2, the
+    octave the basses of the Tunebook are written in, and the reeds of the chords (from kChordReeds up) follow right above. So a button sounds in all of its
+    octaves at once, and never below what is written. (They began at A1 before: far too low to the owner's ear.) The row of Deep still does. */
+inline constexpr int kBassReeds = 43, kChordReeds = 55;
 inline constexpr int bassReed (int note, int row) noexcept
 {
-    const int deepest = 33 + ((note - 33) % 12 + 12) % 12;
-    return deepest + (row == rowDeep ? 0 : row == rowLow ? 12 : row == rowHigh ? 36 : 24);
+    if (row == rowDeep) return 33 + ((note - 33) % 12 + 12) % 12;
+    return kBassReeds + ((note - kBassReeds) % 12 + 12) % 12 + (row == rowLow ? 0 : row == rowHigh ? 24 : 12);
 }
 
 inline constexpr uint8_t rL = 1 << rowLow, rM = 1 << rowMiddle, rS = 1 << rowSharp, rF = 1 << rowFlat, rH = 1 << rowHigh, rD = 1 << rowDeep;
@@ -104,7 +106,7 @@ namespace reeds
         { "Synth 4",   rH, 0 },                     { "Synth full", rL | rS | rH, 0 }, { "Reeds and 16", rL | rM, 0 },   { "Reeds and 8", rM | rS, 0 } };
 
     // The left hand: the basses, or both reeds of a bandoneon
-    inline constexpr ReedRegister bass[] { { "Full", rD | rL | rM | rH, 0 }, { "Soft", rL | rM, 0 }, { "Deep", rD | rL, 0 }, { "Tenor", rM | rH, 0 }, { "One reed", rL, 0 } };
+    inline constexpr ReedRegister bass[] { { "Full", rL | rM | rH, 0 }, { "Soft", rL | rM, 0 }, { "Deep", rD | rL, 0 }, { "Tenor", rM | rH, 0 }, { "One reed", rL, 0 } };
     inline constexpr ReedRegister freeBass[] { { "Two reeds", rM | rH, 0 }, { "One reed", rM, 0 }, { "Full", rL | rM | rH, 0 } };
     template <int N> constexpr int many (const ReedRegister (&)[N]) { return N; }
 }
