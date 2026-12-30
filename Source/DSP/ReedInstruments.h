@@ -41,10 +41,14 @@ struct ReedNature
     float sinks = 4.0f;          // cents that it falls with every kPa
     float starts = 0.030f;       // seconds until it is there at 1 kPa
     float opens = 0.5f;          // how much brighter it gets with pressure
+    float unrest = 1.0f;         // how much its overtones move while it is held, against an accordion's
+    float airs = 0.0f;           // dB: how much more of the air is heard beside it
 };
 
 /** The body: dB at twelve frequencies, 120 Hz and up, each half as high again as the one before (see BodyCurve). */
 inline constexpr int kBodyPoints = 12;
+
+constexpr ReedNature nature (float sinks, float starts, float unrest, float airs) noexcept { ReedNature n; n.sinks = sinks; n.starts = starts; n.unrest = unrest; n.airs = airs; return n; }
 
 struct ReedInstrument
 {
@@ -102,24 +106,24 @@ inline const ReedInstrument* reedInstruments() noexcept
 #define PELIMANNI_REG(x) many (x), x
     static const ReedInstrument all[kReedInstruments]
     {
-        { "piano",     "Piano Accordion",         ReedFamily::accordion, 53, 93, PELIMANNI_REG (piano), 7,     28, 64, PELIMANNI_REG (bass), 14.0f, 0.0f, {}, {} },
-        { "musette",   "French Musette",          ReedFamily::accordion, 55, 97, PELIMANNI_REG (musette), 0,   28, 64, PELIMANNI_REG (bass), 21.0f, 0.0f, {}, {} },
-        { "bandoneon", "Bandoneon",               ReedFamily::bandoneon, 57, 95, PELIMANNI_REG (bandoneon), 0, 36, 71, PELIMANNI_REG (bandoneon), 0.0f, 0.0f, {}, {} },
-        { "bayan",     "Concert Bayan",           ReedFamily::accordion, 40, 103, PELIMANNI_REG (bayan), 5,    28, 85, PELIMANNI_REG (freeBass), 0.0f, 0.0f, {}, {} },
-        { "harp",      "Blues Harp",              ReedFamily::harmonica, 55, 98, PELIMANNI_REG (single), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, {}, {} },
-        { "chromatic", "Chromatic Harmonica",     ReedFamily::harmonica, 48, 98, PELIMANNI_REG (slide), 0,     0, 0, 0, nullptr, 0.0f, 1.0f, {}, {} },
-        { "transistor", "Transistor Accordion",   ReedFamily::electric,  41, 96, PELIMANNI_REG (electric), 0,  28, 64, PELIMANNI_REG (bass), 6.0f, 0.0f, {}, {} },
-        { "jazz",      "Jazz Accordion",          ReedFamily::accordion, 41, 93, PELIMANNI_REG (jazz), 0,      28, 64, PELIMANNI_REG (bass), 7.0f, 0.0f, {}, {} },
-        { "diatonic",  "Diatonic Accordion",      ReedFamily::accordion, 48, 91, PELIMANNI_REG (folk), 0,      33, 64, PELIMANNI_REG (bass), 17.0f, 1.0f, {}, {} },
-        { "concertina", "Concertina",             ReedFamily::accordion, 48, 96, PELIMANNI_REG (single), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, {}, {} },
-        { "garmon",    "Garmon",                  ReedFamily::accordion, 50, 91, PELIMANNI_REG (garmon), 0,    33, 64, PELIMANNI_REG (bass), 11.0f, 1.0f, {}, {} },
-        { "tremolo",   "Tremolo Harmonica",       ReedFamily::harmonica, 55, 96, PELIMANNI_REG (tremolo), 0,   0, 0, 0, nullptr, 26.0f, 1.0f, {}, {} },
-        { "bassharp",  "Bass Harmonica",          ReedFamily::harmonica, 28, 55, PELIMANNI_REG (octave), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, {}, {} },
-        { "chordharp", "Chord Harmonica",         ReedFamily::harmonica, 43, 84, PELIMANNI_REG (octave), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, {}, {} },
-        { "melodica",  "Melodica",                ReedFamily::melodica,  48, 96, PELIMANNI_REG (single), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, {}, {} },
-        { "tube",      "Tube Accordion",          ReedFamily::electric,  41, 96, PELIMANNI_REG (electric), 0,  28, 64, PELIMANNI_REG (bass), 8.0f, 0.0f, {}, {} },
-        { "module",    "Synth Module Accordion",  ReedFamily::electric,  41, 96, PELIMANNI_REG (electric), 0,  28, 64, PELIMANNI_REG (bass), 10.0f, 0.0f, {}, {} },
-        { "digital",   "Digital Accordion",       ReedFamily::electric,  41, 96, PELIMANNI_REG (piano), 7,     28, 64, PELIMANNI_REG (bass), 15.0f, 0.0f, {}, {} },
+        { "piano",     "Piano Accordion",         ReedFamily::accordion, 53, 93, PELIMANNI_REG (piano), 7,     28, 64, PELIMANNI_REG (bass), 14.0f, 0.0f, nature (4.0f, 0.03f, 1.0f, 0.0f), {} },
+        { "musette",   "French Musette",          ReedFamily::accordion, 55, 97, PELIMANNI_REG (musette), 0,   28, 64, PELIMANNI_REG (bass), 21.0f, 0.0f, nature (4.0f, 0.026f, 1.0f, 0.0f), { -3.0f, -2.0f, -1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 2.0f, 2.0f, 2.0f, 1.0f, 0.0f } },
+        { "bandoneon", "Bandoneon",               ReedFamily::bandoneon, 57, 95, PELIMANNI_REG (bandoneon), 0, 36, 71, PELIMANNI_REG (bandoneon), 0.0f, 0.0f, nature (7.0f, 0.024f, 1.2f, 3.0f), { -4.0f, -1.0f, 0.0f, 1.0f, 0.0f, 1.0f, 4.0f, 4.0f, 3.0f, 1.0f, -2.0f, -6.0f } },
+        { "bayan",     "Concert Bayan",           ReedFamily::accordion, 40, 103, PELIMANNI_REG (bayan), 5,    28, 85, PELIMANNI_REG (freeBass), 0.0f, 0.0f, nature (3.0f, 0.034f, 0.9f, 0.0f), { 2.0f, 2.0f, 2.0f, 1.0f, 0.0f, -1.0f, 0.0f, 1.0f, 1.0f, 0.0f, -1.0f, -2.0f } },
+        { "harp",      "Blues Harp",              ReedFamily::harmonica, 55, 98, PELIMANNI_REG (single), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, nature (5.0f, 0.022f, 1.8f, 9.0f), {} },
+        { "chromatic", "Chromatic Harmonica",     ReedFamily::harmonica, 48, 98, PELIMANNI_REG (slide), 0,     0, 0, 0, nullptr, 0.0f, 1.0f, nature (4.0f, 0.026f, 1.6f, 8.0f), { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, -2.0f, -2.0f, -3.0f, -4.0f } },
+        { "transistor", "Transistor Accordion",   ReedFamily::electric,  41, 96, PELIMANNI_REG (electric), 0,  28, 64, PELIMANNI_REG (bass), 6.0f, 0.0f, nature (0.0f, 0.004f, 0.0f, -80.0f), {} },
+        { "jazz",      "Jazz Accordion",          ReedFamily::accordion, 41, 93, PELIMANNI_REG (jazz), 0,      28, 64, PELIMANNI_REG (bass), 7.0f, 0.0f, nature (4.0f, 0.032f, 1.0f, 0.0f), { 2.0f, 2.0f, 2.0f, 1.0f, 1.0f, 0.0f, -1.0f, -2.0f, -3.0f, -4.0f, -6.0f, -8.0f } },
+        { "diatonic",  "Diatonic Accordion",      ReedFamily::accordion, 48, 91, PELIMANNI_REG (folk), 0,      33, 64, PELIMANNI_REG (bass), 17.0f, 1.0f, nature (5.0f, 0.022f, 1.2f, 2.0f), { -4.0f, -3.0f, -1.0f, 0.0f, 1.0f, 2.0f, 2.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f } },
+        { "concertina", "Concertina",             ReedFamily::accordion, 48, 96, PELIMANNI_REG (single), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, nature (3.0f, 0.02f, 1.2f, 2.0f), { -10.0f, -6.0f, -2.0f, -4.0f, 1.0f, 1.0f, 0.0f, 4.0f, 3.0f, 0.0f, -3.0f, -6.0f } },
+        { "garmon",    "Garmon",                  ReedFamily::accordion, 50, 91, PELIMANNI_REG (garmon), 0,    33, 64, PELIMANNI_REG (bass), 11.0f, 1.0f, nature (5.0f, 0.022f, 1.2f, 2.0f), { -4.0f, -2.0f, 0.0f, 1.0f, 1.0f, 1.0f, 2.0f, 3.0f, 2.0f, 0.0f, -1.0f, -2.0f } },
+        { "tremolo",   "Tremolo Harmonica",       ReedFamily::harmonica, 55, 96, PELIMANNI_REG (tremolo), 0,   0, 0, 0, nullptr, 26.0f, 1.0f, nature (4.0f, 0.026f, 1.5f, 7.0f), { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f } },
+        { "bassharp",  "Bass Harmonica",          ReedFamily::harmonica, 28, 55, PELIMANNI_REG (octave), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, nature (4.0f, 0.036f, 1.5f, 7.0f), { 3.0f, 3.0f, 2.0f, 1.0f, 0.0f, -2.0f, -3.0f, -4.0f, -6.0f, -8.0f, -10.0f, -12.0f } },
+        { "chordharp", "Chord Harmonica",         ReedFamily::harmonica, 43, 84, PELIMANNI_REG (octave), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, nature (4.0f, 0.028f, 1.6f, 8.0f), {} },
+        { "melodica",  "Melodica",                ReedFamily::melodica,  48, 96, PELIMANNI_REG (single), 0,    0, 0, 0, nullptr, 0.0f, 1.0f, nature (8.0f, 0.024f, 1.4f, 5.0f), {} },
+        { "tube",      "Tube Accordion",          ReedFamily::electric,  41, 96, PELIMANNI_REG (electric), 0,  28, 64, PELIMANNI_REG (bass), 8.0f, 0.0f, nature (0.0f, 0.006f, 0.0f, -80.0f), { 1.0f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f, -1.0f, -2.0f, -4.0f, -7.0f, -11.0f, -15.0f } },
+        { "module",    "Synth Module Accordion",  ReedFamily::electric,  41, 96, PELIMANNI_REG (electric), 0,  28, 64, PELIMANNI_REG (bass), 10.0f, 0.0f, nature (3.0f, 0.026f, 0.8f, 0.0f), {} },
+        { "digital",   "Digital Accordion",       ReedFamily::electric,  41, 96, PELIMANNI_REG (piano), 7,     28, 64, PELIMANNI_REG (bass), 15.0f, 0.0f, nature (3.0f, 0.022f, 0.25f, -12.0f), { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f } },
     };
 #undef PELIMANNI_REG
     return all;

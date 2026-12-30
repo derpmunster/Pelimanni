@@ -356,7 +356,7 @@ private:
         if (want.other >= 0 && want.other < kReedInstruments && want.morph > 0.0f)
         {
             const auto& O = reedInstrumentAt (want.other); const float m = clampf (want.morph, 0.0f, 1.0f); const auto mix = [m] (float& a, float b) { a += m * (b - a); };
-            mix (nature.soft, O.nature.soft); mix (nature.rest, O.nature.rest); mix (nature.lean, O.nature.lean); mix (nature.sinks, O.nature.sinks); mix (nature.starts, O.nature.starts); mix (nature.opens, O.nature.opens);
+            mix (nature.soft, O.nature.soft); mix (nature.rest, O.nature.rest); mix (nature.lean, O.nature.lean); mix (nature.sinks, O.nature.sinks); mix (nature.starts, O.nature.starts); mix (nature.opens, O.nature.opens); mix (nature.unrest, O.nature.unrest); mix (nature.airs, O.nature.airs);
             for (int i = 0; i < kBodyPoints; ++i) mix (curve[i], O.body[i]);
         }
         const float near = 1.0f - std::exp (-dt / 0.012f), life = 2.0f * want.human;
@@ -408,7 +408,7 @@ private:
                 auto& t = n.reed[i]; if (! t.isLive()) continue;
                 ReedAsked ask; const float key = (float) (n.note + kReedRowSemis[n.row[i]]) + n.offset;
                 const float sinks = nature.sinks * (0.7f + 0.5f * clampf ((60.0f - key) / 24.0f, -0.8f, 1.6f)) * (kpa - 1.0f);
-                ask.midi = key + n.tuned[i] + bend + goes + n.modBend + want.tune - 0.01f * sinks; ask.kpa = kpa; ask.open = open; ask.unrest = life;
+                ask.midi = key + n.tuned[i] + bend + goes + n.modBend + want.tune - 0.01f * sinks; ask.kpa = kpa; ask.open = open; ask.unrest = life; if (want.choice == idTransistor || want.choice == idTubeAccordion) ask.tab = electricTab (rowsOf (n));
                 ask.bright = n.bright[i] + 2.2f * (want.bright - 0.5f) + 1.2f * (n.timbre - 0.5f) + 0.35f * n.modBright;
                 ask.gain = n.level[i] * kGain * n.share * rowGain (n, i);
                 const bool in = ((n.in >> n.row[i]) & 1) != 0; boxedHere = boxedHere || in;
@@ -433,8 +433,8 @@ private:
         // ---- Air and wood ---------------------------------------------------------
         for (int s = 0; s < 2; ++s)
         {
-            auto& h = hand[one ? 0 : s]; const float level = kGain * 0.0048f * dbToGain (40.0f * (want.air - 0.35f)) * (want.air > 0.001f ? 1.0f : 0.0f) * std::sqrt (std::min (6.0f, flowing[s])) * h.kpa * (1.0f + 3.0f * h.hit);
-            const float step = (level - airNow[s]) / (float) block, k1 = 1.0f - std::exp (-kTwoPi * 1500.0f / sr), k2 = 1.0f - std::exp (-kTwoPi * 160.0f / sr);
+            auto& h = hand[one ? 0 : s]; const float level = kGain * 0.0048f * dbToGain (40.0f * (want.air - 0.35f) + nature.airs) * (want.air > 0.001f ? 1.0f : 0.0f) * std::sqrt (std::min (6.0f, flowing[s])) * h.kpa * (1.0f + 3.0f * h.hit);
+            const float step = (level - airNow[s]) / (float) block, k1 = 1.0f - std::exp (-kTwoPi * (one && nature.airs > 0.0f ? 4200.0f : 1500.0f) / sr), k2 = 1.0f - std::exp (-kTwoPi * (one && nature.airs > 0.0f ? 900.0f : 160.0f) / sr);
             if (level > 1.0e-7f || airNow[s] > 1.0e-7f) for (int i = 0; i < block; ++i) { airNow[s] += step; hiss1[s] += k1 * (rng.nextBipolar() - hiss1[s]); hiss2[s] += k2 * (hiss1[s] - hiss2[s]); const float v = 6.0f * airNow[s] * (hiss1[s] - hiss2[s]); bus[s][0][i] += (s == 1 ? 1.2f : 0.8f) * v; bus[s][1][i] += (s == 1 ? 0.8f : 1.2f) * v; }
             airNow[s] = level;
         }
@@ -461,9 +461,15 @@ private:
     /** Whose recorded reeds a row has. No two rows of an instrument have the same ones, and no two instruments have them in the same places. */
     static int reedSet (const ReedInstrument& I, int who, int row) noexcept
     {
-        if (I.family == ReedFamily::harmonica || I.family == ReedFamily::melodica) return ReedWaves::harmonica;
+        if (I.family == ReedFamily::melodica) return ReedWaves::melodica;
+        if (I.family == ReedFamily::harmonica && who != idBassHarp) return ReedWaves::harmonica;
+        if (who == idTransistor || who == idTubeAccordion) return who == idTransistor ? ReedWaves::transistor : ReedWaves::tube;
         static constexpr int kSet[kReedRows] { 1, 0, 1, 2, 2, 0 }; return (kSet[row] + who) % 3;
     }
+
+    static int rowsOf (const Note& n) noexcept { int r = 0; for (int i = 0; i < n.rows; ++i) r |= 1 << n.row[i]; return r; }
+    /** The tabs of an electric accordion: a single row is a flute, two rows are reedy, all of them something between. */
+    static float electricTab (int rows) noexcept { using namespace reeds; return rows == rL || rows == rM || rows == rH ? 0.0f : rows == (rM | rS) ? 3.0f : rows == (rM | rH) ? 2.5f : rows == (rL | rM) ? 1.6f : 2.0f; }
 
     /** How loud a row is beside the others. */
     static float rowGain (const Note& n, int i) noexcept

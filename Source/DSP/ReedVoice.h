@@ -35,6 +35,7 @@ struct ReedAsked
     float gain = 1.0f;
     float bright = 0.0f;            // octaves: how much more suddenly its slot opens and closes
     bool  open = true;              // its valve
+    float tab = -1.0f;              // an electric one: which waves (ReedWaves::tab), whatever its loudness
     float unrest = 1.0f;            // how much it lives while it is held: 1 as recorded ones do
 };
 
@@ -94,7 +95,7 @@ class ReedWaves
 {
 public:
     static constexpr int kSize = 1024, kLayers = 4;          // whisper (a tongue that hardly swings), soft, middle, loud
-    enum Set : int { accordionA = 0, accordionB, accordionC, harmonica, sets };
+    enum Set : int { accordionA = 0, accordionB, accordionC, harmonica, melodica, drawn, transistor = drawn, tube, sets };
     static const ReedWaves& get() { static const ReedWaves w; return w; }
 
     /** Three points before a wave and after it repeat, so that a reader needs no wrapping. */
@@ -108,12 +109,28 @@ private:
     struct Range { int low = 0, count = 0, first = 0; };
     std::array<Range, sets> range; std::vector<float> data;
 
+    /** The electric ones have no reeds: dividers or tubes make a pulse, and tabs cut it down. layer: 0 flute, 1 clarinet, 2 strings, 3 reeds. dB. */
+    static double tab (int set, int layer, int h, double hz) noexcept
+    {
+        const auto fall = [] (double at, double corner, double dbPerOctave) { return -0.5 * dbPerOctave * std::log2 (1.0 + (at / corner) * (at / corner)); };
+        const double at = h * hz, square = h % 2 == 1 ? -20.0 * std::log10 (h) : -60.0, saw = -20.0 * std::log10 (h), pulse = 20.0 * std::log10 (std::abs (std::sin (3.14159265 * h * 0.27)) / h + 1e-4);
+        const double soft = set == tube ? 6.0 : 0.0;
+        switch (layer)
+        {
+            case 0:  return square + fall (at, 1.1 * hz, 14.0 + soft) + (set == tube && h == 2 ? 26.0 : 0.0);
+            case 1:  return std::max (square, saw - 26.0) + fall (at, 1500.0, 9.0 + soft);
+            case 2:  return saw + fall (at, 2600.0, 7.0 + soft) + 5.0 / (1.0 + std::pow (std::log2 (at / 1800.0) / 0.7, 2.0));
+            default: return pulse - fall (at, 700.0, 5.0) + fall (at, 4200.0, 12.0 + soft) + 7.0 / (1.0 + std::pow (std::log2 (at / 2300.0) / 0.5, 2.0));
+        }
+    }
+
     ReedWaves()
     {
-        const std::pair<const signed char (*)[3][kReedOvertones], int> from[sets] { { kAccordionReedsA, (int) std::size (kAccordionReedsA) }, { kAccordionReedsB, (int) std::size (kAccordionReedsB) },
-                                                                                   { kAccordionReedsC, (int) std::size (kAccordionReedsC) }, { kHarmonicaReeds, (int) std::size (kHarmonicaReeds) } };
+        const std::pair<const signed char (*)[3][kReedOvertones], int> from[drawn] { { kAccordionReedsA, (int) std::size (kAccordionReedsA) }, { kAccordionReedsB, (int) std::size (kAccordionReedsB) },
+                                                                                   { kAccordionReedsC, (int) std::size (kAccordionReedsC) }, { kHarmonicaReeds, (int) std::size (kHarmonicaReeds) }, { kMelodicaReeds, (int) std::size (kMelodicaReeds) } };
         int all = 0;
-        for (int s = 0; s < sets; ++s) { range[(size_t) s] = { s == harmonica ? kHarmonicaLow : kAccordionLow, from[s].second, all }; all += from[s].second * kLayers; }
+        for (int s = 0; s < drawn; ++s) { range[(size_t) s] = { s >= harmonica ? kHarmonicaLow : kAccordionLow, from[s].second, all }; all += from[s].second * kLayers; }
+        for (int s = drawn; s < sets; ++s) { range[(size_t) s] = { 24, 90, all }; all += 90 * kLayers; }
         data.assign ((size_t) all * (kSize + 4), 0.0f);
         std::vector<double> cosine (kSize), sine (kSize); for (int i = 0; i < kSize; ++i) { cosine[(size_t) i] = std::cos (2.0 * 3.14159265358979 * i / kSize); sine[(size_t) i] = std::sin (2.0 * 3.14159265358979 * i / kSize); }
         for (int s = 0; s < sets; ++s)
@@ -133,7 +150,7 @@ private:
                     float* w = data.data() + (size_t) (range[(size_t) s].first + k * kLayers + layer) * (kSize + 4) + 1; std::array<double, kSize> sum {}; double power = 0.0;
                     for (int h = 1; h <= top; ++h)
                     {
-                        const double db = from[s].first[k][std::max (0, layer - 1)][h - 1] - (layer == 0 ? std::min (30.0, 7.0 * std::log2 ((double) h) * std::max (0.4, 1.0 - (60 - key) / 60.0)) : 0.0);
+                        const double db = s >= drawn ? tab (s, layer, h, hz) : from[s].first[k][std::max (0, layer - 1)][h - 1] - (layer == 0 ? std::min (30.0, 7.0 * std::log2 ((double) h) * std::max (0.4, 1.0 - (60 - key) / 60.0)) : 0.0);
                         const double a = std::pow (10.0, db / 20.0); power += 0.5 * a * a; const auto t = turn[(size_t) h - 1] * a;
                         for (int i = 0; i < kSize; ++i) { const size_t at = (size_t) ((h * i) % kSize); sum[(size_t) i] += t.real() * cosine[at] - t.imag() * sine[at]; }
                     }
@@ -172,7 +189,8 @@ public:
             u[0] += std::sqrt (2.0f * slowly) * 1.732f * rng.nextBipolar() - slowly * u[0]; u[1] += std::sqrt (2.0f * quickly) * 1.732f * rng.nextBipolar() - quickly * u[1];
             u[2] += (u[0] - u[2]) * std::min (1.0f, dt / 0.06f); u[3] += (u[1] - u[3]) * std::min (1.0f, dt / 0.04f);
         }
-        const float cents = ask.unrest * restless * std::min (1.3f, std::exp2 (-1.3f * (up + 0.1f))) * (0.8f * unrest[0][2] + 1.4f * unrest[0][3]), stirs = ask.unrest * std::min (1.5f, restless) * (0.17f * unrest[1][2] + 0.09f * unrest[1][3]);
+        const float cents = ask.unrest * restless * (1.0f + 3.2f * (nature.unrest - 1.0f)) * std::min (1.3f, std::exp2 (-1.3f * (up + 0.1f))) * (0.8f * unrest[0][2] + 1.4f * unrest[0][3]), stirs = ask.unrest * nature.unrest * std::min (1.5f, restless) * (0.17f * unrest[1][2] + 0.09f * unrest[1][3]);
+        const float trembles = 1.0f + (nature.unrest - 1.0f) * ask.unrest * (0.022f * unrest[0][1] + 0.18f * unrest[1][2] + 0.06f * unrest[0][3]);            // (breath is never as even as bellows)
         const float w = std::min (midiNoteToHz (ask.midi + 0.01f * cents), 0.45f * sr) / sr;
         const float p = std::max (0.0f, ask.kpa), wants = p > kSpeaks ? std::sqrt (std::min (3.0f, (p - kSpeaks) * (1.0f / (1.0f - kSpeaks)))) : 0.0f;
         const float slow = nature.starts * std::exp2 (-0.36f * up), grows = wants > swing ? (0.06f + 0.94f * p) / (0.58f * slow) : 1.0f / (0.6f * slow);
@@ -180,9 +198,11 @@ public:
         const float valveTo = ask.open ? 1.0f : 0.0f; valve += (valveTo - valve) * (1.0f - std::exp (-dt / (ask.open ? 0.018f - 0.013f * push0 : 0.011f + 0.004f * std::max (0.0f, -up))));
         if (! ask.open && valve < 0.0004f) { rest(); return; }
         // Loud and bright follow from how far it swings now. The high overtones wait until it swings far: they come later than the low ones.
-        const float full = swing * std::sqrt (p), wantsLevel = kStrong * ask.gain * full * valve, db = 20.0f * std::log10 (full + 1.0e-5f) + 6.0f * ask.bright;
+        const float full = swing * std::sqrt (p), wantsLevel = kStrong * trembles * ask.gain * full * valve, db = 20.0f * std::log10 (full + 1.0e-5f) + 6.0f * ask.bright;
         const float goes = clampf (db < -10.0f ? 1.0f + (db + 10.0f) * (1.0f / 18.0f) : db < 0.0f ? 2.0f + db * 0.1f : 2.0f + db * (1.0f / 9.5f), 0.0f, 3.0f);
-        late = goes < late ? goes : late + (goes - late) * (1.0f - std::exp (-dt / (0.008f + 0.030f * clampf (-up + 0.6f, 0.0f, 2.2f)))); const float at = late;       // (in a long reed the high overtones take their time)
+        if (ask.tab >= 0.0f) late = clampf (ask.tab + 0.8f * ask.bright, 0.0f, 3.0f);
+        else late = goes < late ? goes : late + (goes - late) * (1.0f - std::exp (-dt / (0.008f + 0.030f * clampf (-up + 0.6f, 0.0f, 2.2f))));       // (in a long reed the high overtones take their time)
+        const float at = late;
         const int layer = std::min (2, (int) at); const float loud = at - (float) layer;
         // A reed bent far away becomes the reed that belongs there.
         const float where = key + (std::abs (ask.midi - key) < 0.75f ? 0.0f : ask.midi - key); const int low = (int) std::floor (where + 0.5f);

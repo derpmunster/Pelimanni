@@ -41,9 +41,10 @@ def one(a):
     g,m,x=a; f=440*2**((m-69)/12); n=len(x); w=np.blackman(n); X=np.abs(np.fft.rfft(x*w,4*n)); hz=SR/(4*n); q=np.arange(f*.96,f*1.04,f*.0005); v=[sum(np.log(X[int(round(k*z/hz))]+1e-9) for k in range(1,7) if k*z<SR*.45) for z in q]; f=q[int(np.argmax(v))]
     return g,m,*held(x,f)
 def side(spec,pool):
-    if spec.endswith(".f32"):
+    if ".f32" in spec:                                                             # (x.f32:57 begins at key 57)
+        spec,_,first=spec.partition(":"); first=int(first or 28)
         from scipy.signal import resample_poly
-        X=np.fromfile(spec,np.float32).reshape(-1,96000); return pool.map(one,[(f"{i%9}",28+i//3,resample_poly(x[4800+24000:4800+24000+19200*2].astype(float),147,160)[:int(.4*SR)]) for i,x in enumerate(X) if i//3<=76],8)
+        X=np.fromfile(spec,np.float32).reshape(-1,96000); return pool.map(one,[(f"{i%9}",28+i//3,resample_poly(x[4800+24000:4800+24000+19200*2].astype(float),147,160)[:int(.4*SR)]) for i,x in enumerate(X) if first<=28+i//3<=104],8)
     path,_,only=spec.partition(":"); ps=sorted(glob.glob(path+"/**/*.wav",recursive=True)+glob.glob(path+"/*.mp3"))
     if only and os.path.exists(path+"/index.json"): d=json.load(open(path+"/index.json")); ps=[p for p in ps if re.search(only,d.get(os.path.basename(p)[:-4],{}).get("user","")+"/"+d.get(os.path.basename(p)[:-4],{}).get("title",""),re.I)]
     if "tinysol" in path: ps=[p for p in ps if "-N-N" in p or "alt1" in p]
@@ -72,9 +73,9 @@ if __name__=="__main__":
     with Pool(4) as pool:
         for a in sys.argv[1:]:                                                    # (recordings are measured once and kept)
             n,p=a.split("=",1); kept="/tmp/tell_"+hashlib.md5(p.encode()).hexdigest()[:10]
-            if p.endswith(".f32") or not os.path.exists(kept): S[n]=side(p,pool); pickle.dump(S[n],open(kept,"wb"))
+            if ".f32" in p or not os.path.exists(kept): S[n]=side(p,pool); pickle.dump(S[n],open(kept,"wb"))
             else: S[n]=pickle.load(open(kept,"rb"))
     if len(S)<2: print({n:len(r) for n,r in S.items()}); sys.exit()
     names=list(next(iter(S.values()))[0][2])+["uneven low","uneven high","color low","color high","even/odd"]; T={n:table(R) for n,R in S.items()}; N=list(T)
     for i in range(len(N)):
-        for j in range(i): a,b,(l,f),far=judge(T[N[j]],T[N[i]],names=names); print(f"{N[j]:>9} / {N[i]:9} {a:4} {b:4} notes: straight {l:3.0f}, forest {f:3.0f}   "+", ".join(f"{n} {u:.1f}/{v:.1f}" for d,n,u,v in far[:7]))
+        for j in range(i): a,b,(l,f),far=judge(T[N[j]],T[N[i]],names=names); print(f"{N[j]:>9} / {N[i]:9} {a:4} {b:4} notes: straight {l:3.0f}, forest {f:3.0f}   "+", ".join(f"{n} {u:.1f}/{v:.1f}" for d,n,u,v in far[:12 if len(N)<4 else 7]))
