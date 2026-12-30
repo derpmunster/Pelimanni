@@ -251,7 +251,7 @@
     <Param id="bowPhrase" value="308"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-5.66"/>
+    <Param id="outputGain" value="-7.53"/>
   </PelimanniPreset>
   <PelimanniPreset name="Amplified Harp" category="Harmonicas" genre="Blues" character="Raw" version="1"
                    description="Cupped around a microphone, into a small tube amplifier.">
@@ -299,7 +299,7 @@
     <Param id="bowPhrase" value="359"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-3.64"/>
+    <Param id="outputGain" value="-4.24"/>
   </PelimanniPreset>
   <PelimanniPreset name="Tremolo Harmonica" category="Harmonicas" genre="Country &amp; Roots" character="Wide" version="1"
                    description="Two reeds a note, a little apart.">
@@ -364,7 +364,7 @@
     <Param id="reedRegister" value="1"/>
     <Param id="bowPhrase" value="334"/>
     <Param id="bowMelody" value="0"/>
-    <Param id="outputGain" value="-3.68"/>
+    <Param id="outputGain" value="-2.45"/>
   </PelimanniPreset>
   <PelimanniPreset name="Melodica" category="Harmonicas" genre="Jungle" character="Plain" version="1"
                    description="A keyboard that is blown.">
@@ -910,7 +910,7 @@
     <Param id="fxRvDecay" value="1.7"/>
     <Param id="fxRvDamp" value="0.45"/>
     <Param id="bowPhrase" value="310"/>
-    <Param id="outputGain" value="-10.6"/>
+    <Param id="outputGain" value="-9.77"/>
   </PelimanniPreset>
   <PelimanniPreset name="Pavilion Master" category="Accordions" genre="Humppa" character="Classic" version="1"
                    description="All rows out, for a floor full of dancers.">
@@ -6278,7 +6278,7 @@
     <Param id="bowPhrase" value="318"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-4.89"/>
+    <Param id="outputGain" value="-7.62"/>
   </PelimanniPreset>
   <PelimanniPreset name="Cupped Harp" category="Harmonicas" genre="Blues" character="Raw" version="1"
                    description="Hands closed: dark, with a wah when they open.">
@@ -6302,7 +6302,7 @@
     <Param id="bowPhrase" value="319"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-6.31"/>
+    <Param id="outputGain" value="-7.23"/>
   </PelimanniPreset>
   <PelimanniPreset name="Freight Train" category="Harmonicas" genre="Blues" character="Raw" version="1"
                    description="Chugging on the low holes.">
@@ -6405,7 +6405,7 @@
     <Param id="bowPhrase" value="323"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-6.34"/>
+    <Param id="outputGain" value="-5.72"/>
   </PelimanniPreset>
   <PelimanniPreset name="Amp on Three" category="Harmonicas" genre="Blues" character="Raw" version="1"
                    description="Just warm.">
@@ -6430,7 +6430,7 @@
     <Param id="bowPhrase" value="324"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-7.03"/>
+    <Param id="outputGain" value="-7.73"/>
   </PelimanniPreset>
   <PelimanniPreset name="Harp Through a Spring" category="Harmonicas" genre="Blues" character="Raw" version="1"
                    description="Amplifier, short echo, small room.">
@@ -6485,7 +6485,7 @@
     <Param id="bowPhrase" value="340"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-4.07"/>
+    <Param id="outputGain" value="-6.06"/>
   </PelimanniPreset>
   <PelimanniPreset name="Cowboy Coffee" category="Harmonicas" genre="Country &amp; Roots" character="Raw" version="1"
                    description="Wide open country.">
@@ -6510,7 +6510,7 @@
     <Param id="bowPhrase" value="341"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-6.37"/>
+    <Param id="outputGain" value="-9.4"/>
   </PelimanniPreset>
   <PelimanniPreset name="Dusty Trail" category="Harmonicas" genre="Country &amp; Roots" character="Raw" version="1"
                    description="The horse knows the way.">
@@ -6533,7 +6533,7 @@
     <Param id="bowPhrase" value="342"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-5.93"/>
+    <Param id="outputGain" value="-4.41"/>
   </PelimanniPreset>
   <PelimanniPreset name="Folk Singer's Rack" category="Harmonicas" genre="Country &amp; Roots" character="Raw" version="1"
                    description="No hands at all: they are on the guitar.">
@@ -6558,7 +6558,7 @@
     <Param id="bowPhrase" value="343"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-5.07"/>
+    <Param id="outputGain" value="-3.62"/>
   </PelimanniPreset>
   <PelimanniPreset name="Boom-Chick Harp" category="Harmonicas" genre="Country &amp; Roots" character="Raw" version="1"
                    description="Short chords for a train beat.">
@@ -6583,7 +6583,7 @@
     <Param id="bowPhrase" value="344"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-5.74"/>
+    <Param id="outputGain" value="-4.32"/>
   </PelimanniPreset>
   <PelimanniPreset name="Two-Hole Shake" category="Harmonicas" genre="Blues" character="Raw" version="1"
                    description="Fast shakes between two holes.">
@@ -6609,7 +6609,7 @@
     <Param id="bowPhrase" value="326"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-4.31"/>
+    <Param id="outputGain" value="-5.06"/>
   </PelimanniPreset>
   <PelimanniPreset name="Fall Off the Note" category="Harmonicas" genre="Blues" character="Raw" version="1"
                    description="Long notes end with a drop.">
@@ -6635,7 +6635,7 @@
     <Param id="bowPhrase" value="327"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-5.55"/>
+    <Param id="outputGain" value="-7.38"/>
   </PelimanniPreset>
   <PelimanniPreset name="Wah Harp" category="Harmonicas" genre="Blues" character="Raw" version="1"
                    description="The hands open on every long note.">
@@ -6660,7 +6660,7 @@
     <Param id="bowPhrase" value="328"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-5.58"/>
+    <Param id="outputGain" value="-4.44"/>
   </PelimanniPreset>
   <PelimanniPreset name="Dirty Reeds" category="Harmonicas" genre="Blues" character="Raw" version="1"
                    description="A throat behind the reeds.">
@@ -6712,7 +6712,7 @@
     <Param id="bowPhrase" value="553"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-5.37"/>
+    <Param id="outputGain" value="-2.94"/>
   </PelimanniPreset>
   <PelimanniPreset name="Standoff at Noon" category="Harmonicas" genre="Film" character="Raw" version="1"
                    description="Two people, one street.">
@@ -6743,7 +6743,7 @@
     <Param id="bowPhrase" value="554"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-6.32"/>
+    <Param id="outputGain" value="-8.39"/>
   </PelimanniPreset>
   <PelimanniPreset name="Prison Yard" category="Harmonicas" genre="Blues" character="Raw" version="1"
                    description="A cheap harp and high walls.">
@@ -6769,7 +6769,7 @@
     <Param id="bowPhrase" value="330"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-7.95"/>
+    <Param id="outputGain" value="-10.1"/>
   </PelimanniPreset>
   <PelimanniPreset name="High Lonesome" category="Harmonicas" genre="Country &amp; Roots" character="Raw" version="1"
                    description="The top holes, clear and thin.">
@@ -6794,7 +6794,7 @@
     <Param id="bowPhrase" value="345"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-6.2"/>
+    <Param id="outputGain" value="-8.45"/>
   </PelimanniPreset>
   <PelimanniPreset name="Low Harp" category="Harmonicas" genre="Blues" character="Raw" version="1"
                    description="Darker reeds for the low end.">
@@ -6844,7 +6844,7 @@
     <Param id="bowPhrase" value="294"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-5.81"/>
+    <Param id="outputGain" value="-4.14"/>
   </PelimanniPreset>
   <PelimanniPreset name="Sailor's Pocket" category="Harmonicas" genre="Sea Songs" character="Raw" version="1"
                    description="A tune to pass the watch.">
@@ -6869,7 +6869,7 @@
     <Param id="bowPhrase" value="295"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-5.94"/>
+    <Param id="outputGain" value="-8.19"/>
   </PelimanniPreset>
   <PelimanniPreset name="Polka in a Pocket" category="Harmonicas" genre="Polka" character="Raw" version="1"
                    description="Small, loud and merry.">
@@ -6893,7 +6893,7 @@
     <Param id="bowPhrase" value="71"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-5.81"/>
+    <Param id="outputGain" value="-4.36"/>
   </PelimanniPreset>
   <PelimanniPreset name="Boom Bap Harp" category="Harmonicas" genre="Hip-Hop" character="Raw" version="1"
                    description="Four bars cut from a blues record.">
@@ -6924,7 +6924,7 @@
     <Param id="bowPhrase" value="516"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-4.91"/>
+    <Param id="outputGain" value="-4.01"/>
   </PelimanniPreset>
   <PelimanniPreset name="Lo-Fi Harp" category="Harmonicas" genre="Lo-Fi" character="Raw" version="1"
                    description="Tired and warm.">
@@ -6959,7 +6959,7 @@
     <Param id="bowPhrase" value="490"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-6.26"/>
+    <Param id="outputGain" value="-5.43"/>
   </PelimanniPreset>
   <PelimanniPreset name="Swamp Machine" category="Harmonicas" genre="House" character="Raw" version="1"
                    description="Dirty blues for a dance floor.">
@@ -7017,7 +7017,7 @@
     <Param id="bowPhrase" value="417"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-6.16"/>
+    <Param id="outputGain" value="-4.4"/>
   </PelimanniPreset>
   <PelimanniPreset name="Dub Harp" category="Harmonicas" genre="Jungle" character="Raw" version="1"
                    description="Short words, long echoes.">
@@ -7047,7 +7047,7 @@
     <Param id="bowPhrase" value="462"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-5.22"/>
+    <Param id="outputGain" value="-3.9"/>
   </PelimanniPreset>
   <PelimanniPreset name="Evening Serenade" category="Harmonicas" genre="Jazz" character="Sweet" version="1"
                    description="Long notes with a warm hand.">
@@ -7199,7 +7199,7 @@
     <Param id="bowPhrase" value="382"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-3.53"/>
+    <Param id="outputGain" value="-4.24"/>
   </PelimanniPreset>
   <PelimanniPreset name="Children's Program" category="Harmonicas" genre="Lo-Fi" character="Sweet" version="1"
                    description="Friendly and simple.">
@@ -7416,7 +7416,7 @@
     <Param id="bowPhrase" value="492"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-8.43"/>
+    <Param id="outputGain" value="-7.42"/>
   </PelimanniPreset>
   <PelimanniPreset name="Rooftop Line" category="Harmonicas" genre="Hip-Hop" character="Sweet" version="1"
                    description="A chorus line without words.">
@@ -7775,7 +7775,7 @@
     <Param id="bowPhrase" value="83"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-3.66"/>
+    <Param id="outputGain" value="-4.35"/>
   </PelimanniPreset>
   <PelimanniPreset name="Faded Photograph" category="Harmonicas" genre="Lo-Fi" character="Wide" version="1"
                    description="A tune half remembered.">
@@ -7835,7 +7835,7 @@
     <Param id="bowPhrase" value="118"/>
     <Param id="bowChords" value="0"/>
     <Param id="bowBass" value="0"/>
-    <Param id="outputGain" value="-3.29"/>
+    <Param id="outputGain" value="-2.57"/>
   </PelimanniPreset>
   <PelimanniPreset name="Tremolo Mist" category="Harmonicas" genre="Ambient" character="Wide" version="1"
                    description="Two reeds in a large room.">
@@ -8118,7 +8118,7 @@
     <Param id="reedHands" value="0.7"/>
     <Param id="bowPhrase" value="348"/>
     <Param id="bowMelody" value="0"/>
-    <Param id="outputGain" value="-3.65"/>
+    <Param id="outputGain" value="-2.43"/>
   </PelimanniPreset>
   <PelimanniPreset name="Trio, Middle Chair" category="Harmonicas" genre="Polka" character="Full" version="1"
                    description="Short chords after the beat.">
@@ -8141,7 +8141,7 @@
     <Param id="reedEnds" value="0.15"/>
     <Param id="bowPhrase" value="74"/>
     <Param id="bowMelody" value="0"/>
-    <Param id="outputGain" value="-4.45"/>
+    <Param id="outputGain" value="-2.6"/>
   </PelimanniPreset>
   <PelimanniPreset name="Soft Chords" category="Harmonicas" genre="Waltz" character="Full" version="1"
                    description="One reed a note, quiet.">
@@ -8164,7 +8164,7 @@
     <Param id="reedRoom" value="0.3"/>
     <Param id="bowPhrase" value="84"/>
     <Param id="bowMelody" value="0"/>
-    <Param id="outputGain" value="-4.7"/>
+    <Param id="outputGain" value="-3.01"/>
   </PelimanniPreset>
   <PelimanniPreset name="Chord Harp Shuffle" category="Harmonicas" genre="Blues" character="Full" version="1"
                    description="Chords that chug.">
@@ -8188,7 +8188,7 @@
     <Param id="reedHands" value="0.4"/>
     <Param id="bowPhrase" value="310"/>
     <Param id="bowMelody" value="0"/>
-    <Param id="outputGain" value="-2.21"/>
+    <Param id="outputGain" value="-1.03"/>
   </PelimanniPreset>
   <PelimanniPreset name="Chord Harp Pad" category="Harmonicas" genre="Ambient" character="Full" version="1"
                    description="A cloud of small reeds.">
@@ -8238,7 +8238,7 @@
     <Param id="reedEnds" value="0.12"/>
     <Param id="bowPhrase" value="398"/>
     <Param id="bowMelody" value="0"/>
-    <Param id="outputGain" value="-4.38"/>
+    <Param id="outputGain" value="-2.88"/>
   </PelimanniPreset>
   <PelimanniPreset name="Old Radio Trio" category="Harmonicas" genre="Jenkka" character="Full" version="1"
                    description="Chords from another time.">
@@ -10198,7 +10198,7 @@
     <Param id="bowBass" value="0"/>
     <Param id="reedWho" value="4"/>
     <Param id="bowPhrase" value="538"/>
-    <Param id="outputGain" value="-6.09"/>
+    <Param id="outputGain" value="-4.61"/>
   </PelimanniPreset>
   <PelimanniPreset name="Reeds Like Strings" category="Synth Blends" genre="Classical" character="Wide" version="1"
                    description="Half accordion, half string section.">
@@ -10794,7 +10794,7 @@
     <Param id="bowBass" value="0"/>
     <Param id="reedWho" value="4"/>
     <Param id="bowPhrase" value="432"/>
-    <Param id="outputGain" value="-7.43"/>
+    <Param id="outputGain" value="-5.66"/>
   </PelimanniPreset>
   <PelimanniPreset name="Acid Accordion" category="Synth Blends" genre="House" character="Hard" version="1"
                    description="Reeds with a filter that squeals.">
@@ -11582,7 +11582,7 @@
     <Param id="bowBass" value="0"/>
     <Param id="reedWho" value="4"/>
     <Param id="bowPhrase" value="504"/>
-    <Param id="outputGain" value="-9.17"/>
+    <Param id="outputGain" value="-6.71"/>
   </PelimanniPreset>
   <PelimanniPreset name="Melodica Dream" category="Synth Blends" genre="Lo-Fi" character="Soft" version="1"
                    description="Half asleep.">
@@ -12468,7 +12468,7 @@
     <Param id="bowBass" value="0"/>
     <Param id="reedWho" value="4"/>
     <Param id="bowPhrase" value="544"/>
-    <Param id="outputGain" value="-6.25"/>
+    <Param id="outputGain" value="-8.44"/>
   </PelimanniPreset>
   <PelimanniPreset name="Organ With Reed Start" category="Synth Blends" genre="House" character="Moving" version="1"
                    description="A reed for the click, an organ for the rest.">

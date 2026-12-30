@@ -88,3 +88,8 @@ The owner: "still sounds very midi-liek", "a bit filtered, louder blows should b
 - **Loud is bright:** from the softest to the hardest blow the treble rises by about 8 to 11 dB (before: 4 to 6). The recordings do not show it clearly; the owner's ear asked for it.
 - The start of a note was right already (players reach it in 15 to 45 ms).
 - `breathe` in `tools/tunes_licks.py` says how loud the notes of blues, tango and house are: phrases, the pressing on over four bars, and what gives way to a kick.
+
+## After listening round 8 (30 December 2026)
+- **Approved:** a recorded player's own pitch line on our Blues Harp ("Harmonica Blues Riffs", freesound 348311). So the slides of the tunes had to become like that line. 170 slides of 22 recordings: S-shaped, .07 s and .05 s more for every half step, about 5 dB softer on the way, and the most common one is a note held bent and let go upwards (`lips`, `slideFor`). Nearly every other note starts a little under itself.
+- **"Lower register needs work":** keys 48 to 65 of the harmonica table rested on three thin recordings. `low_harp.py` draws them again from thirteen players: a hump from 800 to 1500 Hz, less at 440 and over 2 kHz. Run it after `tables.py`.
+- **House:** the chords are stabs in the right hand (`stabs`, color 6, falls in color 10), some slid into from a half step under; the hook has slides, turns and falls.

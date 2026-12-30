@@ -127,12 +127,36 @@ def blues(style, name, number, rng, T, minor):
     return chords, lead, [left] * 12, set()
 
 
-# ---- House: a hook of two bars that comes round, and the silences around it: the chords leave holes, the left hand drops out, and twice everything stops ------
+# ---- House: stabs, whole chords struck short in the rhythm of a house piano, and a hook that answers them with slides, turns and falls. Everything stops in the
+# fourth and the eighth bar, and one half of the tune leaves the other room ------------------------------------------------------------------------------------
 HOOK = dict(
-    hooks=["5/3 5/3 8/4 r/6 | r/16", "r/2 3/2~ 5/4 8/4 r/4 | r/10 7/2~ 5/4", "8/4~ 7/2~ 5/4 r/6 | r/6 5/3 3/3 r/4", "1/3 3/3 5/4 r/6 | r/8 3/3 1/3 r/2", "5/4 r/2 5/4 r/6 | r/4 3/2~ 5/4 r/6", "r/4 8/4~ 7/2 r/6 | 5/3 7/3 8/4 r/6", "3/3 3/3 5/4 r/6 | r/6 3/3 1/3 r/4"],
-    turns=["8/4~ 7/4~ 5/4 r/4 | 5/4 r/12", "3/4~ 5/4~ 8/4 r/4 | 7/3 5/3 r/10", "r/4 5/4~ 7/4 r/4 | 8/4 r/12", "5/4~ 3/4 r/8 | 1/3 1/3 r/10"],
-    left=["2c3 6c3 14c2 0R3 6R3 14F2 | 2c3 10c3 0R3 11O2", "0c4 6c4 0R4 6R3 14L2 | 0c4 0R4 10R3", "2c3 6c3 10c3 0R3 4R3 8R3 | 2c3 6c3 0R3 4R3", "0C5 10c3 0R4 10F3 | 0C5 0R4 6R3"],
-    stops=["0c3 0R3 6c3 6R3", "0c4 0R4", "2c3 6c3 0R3"], bare=["0R3", "0R3 14F2", "0c3 0R3"])
+    hooks=["5/3' 5/2. 8/4f r/7 | r/10 3/2~ 4/2~ 5/2.", "r/2 3/2~ 5/3b 8/4f r/5 | r/8 (8 7 5 3)/4~ 5/4", "8/3' 7/1~ 5/4 r/8 | r/6 5/2. 3/1~ 4/1~ 5/3b r/3", "1/2. 1/1. 3/3b 5/4q r/6 | r/8 3/2~ 2/2~ 1/2. r/2", "r/4 8/3b 8/1. 7/2~ 5/2. r/4 | 5/2. 7/2~ 8/6f r/6",
+           "r/6 3/2~ 5/2. 5/1. 7/1~ 8/4f | r/12 5/1~ 7/1~ 5/2.", "5/2.> 5/1. r/1 5/2. (5 7 8)/2~ 9/4b r/4 | r/8 8/2~ 7/2~ 5/4f"],
+    turns=["8/2.> 8/1. 7/1~ 5/4b r/8 | (1 2 3 5)/4~ 8/4f r/8", "3/2~ 5/2~ 8/4b r/8 | 7/2. 5/2. 3/2~ 5/6f r/4", "r/4 5/2~ 7/2~ 8/4q r/4 | 9/3b 8/1~ 7/4f r/8", "5/3b 3/1. r/4 5/2~ 7/2~ 8/4f | 1/2. 1/2. r/12"],
+    # stabs: the sixteenths they fall on, two bars; a / before one slides into it from the chord a half step under; f lets it fall away
+    stabs=["0 3 6 10 12 | 0 3 6 10f", "/2 5 8 11 14 | 2 5 /10 13f", "0 3 6 /11 14 | 3 6 11f", "/3 6 10 13 | 0 3 /6 11f", "0 3 6 9 12 14 | 0 3 6 /10f", "2 6 9 /14 | 2 6 9 12f", "/0 4 7 10 | 0 4 7 /12f", "3 6 /10 14 | 3 6 7 10f"],
+    left=["0R3 6R2 10c2 10O2 14F2 | 0R3 6R2 10c2 11L2", "2c2 2R3 6R3 10c2 10R3 14O2 | 2c2 2R3 6R3 10F3 14L2", "0R4 6c2 7R2 10F3 14c2 | 0R4 6R3 10c2 14L2", "0R3 3R2 6c2 8R3 11O2 | 0R3 6F3 10c2 14L2"],
+    stops=["0R3 3R2", "0R4", "2R3 6R3"], bare=["0R3", "0R3 14F2"])
+
+
+def stabs(text, bars, first, rng, T, unit, bar):
+    """The chords as they are struck: four notes, close together, always as near to the ones before as they get."""
+    out, before = [], 67
+    for i, now in enumerate(bars):
+        half = text.split("|")[i % 2].split()
+        pcs = [(T.HOME + p) % 12 for p in now[0][1]]
+        tones = sorted(p for p in range(58, 82) if p % 12 in pcs)
+        size = min(4, len(pcs) + 1) if len(pcs) == 3 else 4
+        shapes = [tones[k:k + size] for k in range(len(tones) - size + 1)]
+        shape = min(shapes, key=lambda q: abs(sum(q) / len(q) - before)); before = .5 * (sum(shape) / len(shape)) + .5 * 67
+        if i % 4 == 3: half = [w for w in half if int(re.sub(r"\D", "", w)) <= 6] or half[:1]              # (and stop)
+        for k, w in enumerate(half):
+            at = int(re.sub(r"\D", "", w)); falls, slid = "f" in w, "/" in w and (first + i) * 16 + at > 0
+            t, long = (first + i) * bar + at * unit, (4 if falls else 2) * unit
+            if slid:
+                out += [(t - unit, unit + 1, n - 1, .60, 6, "~") for n in shape]
+            out += [(t, long if falls else round(long * .8), n, .74 + (.03 if n == shape[-1] else 0) + (.05 if slid or k == 0 else 0), 10 if falls else 6, "" if falls else ".") for n in shape]
+    return out
 
 
 def house(style, name, number, rng, T, book):
@@ -140,14 +164,22 @@ def house(style, name, number, rng, T, book):
     a, e = [b[:1] for b in a], [b[:1] for b in e]
     hook, turn, last = rng.choice(HOOK["hooks"]), *rng.sample(HOOK["turns"], 2)
     chords, lead = a + e, []
-    for text in (hook, turn, hook, last):
+    # who begins: the stabs alone, and the hook comes on top of them; or the hook, and the stabs come in under it
+    first = rng.random() < .6
+    for part, text in enumerate((hook, turn, hook, last)):
         notes, n = figure(text, 16)
-        for bar in (0, 1): lead.append(([(t - 16 * bar, d, w, how) for t, d, w, how in notes if t // 16 == bar], None))
+        for bar in (0, 1):
+            quiet = first and part == 0
+            lead.append(([(t - 16 * bar, d, w, how) for t, d, w, how in notes if t // 16 == bar] if not quiet else [], None))
     lead = [(fig, chords[i]) for i, (fig, _) in enumerate(lead)]
     one, two = (p.strip() for p in rng.choice(HOOK["left"]).split("|"))
     stop, bare = rng.choice(HOOK["stops"]), rng.choice(HOOK["bare"])
-    # (the fourth and the eighth bar stop, and nothing sounds until the next one; in the fifth the hook stands alone)
-    return chords, lead, [one, two, one, stop, bare, two, one, stop], set(range(4, 8)) if rng.random() < .4 else set()
+    struck = rng.choice(HOOK["stabs"]), rng.choice(HOOK["stabs"])
+    unit, bar = style["unit"], style["bar"]
+    hits = stabs(struck[0], chords[:4], 0, rng, T, unit, bar) if first else stabs(struck[0], chords[2:4], 2, rng, T, unit, bar)
+    hits += stabs(struck[0] if first or rng.random() < .5 else struck[1], chords[4:], 4, rng, T, unit, bar)
+    # (the fourth and the eighth bar stop, and nothing sounds until the next one)
+    return chords, lead, [one, two, one, stop, bare if not first else one, two, one, stop], sorted(hits)
 
 
 def sung(T, scale, lead, bar, unit, low, high, swell, rng, strong):
@@ -225,6 +257,7 @@ def breathe(kind, rows, bar, total):
         # On top of a kick on every beat: what falls on the kick gives way to it, the offbeats push, the sixteenths between them are ghosts.
         step = lambda t: {0: -.12, 1: -.16, 2: .12, 3: -.08}[t % 12 // 3]
         rows[0] = again(lead, lambda i, t, d, n: .7 * step(t) + (.05 if d >= 12 else 0) + .04 * ((t // bar) % 4 == 3))
+        rows[1] = again(rows[1], lambda i, t, d, n: .8 * step(t) + (.06 if t % 24 >= 12 else 0))
         rows[-2] = again(chords, lambda i, t, d, n: step(t) + (.05 if t % 24 >= 12 else 0) + .02 * ((t // bar) % 4)); rows[-1] = again(basses, lambda i, t, d, n: .5 * step(t) + .03)
     return rows
 
@@ -240,7 +273,8 @@ def write(style, name, number, rng, mood, T):
     total = len(lead) * bar
     writer = T.Writer(style, rng, book["scale"])
     rows = [notes]
-    if second: rows.append(T.seconds_voice(style, bars, chords, rng, unit, bar, writer, second))
+    if kind == "house": rows.append(second)
+    elif second: rows.append(T.seconds_voice(style, bars, chords, rng, unit, bar, writer, second))
     c, b = T.left_hand(left, chords, unit, bar)
     rows += [c, b]
     rows = breathe(kind, rows, bar, total)

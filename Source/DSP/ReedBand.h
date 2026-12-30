@@ -131,6 +131,7 @@ public:
         const bool standard = left && ! written && want.leftHand == (int) LeftHand::standard;
         auto& c = colors[(size_t) color]; const float since = (float) (clock - c.last); c.last = clock;
         Read r = read (I, lane, velocity, e, since);
+        if (want.choice == idBluesHarp && r.bendFrom != 0.0f) lips (r, e.lasts);
         if (standard && note >= want.split - 12)
         {
             chordKey (I, key, note, velocity, e, r);
@@ -155,11 +156,14 @@ public:
             {
                 only->held = false; only->slid = true; slurred = true;
                 // Slurred and bent: the mouth draws the same reed from the note before, up to a whole step.
-                if (const int from = only->note - note; drawn && from != 0 && std::abs (from) <= 2) { r.bendFrom = (float) from; r.bendFor = want.choice == idBluesHarp ? clampf (0.3f * e.lasts, 0.06f, 0.2f) : 0.05f; }
+                if (const int from = only->note - note; drawn && from != 0 && std::abs (from) <= 2) { r.bendFrom = (float) from; r.bendFor = 0.05f; r.bendHeld = 0.0f; if (want.choice == idBluesHarp) { r.bendFor = slideFor (r.bendFrom, e.lasts); r.bendHeld = 0.02f * rng.nextUnipolar(); } }
                 // (and so does a slur of half a step on a blues harp, whatever the note is colored)
-                else if (from != 0 && std::abs (from) == 1 && want.choice == idBluesHarp && want.bends == (int) ReedBends::natural) { r.bendFrom = (float) from; r.bendFor = 0.05f; }
+                else if (from != 0 && std::abs (from) == 1 && want.choice == idBluesHarp && want.bends == (int) ReedBends::natural) { r.bendFrom = (float) from; r.bendFor = slideFor (r.bendFrom, e.lasts); r.bendHeld = 0.0f; }
             }
         }
+        // Nearly every other note of a recorded blues harp starts a little under itself: the mouth is still on its way.
+        if (want.choice == idBluesHarp && ! slurred && lane == (int) ReedLane::automatic && r.bendFrom == 0.0f && r.grace == 0.0f && r.trill == 0.0f && r.shake == 0.0f)
+            if (const float dice = rng.nextUnipolar(); dice < 0.9f * want.human) { r.bendFrom = -(0.15f + 0.45f * rng.nextUnipolar()) * std::min (1.5f, 2.0f * want.human); r.bendHeld = 0.0f; r.bendFor = 0.045f + 0.05f * rng.nextUnipolar(); }
         add (I, key, note, velocity, e, r, left, left ? leftRows (I) : rightRows (I), 1.0f, slurred);
         pushAir (left ? 1 : 0, velocity, r, slurred);
     }
@@ -216,11 +220,11 @@ private:
     using Tongue = DrawnTongue;
 #endif
     /** How a note is to be played. */
-    struct Read { float push = 0.5f, louder = 0.0f, shortens = 0.0f, bendFrom = 0.0f, bendFor = 0.09f, fall = 0.0f, trill = 0.0f, grace = 0.0f, shake = 0.0f, wah = 0.0f, rough = 0.0f, swells = 0.0f; };
+    struct Read { float push = 0.5f, louder = 0.0f, shortens = 0.0f, bendFrom = 0.0f, bendFor = 0.09f, bendHeld = 0.0f, fall = 0.0f, trill = 0.0f, grace = 0.0f, shake = 0.0f, wah = 0.0f, rough = 0.0f, swells = 0.0f; };
     struct Note
     {
         NoteKey key = kInvalidNoteKey; bool on = false, held = false, left = false, slid = false; int note = 60, color = 0, rows = 0, row[kRows] {}, reedKey[kRows] {}; uint8_t in = 0;
-        float beats = 0.25f, uneven = 0.0f;                     // the tremolo of a harp: where it is, and how unsteady
+        float beats = 0.25f, uneven = 0.0f, wasAt = 0.0f, slides = 0.0f;                     // the tremolo of a harp: where it is, and how unsteady
         float velocity = 0.7f, own = 1.0f, share = 1.0f, pan = 0.0f, tuned[kRows] {}, level[kRows] {}, bright[kRows] {};
         NoteExpression expression; Read how; double began = -10.0, ended = 0.0; uint64_t age = 0; float blooms = 0.0f, leans = 0.0f;
         float volume = 1.0f, bend = 0.0f, ran = 0.0f, key0 = 0.0f, target = 0.0f, pressure = 0.0f, timbre = 0.5f, swell = 0.0f, vibrato = 1.0f, modBend = 0.0f, modGain = 1.0f, modBright = 0.0f, octaves = 0.0f, envelope = 0.0f, filterMix = 0.0f, gainL = 0.0f, gainR = 0.0f, loud = -100.0f, sways = 0.0f, offset = 0.0f, thin = 0.0f, thinState = 0.0f;
@@ -302,7 +306,7 @@ private:
         for (auto& t : n.reed) t.rest();
         n.key = key; n.on = n.held = true; n.left = left; n.slid = false; n.note = note; n.color = clampi (e.colour, 0, 15); n.velocity = velocity; n.share = share; n.expression = e; n.how = r; n.began = clock; n.blooms = r.swells > 0.0f ? 0.0f : rng.nextBipolar() + 0.6f; n.leans = rng.nextBipolar() - 0.2f; n.age = ++ages;
         n.volume = e.volume * e.part; n.bend = e.pitchBendSemis; n.pressure = e.pressure; n.timbre = e.timbre; n.swell = e.swell; n.vibrato = e.vibrato; n.modBend = 0.0f; n.modGain = 1.0f; n.modBright = 0.0f; n.octaves = 0.0f; n.envelope = 1.0f; n.filterMix = 0.0f;
-        n.gainL = n.gainR = 0.0f; n.loud = -100.0f; n.sways = 0.0f; n.beats = 0.25f; n.uneven = 0.0f; n.offset = n.ran = n.key0 = n.target = 0.0f; n.step = 0; n.thin = n.thinState = 0.0f; for (auto& z : n.z) for (auto& v : z) v = 0.0f;
+        n.gainL = n.gainR = 0.0f; n.loud = -100.0f; n.sways = 0.0f; n.beats = 0.25f; n.uneven = 0.0f; n.wasAt = r.bendFrom; n.slides = 0.0f; n.offset = n.ran = n.key0 = n.target = 0.0f; n.step = 0; n.thin = n.thinState = 0.0f; for (auto& z : n.z) for (auto& v : z) v = 0.0f;
         n.pan = left ? -0.45f : clampf (0.25f + ((float) note - 72.0f) * 0.012f, 0.0f, 0.55f); if (I.oneBreath > 0.5f || ! hasLeft (I)) n.pan = clampf (((float) note - 72.0f) * 0.008f, -0.2f, 0.2f);
         n.in = rows.in; n.rows = 0;
         const int who = want.choice; const float spread = 2.0f * want.musette, tuner = 2.0f * want.tuning;
@@ -419,7 +423,8 @@ private:
             // Its pitch: a bend is the finger's, the lips', or the pressure's own.
             float bend = n.bend, run = 0.0f; if (want.bends == (int) ReedBends::real) bend = realBend (I, n.note, bend); else if (want.bends == (int) ReedBends::natural) run = slideOn (I, n, bend);
             float goes = 0.0f;
-            if (n.how.bendFrom != 0.0f) goes += n.how.bendFrom * (harp ? std::exp (-std::pow (age / n.how.bendFor, 1.6f)) : std::exp (-3.0f * age / n.how.bendFor));      // (185 slides of recorded harmonicas: .6 of a half step in 50 ms, most of it early)
+            if (n.how.bendFrom != 0.0f && want.choice == idBluesHarp) goes += n.how.bendFrom * (1.0f - smooth ((age - n.how.bendHeld) / n.how.bendFor));
+            else if (n.how.bendFrom != 0.0f) goes += n.how.bendFrom * (harp ? std::exp (-std::pow (age / n.how.bendFor, 1.6f)) : std::exp (-3.0f * age / n.how.bendFor));      // (185 slides of recorded harmonicas: .6 of a half step in 50 ms, most of it early)
             if (n.how.fall != 0.0f && n.held && e.lasts > 0.0f) goes += n.how.fall * clampf ((age - e.lasts + 0.22f) / 0.22f, 0.0f, 1.0f);
             goes += 0.01f * deep * wave * (harp ? 5.0f : 3.0f); n.sways = goes;
             float step = run;
@@ -428,7 +433,9 @@ private:
             if (step != n.offset) { if (run != n.ran) { n.ran = run; if (want.clicks > 0.0f) click (n.left, true, 0.5f * n.velocity, n.note + (int) run); } n.offset = step; for (int i = 0; i < n.rows; ++i) n.reed[i].change (0.6f); }
             wah = std::max (wah, n.how.wah); rough = std::max (rough, n.how.rough * (n.held ? 1.0f : 0.0f));
             const float bent = harp ? std::max (0.0f, -(bend + goes) - 0.05f) : 0.0f;                                                         // (a reed drawn down by the mouth is softer and darker)
-            const float softer = harp ? dbToGain (-4.0f * std::min (2.0f, bent)) : bend + goes < -0.05f && want.bends != (int) ReedBends::free && I.family != ReedFamily::electric ? dbToGain (-3.0f * std::min (2.0f, -(bend + goes))) : 1.0f;
+            // (While the lips move, the reed gets less air: recorded slides are some 5 dB softer on the way than before and after.)
+            float slips = 1.0f; if (want.choice == idBluesHarp) { const float at = bend + run + goes, speed = std::abs (at - n.wasAt) / dt; if (age > 0.03f) n.slides += (clampf ((speed - 2.5f) / 9.0f, 0.0f, 1.0f) - n.slides) * std::min (1.0f, dt / 0.012f); n.wasAt = at; slips = dbToGain (-5.0f * n.slides); }
+            const float softer = slips * (harp ? dbToGain (-4.0f * std::min (2.0f, bent)) : bend + goes < -0.05f && want.bends != (int) ReedBends::free && I.family != ReedFamily::electric ? dbToGain (-3.0f * std::min (2.0f, -(bend + goes))) : 1.0f);
             float own[2][kBlock]; std::fill (own[0], own[0] + block, 0.0f); bool any = false, boxedHere = false; if (n.in != 0) std::fill (own[1], own[1] + block, 0.0f);
             const bool open = n.held; const float ring = 1.0f; (void) ring;
             for (int i = 0; i < n.rows; ++i)
@@ -530,6 +537,16 @@ private:
         A mouth draws a reed down as far as its hole lets it, and takes the next hole for more; whoever comes from below meets each reed bent and lets it rise.
         A finger cannot: a reed of an accordion sags by a third of a half step at most, so whatever is farther is a run over the keys, white ones on a piano
         keyboard and every one on buttons. A slide that comes to rest always rests on the note that was asked for. */
+    /** How long a player's slide takes, in seconds (170 slides of recorded harps: .07 to .13, some longer the farther it goes; at leisure where the note is long). */
+    float slideFor (float far, float lasts) noexcept { const float t = (0.07f + 0.05f * std::abs (far)) * (1.0f + 0.3f * rng.nextBipolar()) * (1.0f + 1.4f * clampf ((lasts - 0.4f) / 0.9f, 0.0f, 1.0f)); return lasts > 0.0f ? std::min (t, 0.55f * lasts) : t; }
+    /** A note that is bent into. As often as not a player lands on the bent note, stays there, and lets it go: the note says two things. In a short one there is only the scoop. */
+    void lips (Read& r, float lasts) noexcept
+    {
+        const float dice = rng.nextUnipolar(), size = rng.nextUnipolar();
+        if (lasts > 0.32f && dice < 0.6f) { r.bendFrom = -(0.75f + 0.45f * size) * clampf (-r.bendFrom / 0.72f, 0.5f, 1.4f); r.bendHeld = lasts * (0.16f + 0.24f * rng.nextUnipolar()); r.bendHeld = std::min (r.bendHeld, 0.5f); }
+        else r.bendHeld = 0.015f * size;
+        r.bendFor = slideFor (r.bendFrom, lasts);
+    }
     static float smooth (float x) noexcept { x = clampf (x, 0.0f, 1.0f); return x * x * (3.0f - 2.0f * x); }
     /** The tremolo of a harp comes from the throat: it starts slowly, runs a little faster as the note goes on, never beats quite evenly, and it is
         dips in the air more than a wave (recorded players: 4 to 8 a second, 1 to 4 dB of loudness, and only 3 to 9 cents of pitch). */
