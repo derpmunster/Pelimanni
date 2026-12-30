@@ -577,7 +577,7 @@ int main (int argc, char** argv)
 
     // 7c) the page a window opens on. The checks of the window need the knobs of the Synth page, so it is put there by hand:
     // a build machine's screen is narrower than the window, and the tabs lie outside it, where no click arrives.
-    check (windowPage (plug, -1) == 3, "a new window opens on the Browser");
+    check (windowPage (plug, -1) == 4, "a new window opens on Play");
     check (windowPage (plug, 0) == 0, "and on another page when that one was open last");
 
 #ifdef _WIN32

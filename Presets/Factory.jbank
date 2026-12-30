@@ -76,7 +76,8 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="1"/>
-    <Param id="outputGain" value="-4"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="outputGain" value="-2.99"/>
   </PelimanniPreset>
   <PelimanniPreset name="Midnight Chamber" category="Accordions" genre="Jazz" character="Warm" version="1"
                    description="Low and middle row from inside the tone chamber.">
@@ -94,6 +95,7 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="7"/>
+    <Param id="reedRegister" value="1"/>
     <Param id="reedBright" value="0.35"/>
     <Param id="reedRoom" value="0.3"/>
     <Param id="outputGain" value="-6.51"/>
@@ -114,8 +116,9 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="8"/>
+    <Param id="reedRegister" value="1"/>
     <Param id="reedBite" value="0.7"/>
-    <Param id="outputGain" value="-6.11"/>
+    <Param id="outputGain" value="-6.83"/>
   </PelimanniPreset>
   <PelimanniPreset name="Harbor Concertina" category="Accordions" genre="Folk" character="Small" version="1"
                    description="Small, dry and close.">
@@ -133,6 +136,7 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="9"/>
+    <Param id="reedRegister" value="1"/>
     <Param id="outputGain" value="-4.06"/>
   </PelimanniPreset>
   <PelimanniPreset name="Village Garmon" category="Accordions" genre="Folk" character="Bright" version="1"
@@ -151,7 +155,8 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="10"/>
-    <Param id="outputGain" value="-3.82"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="outputGain" value="-6.99"/>
   </PelimanniPreset>
   <PelimanniPreset name="Bandoneon" category="Bandoneon" genre="Tango" character="Dark" version="1"
                    description="Two reeds an octave apart, both hands on one bellows.">
@@ -169,8 +174,9 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="2"/>
+    <Param id="reedRegister" value="1"/>
     <Param id="reedBite" value="0.5"/>
-    <Param id="outputGain" value="-1.11"/>
+    <Param id="outputGain" value="-5.47"/>
   </PelimanniPreset>
   <PelimanniPreset name="Concert Bayan" category="Bayan" genre="Concert" character="Noble" version="1"
                    description="Broad reeds without tremolo, down to the lowest E.">
@@ -188,7 +194,8 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="3"/>
-    <Param id="outputGain" value="-4.36"/>
+    <Param id="reedRegister" value="6"/>
+    <Param id="outputGain" value="-8.8"/>
   </PelimanniPreset>
   <PelimanniPreset name="Bayan Organ Bass" category="Bayan" genre="Concert" character="Noble" version="1"
                    description="The low rows for slow chords.">
@@ -227,6 +234,7 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="4"/>
+    <Param id="reedRegister" value="1"/>
     <Param id="reedHands" value="0.4"/>
     <Param id="reedVibrato" value="0.3"/>
     <Param id="outputGain" value="-5.38"/>
@@ -247,6 +255,7 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="4"/>
+    <Param id="reedRegister" value="1"/>
     <Param id="reedHands" value="0.15"/>
     <Param id="reedAmp" value="0.6"/>
     <Param id="reedVibrato" value="0.35"/>
@@ -268,8 +277,9 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="5"/>
+    <Param id="reedRegister" value="1"/>
     <Param id="reedVibrato" value="0.35"/>
-    <Param id="outputGain" value="-2.49"/>
+    <Param id="outputGain" value="-4.5"/>
   </PelimanniPreset>
   <PelimanniPreset name="Tremolo Harmonica" category="Harmonicas" genre="Folk" character="Wide" version="1"
                    description="Two reeds a note, a little apart.">
@@ -287,7 +297,8 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="11"/>
-    <Param id="outputGain" value="-4"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="outputGain" value="-3.33"/>
   </PelimanniPreset>
   <PelimanniPreset name="Bass Harmonica" category="Harmonicas" genre="Folk" character="Deep" version="1"
                    description="Octaves at the bottom.">
@@ -305,7 +316,8 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="12"/>
-    <Param id="outputGain" value="-4.74"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="outputGain" value="-3.56"/>
   </PelimanniPreset>
   <PelimanniPreset name="Melodica" category="Harmonicas" genre="Dub" character="Plain" version="1"
                    description="A keyboard that is blown.">
@@ -323,6 +335,7 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="14"/>
+    <Param id="reedRegister" value="1"/>
     <Param id="outputGain" value="-4.15"/>
   </PelimanniPreset>
   <PelimanniPreset name="Transistor Accordion" category="Electronic Accordions" genre="Dance" character="Electric" version="1"
@@ -341,7 +354,8 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="6"/>
-    <Param id="outputGain" value="-3.3"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="outputGain" value="-4.65"/>
   </PelimanniPreset>
   <PelimanniPreset name="Tube Accordion" category="Electronic Accordions" genre="Dance" character="Electric" version="1"
                    description="The warm one with glowing glass inside.">
@@ -359,7 +373,8 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="15"/>
-    <Param id="outputGain" value="-4.8"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="outputGain" value="-7.42"/>
   </PelimanniPreset>
   <PelimanniPreset name="Accordion with a Module" category="Electronic Accordions" genre="Dance" character="Electric" version="1"
                    description="Late 1970s: reeds and a synth in one case.">
@@ -377,7 +392,8 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="16"/>
-    <Param id="outputGain" value="-3.77"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="outputGain" value="-3.06"/>
   </PelimanniPreset>
   <PelimanniPreset name="Digital Accordion" category="Electronic Accordions" genre="Dance" character="Clean" version="1"
                    description="The newest one, clean and even.">
@@ -395,6 +411,7 @@
     <Param id="fxRvDecay" value="0.9"/>
     <Param id="fxRvDamp" value="0.5"/>
     <Param id="reedWho" value="17"/>
+    <Param id="reedRegister" value="8"/>
     <Param id="outputGain" value="-3.46"/>
   </PelimanniPreset>
   <PelimanniPreset name="Pavilion Pad" category="Synth Blends" genre="Cinematic" character="Wide" version="1"

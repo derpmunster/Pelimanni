@@ -484,6 +484,7 @@ Choice::Choice (APVTS& state, const juce::String& paramID, const juce::String& p
     }
     box.setTitle (name.isNotEmpty() ? name : state.getParameter (paramID)->getName (64));
     addAndMakeVisible (box);
+    setting = state.getParameter (paramID);
     attachment = std::make_unique<juce::ParameterAttachment> (*state.getParameter (paramID), [this] (float v) { box.setSelectedId (juce::roundToInt (v) + 1, juce::sendNotificationSync); });
     box.addListener (this);
     attachment->sendInitialUpdate();
@@ -499,7 +500,10 @@ Choice::Choice (const juce::String& printedName, const juce::StringArray& words)
 
 void Choice::comboBoxChanged (juce::ComboBox*)
 {
-    if (attachment != nullptr && box.getSelectedId() > 0) attachment->setValueAsCompleteGesture ((float) (box.getSelectedId() - 1));      // (does nothing when it has that value already)
+    if (attachment == nullptr || box.getSelectedId() <= 0) return;
+    const int now = box.getSelectedId() - 1; const bool picked = juce::roundToInt (setting->convertFrom0to1 (setting->getValue())) != now;      // (else a preset or the host has set it)
+    attachment->setValueAsCompleteGesture ((float) now);
+    if (picked && onPicked) onPicked (now);
 }
 
 void Choice::setBare()

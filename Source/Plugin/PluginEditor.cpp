@@ -4,6 +4,7 @@
   ==============================================================================
 */
 #include "PluginEditor.h"
+#include "PlayPage.h"
 #include "SynthPage.h"
 #include "FxPage.h"
 #include "BowshotsPage.h"
@@ -243,7 +244,7 @@ public:
         table (kFirst, lower, 160.0f, {
             { "JUCE 8", "Raw Material Software" },                { "VST3 SDK", "Steinberg" },
             { "FL Studio SDK", "Image-Line" },                    { "Barlow", "The Barlow Project Authors" },
-            { "Uncial Antiqua", "Astigmatic" },                   { "Almendra", "Ana Sanfelippo" } });
+            { "Almendra", "Ana Sanfelippo" } });
 
         print (g, "More about it", kSecond, lower, title, Colours::print);
         print (g, "A pelimanni is a Finnish folk musician who plays for dancers.", kSecond, line (lower, 0), body, Colours::soft);
@@ -289,7 +290,8 @@ void PelimanniEditor::Canvas::paint (juce::Graphics& g)
         g.fillRect (0, Grid::header - 1, kDesignWidth, 2);
         return;
     }
-    rooms->draw (g, page);
+    rooms->draw (g, page == play ? (int) Rooms::play : page);
+    if (page == play) { g.setGradientFill ({ juce::Colours::black.withAlpha (0.6f), 0.0f, 0.0f, juce::Colours::black.withAlpha (0.35f), 0.0f, 62.0f, false }); g.fillRect (0, 0, kDesignWidth, 62); }      // (words over the lanterns)
     if (getHeight() <= kDesignHeight) return;
     g.setGradientFill ({ Colours::well.darker (0.6f), 0.0f, (float) kDesignHeight, Colours::well, 0.0f, (float) getHeight(), false });     // the keyboard stands on soot
     g.fillRect (0, kDesignHeight, kDesignWidth, getHeight() - kDesignHeight);
@@ -329,6 +331,7 @@ void PelimanniEditor::build()
 
     auto browser = std::make_unique<PresetsPage> (processor);
     presetsPage = browser.get();
+    pages[play]     = std::make_unique<PlayPage> (processor);
     pages[synth]    = std::make_unique<SynthPage> (processor);
     pages[fx]       = std::make_unique<FxPage> (processor);
     pages[bowshots] = std::make_unique<BowshotsPage> (processor);
@@ -392,11 +395,11 @@ void PelimanniEditor::buildHeader()
     after.setTooltip ("The next preset, in the list of the Browser");
     before.onClick = [this] { presetsPage->step (-1); };
     after.onClick  = [this] { presetsPage->step (+1); };
-    presetTitle = &header->add<PresetTitle> ({ 544, 4, 520, 66 });
+    presetTitle = &header->add<PresetTitle> ({ 544, 4, 446, 66 });
     presetTitle->setTooltip ("The preset that is loaded. A click opens the Browser");
     presetTitle->onClick = [this] { showPage (presets); };
 
-    auto& save = header->add<WordButton> ({ 1068, 18, 62, 36 }, "Save", WordButton::Kind::plain);
+    auto& save = header->add<WordButton> ({ 996, 18, 62, 36 }, "Save", WordButton::Kind::plain);
     save.setTooltip ("Saves the sound as a preset of your own");
     save.onClick = [this] { showPage (presets); presetsPage->startSaving(); };
 
@@ -404,9 +407,10 @@ void PelimanniEditor::buildHeader()
         { "Synth",    "The sound: instrument, tone, envelopes and what moves them" },
         { "FX",       "Distortion, phaser, chorus, delay, reverb, equalizer and compressor, in any order" },
         { "Tunebook", "Phrases in the key you hold, in time with the song" },
-        { "Browser",  "Every preset: find one, hear it, load it, and save your own" } };
-    int x = 1160;
-    for (const int i : { (int) presets, (int) synth, (int) fx, (int) bowshots })          // (the Browser stands first, where the work begins)
+        { "Browser",  "Every preset: find one, hear it, load it, and save your own" },
+        { "Play",     "The instrument, its sounds and tunes that fit" } };
+    int x = 1068;
+    for (const int i : { (int) play, (int) presets, (int) synth, (int) fx, (int) bowshots })          // (where the work begins stands first)
     {
         auto& tab = header->add<WordButton> ({ x, 18, 10, 36 }, words[i].first, WordButton::Kind::page, Size::title);
         tab.setSize (tab.bestWidth(), 36);

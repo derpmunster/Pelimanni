@@ -43,7 +43,7 @@ public:
     static constexpr int kDesignHeight = 880;
 
 private:
-    enum PageIndex { synth = 0, fx, bowshots, presets, numPages };
+    enum PageIndex { synth = 0, fx, bowshots, presets, play, numPages };
     struct Canvas : juce::Component
     {
         Canvas()                                 { setComponentID (kCanvasID); setOpaque (true); }

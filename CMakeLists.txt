@@ -86,17 +86,19 @@ if (PELIMANNI_BUILD_PLUGIN)
 
     # The factory presets: one bank, written by tools/make_presets.py
     set (PELIMANNI_PRESET_FILES "${CMAKE_CURRENT_SOURCE_DIR}/Presets/Factory.jbank")
-    # Fonts: Barlow Semi Condensed, Uncial Antiqua, Almendra (SIL Open Font License 1.1, Resources/Fonts/OFL-*.txt)
+    # Fonts: Barlow Semi Condensed, Almendra (SIL Open Font License 1.1, Resources/Fonts/OFL-*.txt)
     set (PELIMANNI_FONT_FILES
         "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Fonts/BarlowSemiCondensed-Regular.ttf"
         "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Fonts/BarlowSemiCondensed-Medium.ttf"
         "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Fonts/BarlowSemiCondensed-SemiBold.ttf"
-        "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Fonts/UncialAntiqua-Regular.ttf"
         "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Fonts/Almendra-Bold.ttf")
     # The rooms of the Scene, one for each page (rendered by tools/look/hall.py)
     set (PELIMANNI_ROOM_FILES)
-    foreach (room synth fx runs presets panel_bare panel_blend panel_wind)
+    foreach (room synth fx runs presets panel_bare panel_blend panel_wind play inst_piano inst_button inst_square inst_harp inst_chromatic inst_melodica inst_electric)
         list (APPEND PELIMANNI_ROOM_FILES "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Look/${room}.jpg")
+    endforeach()
+    foreach (who piano button square harp chromatic melodica electric)
+        list (APPEND PELIMANNI_ROOM_FILES "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Look/inst_${who}_mask.png")
     endforeach()
     juce_add_binary_data (PelimanniData SOURCES ${PELIMANNI_PRESET_FILES} ${PELIMANNI_FONT_FILES} ${PELIMANNI_ROOM_FILES})
 
@@ -108,6 +110,7 @@ if (PELIMANNI_BUILD_PLUGIN)
         Source/Plugin/ControllerMap.cpp
         Source/Plugin/KeyboardView.cpp
         Source/Plugin/Widgets.cpp
+        Source/Plugin/PlayPage.cpp
         Source/Plugin/SynthPage.cpp
         Source/Plugin/InstrumentPanel.cpp
         Source/Plugin/EnvelopeEditor.cpp
@@ -132,7 +135,7 @@ if (PELIMANNI_BUILD_PLUGIN)
             juce::juce_audio_plugin_client
         PUBLIC
             juce::juce_recommended_config_flags
-            juce::juce_recommended_lto_flags
+            $<$<NOT:$<BOOL:${PELIMANNI_FAST_BUILD}>>:juce::juce_recommended_lto_flags>
             juce::juce_recommended_warning_flags)
 
     # The app of the standalone version is our own: it listens to MIDI controllers as they are plugged in.

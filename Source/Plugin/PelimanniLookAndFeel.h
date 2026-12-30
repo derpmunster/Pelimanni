@@ -35,8 +35,8 @@
     Letters: Barlow Semi Condensed (SIL Open Font License 1.1, Resources/Fonts/
     OFL-Barlow.txt), embedded so the window looks the same on every computer, in
     four sizes and three weights, with figures of equal width. The name is set in
-    Uncial Antiqua in every look; in the Scene the name of the preset is too, and the
-    titles are in Almendra (both SIL Open Font License 1.1).
+    Almendra in every look; in the Scene the name of the preset and the titles are too
+    (SIL Open Font License 1.1).
   ==============================================================================
 */
 #pragma once
@@ -148,7 +148,7 @@ namespace Grid
 class Rooms
 {
 public:
-    enum Which { synth = 0, fx, runs, presets, bareBoards, blendBoards, windBoards, count };       // the boards: behind the other tabs of the players
+    enum Which { synth = 0, fx, runs, presets, bareBoards, blendBoards, windBoards, play, count };       // the boards: behind the other tabs of the players
     inline static const juce::Rectangle<int> boards { 24, 156, 432, 320 };                           // where they lie on the Synth page
 
     /** Draws one, so that its left upper corner is that of the design, or of the boards. Drawing it is copying, but for the first time at a size. */
@@ -156,7 +156,7 @@ public:
     {
         const float scale = g.getInternalContext().getPhysicalPixelScaleFactor();
         auto& room = rooms[(size_t) juce::jlimit (0, (int) count - 1, which)];
-        const bool whole = which < bareBoards;
+        const bool whole = which < bareBoards || which == play;
         const int w = juce::roundToInt ((whole ? 1840.0f : (float) boards.getWidth()) * scale), h = juce::roundToInt ((whole ? 880.0f : (float) boards.getHeight()) * scale);
         if (room.getWidth() != w || room.getHeight() != h) room = unpacked (which).rescaled (w, h, juce::Graphics::highResamplingQuality);
         g.setOpacity (1.0f);
@@ -171,7 +171,7 @@ private:
             { BinaryData::synth_jpg, BinaryData::synth_jpgSize },           { BinaryData::fx_jpg, BinaryData::fx_jpgSize },
             { BinaryData::runs_jpg, BinaryData::runs_jpgSize },             { BinaryData::presets_jpg, BinaryData::presets_jpgSize },
             { BinaryData::panel_bare_jpg, BinaryData::panel_bare_jpgSize }, { BinaryData::panel_blend_jpg, BinaryData::panel_blend_jpgSize },
-            { BinaryData::panel_wind_jpg, BinaryData::panel_wind_jpgSize } };
+            { BinaryData::panel_wind_jpg, BinaryData::panel_wind_jpgSize },  { BinaryData::play_jpg, BinaryData::play_jpgSize } };
         last = which;
         return picture = juce::ImageFileFormat::loadFrom (files[which].first, (size_t) files[which].second);
     }
@@ -221,7 +221,7 @@ struct Typefaces
     std::array<juce::Typeface::Ptr, 3> faces { load (BinaryData::BarlowSemiCondensedRegular_ttf,  BinaryData::BarlowSemiCondensedRegular_ttfSize),
                                                load (BinaryData::BarlowSemiCondensedMedium_ttf,   BinaryData::BarlowSemiCondensedMedium_ttfSize),
                                                load (BinaryData::BarlowSemiCondensedSemiBold_ttf, BinaryData::BarlowSemiCondensedSemiBold_ttfSize) };
-    juce::Typeface::Ptr title { load (BinaryData::AlmendraBold_ttf, BinaryData::AlmendraBold_ttfSize) }, name { load (BinaryData::UncialAntiquaRegular_ttf, BinaryData::UncialAntiquaRegular_ttfSize) };
+    juce::Typeface::Ptr title { load (BinaryData::AlmendraBold_ttf, BinaryData::AlmendraBold_ttfSize) };
     std::vector<juce::Font> plain, scenic;      // size by size, three weights each
 
     Typefaces()
@@ -245,7 +245,7 @@ inline juce::Font letters (Size size, Weight weight = Weight::regular)
 inline juce::Font nameLetters (float height)
 {
     juce::SharedResourcePointer<Typefaces> t;
-    return juce::Font (juce::FontOptions (t->name).withPointHeight (height));
+    return juce::Font (juce::FontOptions (t->title).withPointHeight (height));
 }
 
 inline float widthOf (const juce::String& text, const juce::Font& font) { return juce::GlyphArrangement::getStringWidth (font, text); }

@@ -212,6 +212,7 @@ public:
     /** Prints the first word soft, for lists where it means that nothing is chosen ("None", "All genres"). Takes getBox().onChange. */
     void setFirstSoft (std::function<void()> onChange = {});
     juce::ComboBox& getBox() noexcept           { return box; }
+    std::function<void (int)> onPicked;         // somebody has picked another word in the window
 
     void resized() override                     { box.setBounds (getLocalBounds().withTrimmedTop (name.isEmpty() ? 0 : Grid::named - Grid::field)); }
     void paint (juce::Graphics&) override;
@@ -220,6 +221,7 @@ private:
     const juce::String name;
     void comboBoxChanged (juce::ComboBox*) override;
     ParamCombo box;
+    juce::RangedAudioParameter* setting = nullptr;
     std::unique_ptr<juce::ParameterAttachment> attachment;
 };
 

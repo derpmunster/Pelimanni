@@ -45,8 +45,11 @@ SYNTH = dict(reedOn=0, granMix=0, saturation=1)
 
 BANK = []
 def add(category, genre, character, base, rows):
-    for name, change, about in rows: BANK.append(dict(name=name, category=category, genre=genre, character=character, about=about, values=base | change))
-def reeds(who, **k): return ALONE | dict(reedWho=WHO[who]) | k
+    for name, change, about in rows:
+        assert 'reedWho' not in base | change or 'reedRegister' in base | change, name + ': which register?'       # (the default is the piano accordion's)
+        BANK.append(dict(name=name, category=category, genre=genre, character=character, about=about, values=base | change))
+FIRST = dict(piano=8, bayan=6, digital=8)          # the register an instrument starts with, as in ReedInstruments.h (1 where nothing stands here)
+def reeds(who, **k): return ALONE | dict(reedWho=WHO[who], reedRegister=FIRST.get(who, 1)) | k
 
 exec((ROOT / "tools/preset_list.py").read_text())
 

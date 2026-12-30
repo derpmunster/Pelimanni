@@ -77,7 +77,7 @@ public:
     bool isSongPlaying() const noexcept                         { return songPlays.load(); }
     /** Somebody holds a key, here or in the host (any thread). */
     bool isAnyKeyDown() const noexcept                          { for (const auto& k : keysDown) if (k.load() != 0) return true; return false; }
-    /** The page the window was left on: a new one opens on the Browser. Not kept with the project. */
+    /** The page the window was left on: a new one opens on Play. Not kept with the project. */
     int  getWindowPage() const noexcept                         { return windowPage; }
     void setWindowPage (int page) noexcept                      { windowPage = page; }
 
@@ -191,7 +191,7 @@ private:
     std::array<std::atomic<uint32_t>, 4> keysDown {}, keysHeard {};
     std::atomic<bool> keyboardShown { false }, trying { false }, songPlays { false };
     std::atomic<uint64_t> tryRequest { 0 };                     // notes in the lower half (255: none), beats times 16 above them, bit 63: there is one
-    int windowPage = 3;
+    int windowPage = 4;
     std::atomic<uint32_t> midiCount { 0 };
 
     std::array<float, kScopeSize> scope {};

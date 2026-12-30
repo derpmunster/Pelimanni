@@ -98,7 +98,7 @@ InstrumentPanel::InstrumentPanel (PelimanniProcessor& p) : state (p.getState())
 
     lamp (state, 40, 92, reedOn, "Reeds", "An accordion, a harmonica or one of their relatives, for every note", Size::title);
     section (40, 88, 760);
-    choice (state, 40, 126, 232, reedWho, {}, "Whose reeds sound");
+    choice (state, 40, 126, 232, reedWho, {}, "Whose reeds sound").onPicked = [this] (int i) { setParameterValue (state, ParamIDs::reedRegister, (float) (dsp::reedInstrumentAt (i).first + 1)); setParameterValue (state, ParamIDs::reedLeftRegister, 1.0f); };
     left = &choice (state, 288, 126, 152, reedLeft, {}, "What the keys under the split play. Standard bass: the lower octave is the bass notes, the upper one chords: a key alone is major, with the minor third over it minor, with the seventh a seventh chord. Free bass: every key its own note");
     split = &fine (state, { 456, 128, 184, FineSetting::rowHeight }, reedSplit, "Below", "The left hand has the keys under this one", FineSetting::Style::row);
     for (int i = 0; i < (int) registers.size(); ++i)
