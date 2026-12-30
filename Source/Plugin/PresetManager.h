@@ -20,7 +20,7 @@
       User      one .preset file each in <documents>/Pelimanni/Presets. A user
                 preset may name any category, genre and character, also new ones.
     A preset can also be loaded from and saved to a file anywhere.
-    Favourites are kept in <documents>/Pelimanni/Favourites.txt.
+    Favourites are kept in <documents>/Pelimanni/Favorites.txt.
   ==============================================================================
 */
 #pragma once

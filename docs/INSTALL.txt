@@ -1,10 +1,10 @@
-PELIMANNI 0.2.0 - INSTALLING ON WINDOWS
+PELIMANNI 0.1.0 - INSTALLING ON WINDOWS
 =======================================
 
 Pelimanni is freeware. There is no activation and no account, and it never
 goes online.
 
-The quick way is the installer, Pelimanni-0.2.0-Windows-Installer.exe, a
+The quick way is the installer, Pelimanni-0.1.0-Windows-Installer.exe, a
 download of its own beside this one. It finds your FL Studio, puts every part
 in its place and can take all of it away again.
 
@@ -36,7 +36,7 @@ pan, volume, release and Mod X / Mod Y from the piano roll.
       vibrato, like aftertouch.
     - Note pan, velocity and release velocity work per note. A slower
       release velocity gives a longer release.
-  the Tunebook: the button "To piano roll" puts the phrase into this channel's
+  The Tunebook: the button "To piano roll" puts the tune into this channel's
   piano roll, at the start of the pattern.
   Right-click any knob, box or switch for FL Studio's own menu: Edit events,
   Create automation clip, Link to controller and so on.
@@ -69,7 +69,13 @@ pan, volume, release and Mod X / Mod Y from the piano roll.
 
 PRESETS, PACKS AND YOUR OWN SOUNDS
 ----------------------------------
-  The Browser is the first page. It lists the factory presets from A to Z.
+  A new window opens on Play: the sounds on the left, the instrument with its
+  registers in the middle, and the tunes that fit it on the right. Click a
+  sound, then a tune: it plays in its own tempo until you press Stop, and in
+  the song's tempo when the song plays. Melody, Chords and Bass switch its
+  parts.
+
+  The Browser lists all the factory presets from A to Z.
   Narrow them down on the left (what it is, style, favorites, recent, your
   own, packs), by character, by how they play, or type a word. Click one to
   load it and hear it: Play on click, above the list, switches the hearing
@@ -78,12 +84,12 @@ PRESETS, PACKS AND YOUR OWN SOUNDS
   Three small pictures beside a name say that the preset plays by itself:
       bars            a trance gate
       steps           a filter that moves in time with the song
-      joined notes    a phrase of the Tunebook
+      joined notes    a tune of the Tunebook
 
   Your own files live in  Documents\Pelimanni :
       Presets\        your presets, one .preset file each (Save)
       Packs\          expansion packs, one .jbank file each (Add a pack)
-      Favourites.txt  your stars
+      Favorites.txt  your stars
   When you save, pick a category, genre and character from the menus or type
   new ones of your own: they appear in the lists at once.
   Save to a file and Load a file write and read a preset anywhere.

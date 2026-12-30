@@ -137,7 +137,7 @@ void PresetManager::refresh()
     }
 
     favourites.clear();
-    favourites.addLines (getUserFolder().getChildFile ("Favourites.txt").loadFileAsString());
+    favourites.addLines (getUserFolder().getChildFile ("Favorites.txt").loadFileAsString());
     favourites.removeEmptyStrings();
     recents.clear();
     recents.addLines (getUserFolder().getChildFile ("Recent.txt").loadFileAsString());
@@ -174,7 +174,7 @@ void PresetManager::setFavourite (const Preset& p, bool shouldBe)
 {
     if (shouldBe) favourites.addIfNotAlreadyThere (p.key()); else favourites.removeString (p.key());
     if (getUserFolder().createDirectory())
-        getUserFolder().getChildFile ("Favourites.txt").replaceWithText (favourites.joinIntoString ("\n"));
+        getUserFolder().getChildFile ("Favorites.txt").replaceWithText (favourites.joinIntoString ("\n"));
 }
 
 void PresetManager::remember (int index)

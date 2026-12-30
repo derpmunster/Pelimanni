@@ -39,7 +39,7 @@ SetupIconFile=..\Resources\Brand\Pelimanni.ico
 UninstallDisplayIcon={uninstallexe}
 UninstallDisplayName=Pelimanni
 WizardStyle=modern dark hidebevels
-WizardBackColor=#2d1f18
+WizardBackColor=#0f3138
 WizardImageFile=pictures\side-*.png
 WizardSmallImageFile=pictures\corner-*.png
 WizardSmallImageBackColor=none
@@ -317,13 +317,13 @@ begin
   if not IsDarkInstallMode then Exit;                                      // (Windows' high-contrast colours stay as they are)
   // Lists and fields have the darker blue that they have in the synth.
   WizardForm.ComponentsList.StyleElements := [seBorder];
-  WizardForm.ComponentsList.Color := StrToColor('#150e0b');
+  WizardForm.ComponentsList.Color := StrToColor('#0a1f24');
   WizardForm.ComponentsList.Font.Color := clWhite;
   WizardForm.ReadyMemo.StyleElements := [seBorder];
-  WizardForm.ReadyMemo.Color := StrToColor('#150e0b');
+  WizardForm.ReadyMemo.Color := StrToColor('#0a1f24');
   WizardForm.ReadyMemo.Font.Color := clWhite;
   OtherPage.Edits[0].StyleElements := [seBorder];
-  OtherPage.Edits[0].Color := StrToColor('#150e0b');
+  OtherPage.Edits[0].Color := StrToColor('#0a1f24');
   OtherPage.Edits[0].Font.Color := clWhite;
 end;
 

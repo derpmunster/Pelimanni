@@ -6,7 +6,7 @@ The styles of the Tunebook (tools/tunes.py writes the tunes). One entry each:
   cells        rhythms of a bar of melody, lengths in units, rests below zero                ends     rhythms of a last bar
   left         what the left hand does, bar by bar (see left_hand); bars that take turns stand apart by |
   books        chords: a the first phrase (it stays open), e the one that ends, b the middle one; a comma: two chords in a bar
-  forms        see FORMS      ways  ornaments: color and chance      second  how often there is a second voice
+  forms        see FORMS      walk (in a book)  the notes of the melody, whatever the chord      ways  ornaments: color and chance      second  how often there is a second voice
 """
 GRACE, TRILL, SHAKE, BEND, FALL, WAH, ROUGH = 12, 11, 8, 9, 10, 13, 14
 
@@ -118,8 +118,9 @@ style("Sea Songs", bar=48, unit=6, bpm=(92, 112), strong=(0, 4), accents=(0, 4),
       ways={GRACE: .2, SHAKE: .05}, slurs=.45, short=.25, second=.6, names=(["Capstan", "Homeward", "Tar and", "Lighthouse", "Whaler's", "Seven Weeks"], ["Shanty", "Hornpipe", "Rope", "Tide"]))
 
 # ---- Roots -----------------------------------------------------------------------------------------------------------------------
-BLUES = [dict(scale="mixolydian", a=["I7 IV7 I7 I7", "I7 I7 I7 I7"], b=["IV7 IV7 I7 I7"], e=["V7 IV7 I7 V7", "ii7 V7 I7 V7", "V7 IV7 I7 I7"], moods=["Groovy", "Beautiful"]),
-         dict(scale="minor", a=["i7 iv7 i7 i7", "i7 i7 i7 i7"], b=["iv7 iv7 i7 i7"], e=["bVI7 V7 i7 V7", "v7 iv7 i7 i7"], moods=["Dark", "Melancholic"])]
+BLUES = [dict(scale="mixolydian", walk=(0, 2, 3, 4, 7, 9), a=["I7 IV7 I7 I7", "I7 I7 I7 I7"], b=["IV7 IV7 I7 I7"], e=["V7 IV7 I7 V7", "ii7 V7 I7 V7", "V7 IV7 I7 I7"], moods=["Beautiful"]),
+         dict(scale="mixolydian", walk=(0, 3, 5, 6, 7, 10), a=["I7 IV7 I7 I7", "I7 I7 I7 I7"], b=["IV7 IV7 I7 I7"], e=["V7 IV7 I7 V7", "V7 IV7 I7 I7"], moods=["Groovy"]),
+         dict(scale="minor", walk=(0, 3, 5, 6, 7, 10), a=["i7 iv7 i7 i7", "i7 i7 i7 i7"], b=["iv7 iv7 i7 i7"], e=["bVI7 V7 i7 V7", "v7 iv7 i7 i7"], moods=["Dark", "Melancholic"])]
 style("Blues", bar=48, unit=6, bpm=(84, 116), swing=95, strong=(0, 4), accents=(0, 3), forms=["AAB"], moods=["Groovy", "Dark", "Groovy", "Melancholic", "Beautiful"], range=(60, 82), middle=70,
       cells=[(1, 1, 1, 1, 2, -2), (-1, 1, 1, 1, 3, -1), (2, 1, 1, 4), (1, 1, 2, 4), (-2, 2, 1, 1, 2), (3, 1, 2, -2), (1, 1, 1, 1, 1, 1, 2)], ends=[(4, -4), (1, 1, 3, -3), (2, 4, -2)], plans=["abac", "aabc", "abab"],
       left=["0R1.5 2c1 4F1.5 6c1", "0R1 1R.6 2T1 3T.6 4F1 5F.6 6T1 7T.6 2c1 6c1", "0R3 2c1 3c.6 6c1"], books=BLUES,

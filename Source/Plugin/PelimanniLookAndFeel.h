@@ -8,7 +8,7 @@
 
     There are three looks, and one of them is on in every window (Looks):
 
-      Scene   a brassworks at night: a rendered picture of a workshop for each page,
+      Scene   a tanssilava, a Finnish dance pavilion: a rendered picture for each page,
               with a fire in the hearth behind the pad. The one it comes with
       Dark    flat umber, and nothing drawn that is not read or turned
       Light   the same on paper
@@ -307,21 +307,20 @@ inline void lamp (juce::Graphics& g, juce::Point<float> at, bool on, bool pointe
     g.drawEllipse (r.reduced (0.9f), 1.8f);
 }
 
-/** The sign: a horn seen from the side, pointing up and right: mouthpiece, tube and bell. */
+/** The sign, in one color. */
 inline void drawSign (juce::Graphics& g, juce::Rectangle<float> r, juce::Colour colour)
 {
-    // Places along the horn, and how wide it is there to either side (tools/make_brand.py has the same).
-    static constexpr float shape[][2] { { 0.0f, 0.105f }, { 0.055f, 0.105f }, { 0.13f, 0.052f }, { 0.52f, 0.052f }, { 0.66f, 0.072f }, { 0.77f, 0.108f }, { 0.86f, 0.165f }, { 0.93f, 0.24f }, { 1.0f, 0.36f } };
-    const auto at = [r] (float along, float side)
+    // An accordion drawn open: two cases and five folds, all turned about a point far under them (tools/make_brand.py has the same).
+    const auto at = [r] (float angle, float radius, float aside)
     {
-        const float d = side * 0.7071f;
-        return juce::Point<float> (r.getX() + (0.08f + 0.64f * along + d) * r.getWidth(), r.getY() + (0.92f - 0.64f * along + d) * r.getHeight());
+        const float a = juce::degreesToRadians (angle);
+        return juce::Point<float> (r.getX() + r.getWidth() * (0.5f + (radius * std::sin (a) + aside * std::cos (a)) / 9.5f),
+                                   r.getY() + r.getHeight() * (0.5f + (8.35f - radius * std::cos (a) + aside * std::sin (a)) / 9.5f));
     };
     juce::Path p;
-    p.startNewSubPath (at (0.0f, -shape[0][1]));
-    for (const auto& s : shape) p.lineTo (at (s[0], -s[1]));
-    for (int i = (int) std::size (shape); --i >= 0;) p.lineTo (at (shape[i][0], shape[i][1]));
-    p.closeSubPath();
+    const auto piece = [&p] (juce::Point<float> a, juce::Point<float> b, juce::Point<float> c, juce::Point<float> d) { p.addQuadrilateral (a.x, a.y, b.x, b.y, c.x, c.y, d.x, d.y); };
+    for (const float side : { -1.0f, 1.0f }) piece (at (side * 14.5f, 5.5f, side * 0.1f), at (side * 14.5f, 11.25f, side * 0.1f), at (side * 14.5f, 11.25f, side * 1.95f), at (side * 14.5f, 5.5f, side * 1.95f));
+    for (int i = 0; i < 5; ++i) { const float a = -13.0f + 5.2f * ((float) i + 0.2f), b = a + 3.12f; piece (at (a, 5.8f, 0.0f), at (a, 11.0f, 0.0f), at (b, 11.0f, 0.0f), at (b, 5.8f, 0.0f)); }
     g.setColour (colour);
     g.fillPath (p);
 }

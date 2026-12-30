@@ -48,8 +48,10 @@ def chord(word):
     return root, [(root + t) % 12 for t in tones]
 
 
-def ladder(scale, pcs):
-    """The notes a melody walks on over a chord: the key, with the chord's own notes in place of their neighbors."""
+def ladder(scale, pcs, walk=None):
+    """The notes a melody walks on over a chord: the key, with the chord's own notes in place of their neighbors. walk: these, whatever the chord (a blues)."""
+    if walk:
+        return [n for n in range(HOME + 8, HOME + 46) if (n - HOME) % 12 in walk]
     have = set(KEYS[scale])
     for p in pcs:
         if p not in have:
@@ -63,21 +65,25 @@ def ladder(scale, pcs):
 class Writer:
     """Writes one tune of a style."""
 
-    def __init__(self, style, rng, scale):
-        self.s, self.rng, self.scale = style, rng, scale
+    def __init__(self, style, rng, scale, walk=None):
+        self.s, self.rng, self.scale, self.walk = style, rng, scale, walk
         self.low, self.high = style.get("range", (62, 84))
         self.strong = set(style["strong"])
 
     def tones(self, ch):
-        return [n for n in range(self.low, self.high + 1) if (n - HOME) % 12 in ch[1]]
+        own = [p for p in ch[1] if p in self.walk] if self.walk else ch[1]
+        own = own if len(own) > 1 or not self.walk else sorted(self.walk)
+        return [n for n in range(self.low, self.high + 1) if (n - HOME) % 12 in own]
 
     def pick(self, choices, weights):
         return self.rng.choices(choices, weights)[0]
 
     def bar(self, cell, ch, prev, middle, end=None):
         """One bar of melody. cell: lengths in units, rests below zero. end: the pitch class the last note has to be."""
-        steps = ladder(self.scale, ch[1])
+        steps = ladder(self.scale, ch[1], self.walk)
         tones = self.tones(ch)
+        if self.walk and end is not None and end not in self.walk:
+            end = min(self.walk, key=lambda p: (min((p - end) % 12, (end - p) % 12), p))
         at, onsets = 0, []
         for d in cell:
             if d > 0:
@@ -87,7 +93,7 @@ class Writer:
         last = prev
         for i, (t, d) in enumerate(onsets):
             if t in self.strong or i == 0 or d >= self.s.get("long", 4) or (end is not None and i == len(onsets) - 1):
-                pool = [n for n in tones if (n - HOME) % 12 == end] if end is not None and i == len(onsets) - 1 else tones
+                pool = [n for n in (steps if self.walk else tones) if self.low <= n <= self.high and (n - HOME) % 12 == end] if end is not None and i == len(onsets) - 1 else tones
                 w = [math.exp(-abs(n - last) / 3.5) * math.exp(-((n - middle) / 6.5) ** 2) * ((.12 if d >= self.s.get("long", 4) else .35) if n == last else 1) + 1e-9 for n in pool]
                 notes[i] = last = self.pick(pool, w)
         # the notes between: every way there, and the best of them
@@ -134,7 +140,7 @@ class Writer:
 
     def again(self, motif, ch, prev, middle):
         """The same motif over another chord: the same steps from another note, and the strong ones put right."""
-        steps, tones = ladder(self.scale, ch[1]), self.tones(ch)
+        steps, tones = ladder(self.scale, ch[1], self.walk), self.tones(ch)
         near = lambda n: min(range(len(steps)), key=lambda q: abs(steps[q] - n))
         shape = [near(n) - near(motif[0][2]) for _, _, n in motif]
         best, found = 1e9, None
@@ -270,7 +276,7 @@ def seconds_voice(style, bars, chords, rng, unit, bar, writer, which):
             continue
         for t, d, n in b:
             ch = chords[i][1 if len(chords[i]) > 1 and t * unit >= bar / 2 else 0]
-            steps, tones = ladder(writer.scale, ch[1]), [p for p in range(50, 90) if (p - HOME) % 12 in ch[1]]
+            steps, tones = ladder(writer.scale, ch[1], writer.walk), [p for p in range(50, 90) if (p - HOME) % 12 in ch[1]]
             under = [p for p in (tones if t in writer.strong or d >= 4 else steps) if 3 <= n - p <= 9]
             if under:
                 out.append((round(i * bar + t * unit), max(2, round(d * unit) - 1), max(under), .62, 2, "" if d * unit > 4 else "."))
@@ -295,7 +301,7 @@ FORMS = {   # which phrase each part of the tune is: (motifs of, middle above th
 def write(style, name, number, rng, mood):
     scale, book = rng.choice([q for q in style["books"] if mood in q.get("moods", MOODS)] or style["books"]), None
     scale, book = scale["scale"], scale
-    w = Writer(style, rng, scale)
+    w = Writer(style, rng, scale, book.get("walk"))
     form = rng.choice(style["forms"])
     prev, motifs, bars, chords, words = rng.choice([69, 72, 74, 76]), {}, [], [], []
     middle = style.get("middle", 73) + rng.choice((-2, 0, 0, 1))
