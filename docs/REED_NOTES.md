@@ -65,3 +65,8 @@ The owner heard a "granular hiss" and slides that "sound off". Measured on 160 h
 - 185 slides in 46 recordings: .6 of a half step (a fifth of them .9), 50 ms from a tenth to nine tenths, half of the way done after a third of the time, 6 dB louder and brighter when the note arrives. Ours took 95 ms and changed its reed on the way. A reed bent by a mouth now stays the same reed, softer and darker.
 - The chromatic one's grace and trill are its button, half a step; the blues harp's trill is a shake with the next hole.
 - Clips: a slide written as a few points is a staircase. Write it every 4 ms.
+
+## The bass buttons and the written styles (30 December 2026, after listening round 5)
+- The owner heard it: "does the instrument reach those lows in reality?" It does not. The bass rows were counted down from the written note, so the deepest reeds stood at 14 to 27 Hz. Now every bass row has twelve reeds as in the instrument, the deepest from A1 (`bassReed`); the chord buttons and the right hand are what they were.
+- Argentine tango, blues and house are put together from bars written by hand (`tools/tunes_licks.py`). Blues is in triplets, a call and its answer; its melody lies 22 to 30 ms behind the beat.
+- Approved in round 5, leave alone: humppa, jenkka, polka, waltz, musette, Cajun, norteno, country, jazz, classical, trance.

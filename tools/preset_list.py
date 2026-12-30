@@ -77,7 +77,7 @@ add("Synth Blends", "Trance", "Wide", BLEND | dict(reedWho=WHO["musette"], reedR
     ("Musette Over the Lasers", dict(cutoff=7500, detune=12, synSection=1, subLevel=.2, filterEnvAmt=1, fDecay=.4, fSustain=.5, ampAttack=.006, ampRelease=.3, hybBreath=.35, reedMusette=.75) | room(.2, .7, 2.4) | echo(.16), "Three reeds and four saws on one line, for the top of the night."),
 ])
 add("Synth Blends", "House", "Round", BLEND | dict(reedWho=WHO["transistor"], reedRegister=1), [
-    ("Squeezebox House", dict(synthWave=4, sawLevel=1, subLevel=.4, detune=3, cutoff=5200, filterEnvAmt=1.2, fAttack=.005, fDecay=.18, fSustain=.25, ampAttack=.005, ampDecay=.3, ampSustain=.5, ampRelease=.12, hybBreath=.3, ensMix=.15) | CLUB, "Organ and transistors for short chords off the beat."),
+    ("Squeezebox House", dict(synthWave=4, sawLevel=1, subLevel=0, detune=3, cutoff=5200, filterEnvAmt=1.2, fAttack=.005, fDecay=.18, fSustain=.5, ampAttack=.008, ampDecay=.5, ampSustain=.8, ampRelease=.3, hybBreath=.3, ensMix=.15) | CLUB, "Organ and transistors for chords off the beat."),
 ])
 add("Synth Blends", "Jungle", "Deep", BLEND | dict(reedWho=WHO["melodica"], reedRegister=1), [
     ("Dub Under the Pier", dict(synthWave=3, sawLevel=.8, subLevel=.45, detune=4, cutoff=1400, filterEnvAmt=.3, ampAttack=.01, ampRelease=.4, hybBreath=.8, synthLevel=.7) | echo(.3, 3, .55) | room(.16, .6, 2.2), "A melodica with a deep shadow, and an echo that stays."),

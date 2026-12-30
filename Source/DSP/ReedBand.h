@@ -207,7 +207,7 @@ private:
     struct Read { float push = 0.5f, louder = 0.0f, shortens = 0.0f, bendFrom = 0.0f, bendFor = 0.09f, fall = 0.0f, trill = 0.0f, grace = 0.0f, shake = 0.0f, wah = 0.0f, rough = 0.0f, swells = 0.0f; };
     struct Note
     {
-        NoteKey key = kInvalidNoteKey; bool on = false, held = false, left = false, slid = false; int note = 60, color = 0, rows = 0, row[kRows] {}; uint8_t in = 0;
+        NoteKey key = kInvalidNoteKey; bool on = false, held = false, left = false, slid = false; int note = 60, color = 0, rows = 0, row[kRows] {}, reedKey[kRows] {}; uint8_t in = 0;
         float velocity = 0.7f, own = 1.0f, share = 1.0f, pan = 0.0f, tuned[kRows] {}, level[kRows] {}, bright[kRows] {};
         NoteExpression expression; Read how; double began = -10.0, ended = 0.0; uint64_t age = 0; float blooms = 0.0f, leans = 0.0f;
         float volume = 1.0f, bend = 0.0f, pressure = 0.0f, timbre = 0.5f, swell = 0.0f, vibrato = 1.0f, modBend = 0.0f, modGain = 1.0f, modBright = 0.0f, octaves = 0.0f, envelope = 0.0f, filterMix = 0.0f, gainL = 0.0f, gainR = 0.0f, loud = -100.0f, sways = 0.0f, offset = 0.0f, thin = 0.0f, thinState = 0.0f;
@@ -296,10 +296,11 @@ private:
         for (int k = 0; k < kReedRows && n.rows < kRows; ++k)
         {
             if (((rows.rows >> k) & 1) == 0) continue;
-            int at = note + kReedRowSemis[k]; while (at < 24) at += 12; while (at > 112) at -= 12;                                 // (no reed is longer or shorter than that: the row begins again)
+            const bool button = left && I.left == reeds::bass && share > 0.99f;                                                    // (a bass button, not a note of a chord)
+            int at = button ? bassReed (note, k) : note + kReedRowSemis[k]; const int asked = at; while (at < 24) at += 12; while (at > 112) at -= 12;                                 // (no reed is longer or shorter than that: the row begins again)
             const float beats = (k == rowSharp ? 1.0f : k == rowFlat ? -0.85f : 0.0f) * (I.beats > 0.0f ? I.beats : 6.0f * std::max (0.0f, spread - 1.0f)) * spread * std::exp2 (-(float) (at - 69) * (0.45f / 12.0f));
             const float apart = I.family == ReedFamily::bandoneon && k == rowHigh ? 2.2f * spread : 0.0f;
-            n.row[n.rows] = k; n.tuned[n.rows] = 0.01f * (beats + apart + tuner * 1.6f * hash (who * 64 + k, at, out ? 1 : 2));
+            n.row[n.rows] = k; n.reedKey[n.rows] = asked; n.tuned[n.rows] = 0.01f * (beats + apart + tuner * 1.6f * hash (who * 64 + k, at, out ? 1 : 2));
             n.level[n.rows] = dbToGain (0.9f * hash (who * 64 + k, at, out ? 3 : 4)); n.bright[n.rows] = 0.10f * hash (who * 64 + k, at, out ? 5 : 6);
             n.reed[n.rows].begin (slurred ? 0.55f : r.push, rng.nextUnipolar()); ++n.rows;
         }
@@ -420,7 +421,7 @@ private:
             for (int i = 0; i < n.rows; ++i)
             {
                 auto& t = n.reed[i]; if (! t.isLive()) continue;
-                ReedAsked ask; const float key = (float) (n.note + kReedRowSemis[n.row[i]]) + n.offset;
+                ReedAsked ask; const float key = (float) n.reedKey[i] + n.offset;
                 const float sinks = nature.sinks * (0.7f + 0.5f * clampf ((60.0f - key) / 24.0f, -0.8f, 1.6f)) * (kpa - 1.0f);
                 ask.midi = key + n.tuned[i] + bend + goes + n.modBend + want.tune - 0.01f * sinks; ask.kpa = kpa; ask.open = open; ask.unrest = life; if (want.choice == idTransistor || want.choice == idTubeAccordion) ask.tab = electricTab (rowsOf (n));
                 const bool synthRow = want.choice == idSynthAccordion && n.row[i] != rowMiddle; if (synthRow) { ask.tab = 2.0f; ask.midi += 0.01f * sinks; ask.unrest = 0.15f * life; }      // (its module stands in tune whatever the bellows do)

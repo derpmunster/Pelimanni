@@ -17,6 +17,7 @@ import itertools
 import math
 import random
 import re
+import sys
 
 from bowshots_parts import LEADS, ROOT, played
 
@@ -28,6 +29,9 @@ KEYS = {"minor": [0, 2, 3, 5, 7, 8, 10], "major": [0, 2, 4, 5, 7, 9, 11], "doria
         "mixolydian": [0, 2, 4, 5, 7, 9, 10], "lydian": [0, 2, 4, 6, 7, 9, 11], "harmonic": [0, 2, 3, 5, 7, 8, 11], "melodic": [0, 2, 3, 5, 7, 9, 11]}
 ROMAN = {"i": 0, "ii": 2, "iii": 4, "iv": 5, "v": 7, "vi": 9, "vii": 11}
 HOME = ROOT["a"]                              # every tune is thought in A
+
+
+NAMES = {}                                    # and back: what a chord was called
 
 
 def chord(word):
@@ -45,7 +49,9 @@ def chord(word):
     if more == "ø": tones = [0, 3, 6, 10]
     if more == "o": tones = [0, 3, 6, 9]
     if more == "sus4": tones = [0, 5, 7]
-    return root, [(root + t) % 12 for t in tones]
+    found = root, [(root + t) % 12 for t in tones]
+    NAMES[(root, tuple(found[1]))] = word
+    return found
 
 
 def ladder(scale, pcs, walk=None):
@@ -348,6 +354,7 @@ def write(style, name, number, rng, mood):
 
 
 MOODS = ["Beautiful", "Dark", "Transcendent", "Groovy", "Melancholic"]
+import tunes_licks                              # noqa: E402  (whole bars written by hand)
 from tunes_styles import STYLES                # noqa: E402  (they use the names above)
 
 
@@ -365,7 +372,8 @@ def tunes(taken=()):
             used_a[name.split(" ")[0]] = used_a.get(name.split(" ")[0], 0) + 1
             used_b[name.split(" ")[-1]] = used_b.get(name.split(" ")[-1], 0) + 1
             names.add(name)
-            tune = write(style, name, number, random.Random(f"tune {style['genre']} {number}"), style["moods"][number % len(style["moods"])])
+            made = lambda *a: tunes_licks.write(*a, sys.modules[__name__]) if "licks" in style else write(*a)
+            tune = made(style, name, number, random.Random(f"tune {style['genre']} {number}"), style["moods"][number % len(style["moods"])])
             key = tuple(n[:3] for n in tune["notes"])
             assert key not in seen, name
             seen.add(key)

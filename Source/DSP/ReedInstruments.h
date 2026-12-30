@@ -25,6 +25,14 @@ namespace pelimanni::dsp
 enum ReedRow : int { rowLow = 0, rowMiddle, rowSharp, rowFlat, rowHigh, rowDeep, kReedRows };
 inline constexpr int kReedRowSemis[kReedRows] { -12, 0, 0, 0, 12, -24 };
 
+/** The bass buttons of an accordion: every row has only twelve reeds, one octave above the other, the deepest row from A1 up (55 Hz: the lowest
+    tones found in nine recordings of dance accordions were A1 to F2). So a bass button sounds in all of its octaves at once, whichever one is written. */
+inline constexpr int bassReed (int note, int row) noexcept
+{
+    const int deepest = 33 + ((note - 33) % 12 + 12) % 12;
+    return deepest + (row == rowDeep ? 0 : row == rowLow ? 12 : row == rowHigh ? 36 : 24);
+}
+
 inline constexpr uint8_t rL = 1 << rowLow, rM = 1 << rowMiddle, rS = 1 << rowSharp, rF = 1 << rowFlat, rH = 1 << rowHigh, rD = 1 << rowDeep;
 
 /** What a register opens. in: rows that speak through the tone chamber. */
