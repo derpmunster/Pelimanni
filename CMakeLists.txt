@@ -19,6 +19,13 @@ set (CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "Minimum macOS version")  
 
 project (Pelimanni VERSION 0.1.0 LANGUAGES C CXX)
 
+# Which commit this is made from: the About page shows it, so that two builds with the same version number can be told apart.
+execute_process (COMMAND git rev-parse --short=7 HEAD WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" OUTPUT_VARIABLE PELIMANNI_COMMIT OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+if (NOT PELIMANNI_COMMIT)
+    set (PELIMANNI_COMMIT "local")
+endif()
+set_source_files_properties (Source/Plugin/PluginEditor.cpp PROPERTIES COMPILE_DEFINITIONS "PELIMANNI_COMMIT=\"${PELIMANNI_COMMIT}\"")
+
 set (CMAKE_CXX_STANDARD 20)
 set (CMAKE_CXX_STANDARD_REQUIRED ON)
 

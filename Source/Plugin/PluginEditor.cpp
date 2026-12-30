@@ -11,6 +11,11 @@
 #include "PresetsPage.h"
 #include "KeyboardView.h"
 
+#ifndef PELIMANNI_COMMIT
+ #define PELIMANNI_COMMIT "local"
+#endif
+static constexpr const char* kCommit = PELIMANNI_COMMIT;          // (CMakeLists.txt)
+
 namespace pelimanni
 {
 
@@ -225,7 +230,7 @@ public:
             }
         };
 
-        print (g, juce::String ("Pelimanni ") + PelimanniProcessor::kVersionString, kFirst, 160.0f, letters (Size::name, Weight::semibold), Colours::print);
+        print (g, juce::String ("Pelimanni ") + PelimanniProcessor::kVersionString + ", build " + kCommit, kFirst, 160.0f, letters (Size::name, Weight::semibold), Colours::print);
         print (g, "Freeware. Free for everyone.", kFirst, 196.0f, title, Colours::print);
         print (g, "It needs no key, no account and no internet, and it never calls home.", kFirst, 224.0f, body, Colours::soft);
 
@@ -244,7 +249,7 @@ public:
         table (kFirst, lower, 160.0f, {
             { "JUCE 8", "Raw Material Software" },                { "VST3 SDK", "Steinberg" },
             { "FL Studio SDK", "Image-Line" },                    { "Sofia Sans", "The Sofia Sans Project Authors" },
-            { "Familjen Grotesk", "The Familjen Grotesk Project Authors" }, { "Dela Gothic One (the name)", "The Dela Gothic Project Authors" } });
+            { "Familjen Grotesk", "The Familjen Grotesk Project Authors" }, { "Dela Gothic One", "The Dela Gothic Project Authors" } });
 
         print (g, "More about it", kSecond, lower, title, Colours::print);
         print (g, "A pelimanni is a Finnish folk musician who plays for dancers.", kSecond, line (lower, 0), body, Colours::soft);
