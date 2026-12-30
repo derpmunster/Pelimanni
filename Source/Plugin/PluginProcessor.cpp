@@ -104,8 +104,12 @@ void PelimanniProcessor::startBlock (double bpm, double ppq, bool isPlaying) noe
     if (const int deck = bowDeckRequest.exchange (-1); deck >= 0)
         engine.setBowshotsDeck (deck);
 
-    // While the song stands still, a tune that is tried out goes at the tempo it was written in.
-    if (! isPlaying && engine.getBowshotsDeck() != 0)
+    // While the song stands still, a tune that is tried out goes at the tempo it was written in, until somebody moves the tempo
+    // of the song while it sounds: from then on it keeps to the song.
+    const bool triedOut = ! isPlaying && engine.getBowshotsDeck() != 0;
+    if (triedOut && songTempo > 0.0 && std::abs (bpm - songTempo) > 0.001) keepsToSong = true;
+    songTempo = bpm;
+    if (triedOut && ! keepsToSong)
         bpm = (double) dsp::kBowPhrases[std::clamp (engineParams.bowshots.phrase, 0, dsp::kNumBowPhrases - 1)].bpm;
 
     // ---- Host tempo / position (LFO sync, trance gate, Bowshots) -------------------

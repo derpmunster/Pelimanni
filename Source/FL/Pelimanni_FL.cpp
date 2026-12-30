@@ -538,6 +538,7 @@ private:
     static juce::String inPlainLetters (const juce::String& text) { return text.replaceCharacters (juce::String::fromUTF8 ("ÄÖÕŠČäöõšč"), "AOOSCaoosc"); }
 
     // A phrase of Bowshots into this channel's piano roll, at the start of the pattern
+public:
     bool toPianoRoll (const std::vector<pelimanni::dsp::BowMidiEvent>& ev)
     {
         if (ev.empty()) return false;
@@ -551,7 +552,9 @@ private:
             n = {};
             n.Position = (int) std::lround (ev[i].at * q);
             n.Length   = std::max (1, (int) std::lround (ev[i].len * q));
-            n.Vol      = juce::jlimit (1, 128, (int) std::lround (ev[i].vel * 128.0f));
+            // The volume is a float from 0 to 1 (Single in Image-Line's own Delphi header, "default=100/128"). The C++ header says int, and
+            // FL takes a whole number there for nothing at all: every note came silent.
+            const float volume = juce::jlimit (0.01f, 1.0f, ev[i].vel); static_assert (sizeof (n.Vol) == sizeof (volume)); std::memcpy (&n.Vol, &volume, sizeof (volume));
             n.Note     = (short) juce::jlimit (0, 127, ev[i].note);
             n.Color    = (short) juce::jlimit (0, 15, ev[i].colour);
             n.Pan      = juce::jlimit (-64, 64, (int) std::lround (ev[i].pan * 64.0f));
@@ -561,6 +564,8 @@ private:
         fl->Dispatcher (HostTag, FHD_AddNotesToPR, 0, (intptr_t) np);
         return true;
     }
+
+private:
 
     //==============================================================================
     // The window
@@ -658,6 +663,17 @@ extern "C" __attribute__ ((visibility ("default"))) int PelimanniWindowPage (TFr
 #endif
 {
     return static_cast<FLPlugin*> (plugin)->windowPage (page);
+}
+
+// What the test host asks for: one note into the piano roll, as "To piano roll" sends a tune.
+#if JUCE_WINDOWS
+extern "C" __declspec (dllexport) bool PelimanniToPianoRoll (TFruityPlug* plugin, float velocity)
+#else
+extern "C" __attribute__ ((visibility ("default"))) bool PelimanniToPianoRoll (TFruityPlug* plugin, float velocity)
+#endif
+{
+    pelimanni::dsp::BowMidiEvent e {}; e.at = 0.0; e.len = 1.0; e.note = 60; e.vel = velocity;
+    return static_cast<FLPlugin*> (plugin)->toPianoRoll ({ e });
 }
 
 #if JUCE_WINDOWS

@@ -19,6 +19,7 @@
 - **Synth blends:** a synth on the same bellows, sounding out of the same case.
 - **Three looks:** a tanssilava, a Finnish dance pavilion by a lake, and a plain Dark and a plain Light one.
 - **Every note for itself:** pitch, pressure, slide, pan and volume per note, in FL Studio and in every MPE host.
+- **Slides that suit the instrument:** draw one slide, and a harp bends its reed while an accordion runs over the keys. Or have it exactly as drawn.
 
 ## Formats
 FL Studio's own plugin format, VST3 and a standalone app on Windows. VST3, Audio Unit and a standalone app on Mac. Windows 10 or macOS 10.15, 64-bit, or later.

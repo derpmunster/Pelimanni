@@ -318,7 +318,7 @@ PlayPage::PlayPage (PelimanniProcessor& p) : processor (p), presets (p.getPreset
     lamp (state, 1446, 771, bowParts[0], "Melody", "The melody of the tune");
     lamp (state, 1572, 771, bowParts[1], "Chords", "The chords of the left hand. Off: play your own under the melody");
     lamp (state, 1698, 771, bowParts[2], "Bass",   "The bass notes of the left hand");
-    play = &add<WordButton> ({ 1442, 812, 108, 34 }, "Play"); play->setTooltip ("Plays the tune with no key held, in time with the song, or at its own tempo while the song stands still. Another click stops it");
+    play = &add<WordButton> ({ 1442, 812, 108, 34 }, "Play"); play->setTooltip ("Plays the tune with no key held, in time with the song, or at its own tempo while the song stands still, until you change the tempo of the song. Another click stops it");
     play->onClick = [this] { playTune (processor.getBowshotsDeck() == 0); };
     auto& another = add<WordButton> ({ 1558, 812, 108, 34 }, "Another"); another.setTooltip ("The next tune of the list"); another.onClick = [this] { tunes->step (+1); };
     lamp (state, 1682, 815, bowOn, "On keys", "A key you hold plays the tune, in that key");

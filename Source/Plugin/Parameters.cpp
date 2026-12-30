@@ -239,7 +239,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         addFloat (reedEndsThin, "Note Ends Low Cut", whole, reed.endsThin, percent());
         addFloat (reedRoom,     "Room",            whole, reed.room,     named ({ { 0.02f, "Dry" }, { 0.35f, "Close" }, { 0.7f, "In the hall" }, { 1.0f, "Far" } }));
         addFloat (reedChamber,  "Case Ring",       whole, reed.chamber,  percent());
-        choice (reedBends, "Bends", juce::StringArray { "Free", "Real", "-", "-" }, 0);
+        choice (reedBends, "Bends", juce::StringArray { "Free", "Real", "Natural", "-" }, 2);
         choice (reedWay,   "Bellows Way", juce::StringArray { "Turning", "Opening", "Closing", "Endless" }, 0);
         choice (reedShake, "Shake Rate", listed (dsp::kShakes, 12, [] (int i) { return dsp::kShakeNames[i]; }), reed.shakeRate);
         toggle (reedOverlap,  "Slur Overlaps", true);

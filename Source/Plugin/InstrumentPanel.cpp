@@ -140,7 +140,7 @@ InstrumentPanel::InstrumentPanel (PelimanniProcessor& p) : state (p.getState())
         auto& k = place (*leaf[tone], 80 + 80 * (i % 9), 270 + 97 * (i / 9), knobs[i]);
         if (i == 2) beats = &k; else if (i == 6) clicks = &k; else if (i == 12) hands = &k; else if (i == 13) amp = &k;
     }
-    leaf[tone]->choice (state, 40, 449, 144, reedBends, {}, "Free: a note bends wherever you ask it to. Real: only as far as this instrument can");
+    leaf[tone]->choice (state, 40, 449, 144, reedBends, {}, "How slide notes, the pitch wheel and slurs move a note. Natural: as a player of this instrument does it. Free: exactly as you draw it. Real: only as far as one reed can bend");
     leaf[tone]->choice (state, 200, 449, 144, reedWay, {}, "Which way the bellows go. The reeds of the way out sound a little different from those of the way in");
     leaf[tone]->choice (state, 360, 449, 112, reedShake, {}, "How fast a bellows shake is, in the song's time");
     leaf[tone]->lamp (state, 500, 453, reedOverlap, "Slur overlaps", "On a harmonica: a note that begins before the last one ends is played on the same breath");

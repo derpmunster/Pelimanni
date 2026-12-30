@@ -70,3 +70,11 @@ The owner heard a "granular hiss" and slides that "sound off". Measured on 160 h
 - The owner heard it: "does the instrument reach those lows in reality?" It does not. The bass rows were counted down from the written note, so the deepest reeds stood at 14 to 27 Hz. Now every bass row has twelve reeds as in the instrument, the deepest from A1 (`bassReed`); the chord buttons and the right hand are what they were.
 - Argentine tango, blues and house are put together from bars written by hand (`tools/tunes_licks.py`). Blues is in triplets, a call and its answer; its melody lies 22 to 30 ms behind the beat.
 - Approved in round 5, leave alone: humppa, jenkka, polka, waltz, musette, Cajun, norteno, country, jazz, classical, trance.
+
+## Slides as an instrument makes them (30 December 2026)
+- The owner, after trying slide notes in FL Studio: "we should aim to model the sliding model of instruments as well, that when we use the mod wheel or slide note to not on legato, it sounds natural". `Bends` has a third choice, Natural, and it is the default (`slideOn` in `ReedBand.h`). Free follows the drawn line as before, Real never leaves the reed.
+- Harps whose reed bends (blues, chromatic): the pitch follows the line on the reed above it, bent; softer and darker the further it is bent. Past what the hole allows, the next one takes over. The line leans on each half step.
+- Accordions, bandoneon, concertina, melodica, tremolo, octave and chord harps: a reed sags a third of a half step at most, and never rises. Whatever is farther is a run over the keys: every one on buttons, the white ones on a piano keyboard, except the note where it rests.
+- Electronic ones slide as they are told. The mod wheel remains breath and vibrato.
+- A slur of half a step on a blues harp is drawn on one reed. A note in the lane Bend in that is slurred comes from the note before it, up to a whole step (before, it dipped under itself and came back).
+- FL Studio: `TNoteParams.Vol` is a float from 0 to 1, although the C++ header of the SDK says int; as a whole number every note arrived silent.

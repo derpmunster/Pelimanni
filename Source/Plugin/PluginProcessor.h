@@ -179,6 +179,7 @@ private:
     std::atomic<int>  bowDeckRequest { -1 }, bowDeck { 0 }, bowRootPc { 9 }, bowMinor { -1 }, bowPass { -1 };
     std::atomic<float> bowPosition { -1.0f };
     std::atomic<double> hostBpm { 120.0 };
+    double songTempo = 0.0; bool keepsToSong = false;             // (the audio thread's: see startBlock)
     std::atomic<float> cutoffHome { 0.0f };                 // where the sound that was loaded has Cutoff (dsp::OvertoneFilter)
     std::atomic<uint32_t> fxOrder { dsp::fx::packOrder (dsp::fx::kFxDefault) };
     bool snapParameters = true;

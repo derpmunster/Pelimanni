@@ -348,8 +348,8 @@ int main()
         auto& synth = p.get();
         struct Song : juce::AudioPlayHead
         {
-            juce::Optional<PositionInfo> getPosition() const override { PositionInfo i; i.setBpm (120.0); i.setPpqPosition (at); i.setIsPlaying (runs); return i; }
-            double at = 0.0; bool runs = false;
+            juce::Optional<PositionInfo> getPosition() const override { PositionInfo i; i.setBpm (tempo); i.setPpqPosition (at); i.setIsPlaying (runs); return i; }
+            double at = 0.0, tempo = 120.0; bool runs = false;
         } song;
         synth.setPlayHead (&song);
         p.set (ids::ampRelease, 0.05f);
@@ -373,6 +373,14 @@ int main()
         synth.tryKeys ({ 60 }, 4.0f);
         check (quiet(), "and nothing is tried while the song plays");
         song.runs = false; p.play (0.1);
+
+        p.set (ids::bowPhrase, 40.0f);
+        synth.requestBowshotsDeck (1); p.play (0.2);
+        const double own = synth.getHostBpm(), written = (double) dsp::kBowPhrases[40].bpm;
+        song.tempo = 91.0; p.play (0.2); const double moved = synth.getHostBpm();
+        song.tempo = 97.0; p.play (0.2); const double again2 = synth.getHostBpm();
+        check (own == written && moved == 91.0 && again2 == 97.0, "a tune that is tried out goes at its own tempo, until the tempo of the song is moved: then it follows");
+        synth.requestBowshotsDeck (0); song.tempo = 120.0; p.play (0.5);
 
         p.set (ids::bowOn, 1.0f); p.set (ids::bowLatch, 1.0f);
         synth.tryKeys ({ 57 }, 4.0f); p.play (1.0);

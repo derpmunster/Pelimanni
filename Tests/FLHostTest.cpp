@@ -269,15 +269,17 @@ int main (int argc, char** argv)
     auto make = (Create) dlsym (lib, "CreatePlugInstance");
 #endif
     if (! make) { std::printf ("CreatePlugInstance is not exported\n"); return 2; }
-    using Count = int (*) (int); using WindowKey = bool (*) (TFruityPlug*, int, float, bool); using WindowPage = int (*) (TFruityPlug*, int);
+    using Count = int (*) (int); using WindowKey = bool (*) (TFruityPlug*, int, float, bool); using WindowPage = int (*) (TFruityPlug*, int); using ToRoll = bool (*) (TFruityPlug*, float);
 #ifdef _WIN32
     auto safetyNets = (Count) GetProcAddress (lib, "PelimanniSafetyNetCount");
     auto windowKey = (WindowKey) GetProcAddress (lib, "PelimanniWindowKey");
     auto windowPage = (WindowPage) GetProcAddress (lib, "PelimanniWindowPage");
+    auto toRoll = (ToRoll) GetProcAddress (lib, "PelimanniToPianoRoll");
 #else
     auto safetyNets = (Count) dlsym (lib, "PelimanniSafetyNetCount");
     auto windowKey = (WindowKey) dlsym (lib, "PelimanniWindowKey");
     auto windowPage = (WindowPage) dlsym (lib, "PelimanniWindowPage");
+    auto toRoll = (ToRoll) dlsym (lib, "PelimanniToPianoRoll");
 #endif
 
     Host host {};
@@ -577,6 +579,10 @@ int main (int argc, char** argv)
 
     // 7c) the page a window opens on. The checks of the window need the knobs of the Synth page, so it is put there by hand:
     // a build machine's screen is narrower than the window, and the tabs lie outside it, where no click arrives.
+    {
+        float volume = -1.0f; const bool sent = toRoll (plug, 0.8f) && written.size() == 1; if (sent) std::memcpy (&volume, &written[0].Vol, sizeof (volume));   // (a float, whatever the header says)
+        check (sent && std::abs (volume - 0.8f) < 0.001f, "To piano roll: a note arrives as loud as it was");
+    }
     check (windowPage (plug, -1) == 4, "a new window opens on Play");
     check (windowPage (plug, 0) == 0, "and on another page when that one was open last");
 

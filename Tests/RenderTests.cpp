@@ -557,6 +557,14 @@ int main (int argc, char** argv)
         auto real = reedsOnly (idPianoAccordion, 2); real.reeds.bends = 1; fresh (real); e->noteOn (1, 60, 0.7f); render (*e, 1.0, L, R); const double home = centsOff (L, 24000, 16384, 60); fresh (real); e->noteOn (1, 60, 0.7f); e->setNotePitchBend (1, -2.0f); render (*e, 1.0, L, R); const double down = centsOff (L, 24000, 16384, 60) - home;
         check (down < -8.0 && down > -45.0, "Real: an accordion bends down only as far as it can (" + std::to_string (down) + " cents)");
         fresh (real); e->noteOn (1, 60, 0.7f); e->setNotePitchBend (1, 2.0f); render (*e, 1.0, L, R); const double up = centsOff (L, 24000, 16384, 60) - home; check (std::abs (up) < 3.0, "and not up (" + std::to_string (up) + ")");
+        // Natural: a slide lands on the note that was asked for, and gets there as this instrument does.
+        for (const auto& [who, reg, to, name] : { std::tuple { (int) idPianoAccordion, 2, 3.0f, "accordion" }, std::tuple { (int) idBandoneon, 1, -5.0f, "bandoneon" }, std::tuple { (int) idBluesHarp, 0, 5.0f, "blues harp" }, std::tuple { (int) idBluesHarp, 0, -2.0f, "blues harp" }, std::tuple { (int) idTremoloHarp, 1, 4.0f, "tremolo harmonica" } })
+        {
+            auto way = reedsOnly (who, reg); way.reeds.bends = (int) ReedBends::natural; way.reeds.vibrato = 0.0f; fresh (way); e->noteOn (1, 67, 0.7f); render (*e, 0.4, L, R);
+            for (int i = 1; i <= 75; ++i) { e->setNotePitchBend (1, to * (float) i / 75.0f); render (*e, 0.004, L, R); }
+            render (*e, 0.8, L, R); const double lands = centsOff (L, 48000, 16384, 67 + (int) to);
+            check (std::abs (lands) < 25.0, std::string ("Natural: a slide of ") + std::to_string ((int) to) + " on a " + name + " lands where it was drawn to (" + std::to_string (lands) + " cents)");
+        }
         auto bass = reedsOnly (idPianoAccordion); bass.reeds.leftHand = (int) LeftHand::standard; fresh (bass); e->noteOn (1, 48, 0.7f); render (*e, 0.4, L, R);
         const int chord = e->getReeds().countNotes(); check (chord == 3, "Standard bass: a chord key is a chord (" + std::to_string (chord) + " notes)");
         e->noteOff (1); render (*e, 1.0, L, R); check (e->getReeds().countPlayers() == 0, "and all of it stops with the key");
