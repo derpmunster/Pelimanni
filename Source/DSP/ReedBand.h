@@ -96,7 +96,7 @@ public:
     {
         sr = (float) sampleRate; block = sampleRate < 50000.0 ? 16 : 32; dt = (float) block / sr;
         if (notes == nullptr) notes = std::make_unique<std::array<Note, kNotes>>();
-        for (auto& n : *notes) for (auto& t : n.reed) t.prepare (sr);
+        { uint32_t s = 77u; for (auto& n : *notes) for (auto& t : n.reed) { t.prepare (sr); t.seed (s *= 2654435761u); } }
         for (auto& b : body) b.prepare (sr);
         box.prepare (sr); cup.prepare (sr); cab.prepare (sr);
         size_t ring = 1; while (ring < (size_t) (0.16f * sr) + 64) ring *= 2;
@@ -328,7 +328,7 @@ private:
         if (want.way != 0) h.opening = want.way == 1;
         h.wants = together ? std::max (h.wants, to) : h.sound == 0 ? to : 0.35f * h.wants + 0.65f * to;
         if (h.sound == 0 && ! slurred) h.kpa = std::min (h.wants, h.kpa + h.wants * (want.strikes ? 0.9f : 0.25f + 0.6f * r.push));       // (the hand leans on the bellows before the key is down)
-        h.hit = std::max (h.hit, (0.10f + 0.5f * r.push * r.push) * (slurred ? 0.2f : 1.0f));
+        h.hit = std::max (h.hit, (0.05f + 0.35f * r.push * r.push) * (slurred ? 0.2f : 1.0f));
         ++h.sound;
     }
 
@@ -367,7 +367,7 @@ private:
         for (int s = 0; s < 2; ++s)
         {
             auto& h = hand[s]; h.sound = sounding[s]; h.sinceTurn += (double) dt; if (h.turn > -1.0f) h.turn -= dt;
-            h.drift += (life * 0.07f * (rng.nextBipolar()) * std::sqrt (dt) * 3.0f) - h.drift * dt * 1.3f;
+            h.drift += (life * 0.12f * (rng.nextBipolar()) * std::sqrt (dt) * 3.0f) - h.drift * dt * 1.3f;
             const float to = sounding[s] == 0 ? 0.6f * h.wants : h.wants * dbToGain (0.6f * swellDb) * (1.0f + h.drift) * (h.turn > 0.0f ? 0.25f : 1.0f);
             const float rises = sounding[s] == 0 ? 0.15f : h.turn > 0.0f ? 0.012f : want.strikes ? 0.006f : 0.055f - 0.03f * want.bite;
             h.kpa += (to - h.kpa) * (1.0f - std::exp (-dt / rises)); h.hit *= std::exp (-dt / 0.09f);
@@ -408,7 +408,7 @@ private:
                 auto& t = n.reed[i]; if (! t.isLive()) continue;
                 ReedAsked ask; const float key = (float) (n.note + kReedRowSemis[n.row[i]]) + n.offset;
                 const float sinks = nature.sinks * (0.7f + 0.5f * clampf ((60.0f - key) / 24.0f, -0.8f, 1.6f)) * (kpa - 1.0f);
-                ask.midi = key + n.tuned[i] + bend + goes + n.modBend + want.tune - 0.01f * sinks; ask.kpa = kpa; ask.open = open;
+                ask.midi = key + n.tuned[i] + bend + goes + n.modBend + want.tune - 0.01f * sinks; ask.kpa = kpa; ask.open = open; ask.unrest = life;
                 ask.bright = n.bright[i] + 2.2f * (want.bright - 0.5f) + 1.2f * (n.timbre - 0.5f) + 0.35f * n.modBright;
                 ask.gain = n.level[i] * kGain * n.share * rowGain (n, i);
                 const bool in = ((n.in >> n.row[i]) & 1) != 0; boxedHere = boxedHere || in;
@@ -433,8 +433,8 @@ private:
         // ---- Air and wood ---------------------------------------------------------
         for (int s = 0; s < 2; ++s)
         {
-            auto& h = hand[one ? 0 : s]; const float level = kGain * 0.05f * dbToGain (36.0f * (want.air - 0.5f)) * (want.air > 0.001f ? 1.0f : 0.0f) * std::sqrt (std::min (6.0f, flowing[s])) * h.kpa * (1.0f + 3.0f * h.hit);
-            const float step = (level - airNow[s]) / (float) block, k1 = 1.0f - std::exp (-kTwoPi * 5200.0f / sr), k2 = 1.0f - std::exp (-kTwoPi * 700.0f / sr);
+            auto& h = hand[one ? 0 : s]; const float level = kGain * 0.0048f * dbToGain (40.0f * (want.air - 0.35f)) * (want.air > 0.001f ? 1.0f : 0.0f) * std::sqrt (std::min (6.0f, flowing[s])) * h.kpa * (1.0f + 3.0f * h.hit);
+            const float step = (level - airNow[s]) / (float) block, k1 = 1.0f - std::exp (-kTwoPi * 1500.0f / sr), k2 = 1.0f - std::exp (-kTwoPi * 160.0f / sr);
             if (level > 1.0e-7f || airNow[s] > 1.0e-7f) for (int i = 0; i < block; ++i) { airNow[s] += step; hiss1[s] += k1 * (rng.nextBipolar() - hiss1[s]); hiss2[s] += k2 * (hiss1[s] - hiss2[s]); const float v = 6.0f * airNow[s] * (hiss1[s] - hiss2[s]); bus[s][0][i] += (s == 1 ? 1.2f : 0.8f) * v; bus[s][1][i] += (s == 1 ? 0.8f : 1.2f) * v; }
             airNow[s] = level;
         }

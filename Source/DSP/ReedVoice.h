@@ -35,11 +35,13 @@ struct ReedAsked
     float gain = 1.0f;
     float bright = 0.0f;            // octaves: how much more suddenly its slot opens and closes
     bool  open = true;              // its valve
+    float unrest = 1.0f;            // how much it lives while it is held: 1 as recorded ones do
 };
 
 class ReedTongue
 {
 public:
+    void seed (uint32_t) noexcept {}
     void prepare (float sampleRate) noexcept { sr = sampleRate; rest(); }
     void rest() noexcept { swing = 0.0f; live = false; last = 0.0f; valve = 0.0f; }
 
@@ -146,12 +148,13 @@ private:
 class DrawnTongue
 {
 public:
+    void seed (uint32_t value) noexcept { rng.setSeed (value); }
     void prepare (float sampleRate) noexcept { sr = sampleRate; waves = &ReedWaves::get(); rest(); }
     void rest() noexcept { swing = 0.0f; live = false; valve = 0.0f; level = 0.0f; fresh = true; }
     void begin (float push, float place) noexcept
     {
-        if (! live) { phase = place - std::floor (place); swing = 0.0f; }
-        swing = std::max (swing, 0.012f + 0.22f * push * push); live = true;
+        if (! live) { phase = place - std::floor (place); swing = 0.0f; restless = std::exp2 (0.8f * rng.nextBipolar()); }
+        swing = std::max (swing, 0.012f + 0.22f * push * push); push0 = push; if (! live) late = 0.0f; live = true;
     }
     void change (float push) noexcept { swing = std::min (swing, 0.05f + 0.25f * push); }
     bool isLive() const noexcept { return live; }
@@ -161,40 +164,52 @@ public:
     void render (const ReedNature& nature, const ReedAsked& ask, float key, int set, int shift, float* out, int n) noexcept
     {
         if (! live) return;
-        const float w = std::min (midiNoteToHz (ask.midi), 0.45f * sr) / sr, dt = (float) n / sr, up = (key - 60.0f) * (1.0f / 12.0f);
+        const float dt = (float) n / sr, up = (key - 60.0f) * (1.0f / 12.0f);
+        // Held reeds never stand still: a cent or so in the low ones and next to nothing in the high ones, and every overtone by some tenths of a dB on its own.
+        for (int i = 0; i < 2; ++i)
+        {
+            const float slowly = dt / 0.30f, quickly = dt / 0.040f; auto& u = unrest[i];                // (two poles each: nothing trembles)
+            u[0] += std::sqrt (2.0f * slowly) * 1.732f * rng.nextBipolar() - slowly * u[0]; u[1] += std::sqrt (2.0f * quickly) * 1.732f * rng.nextBipolar() - quickly * u[1];
+            u[2] += (u[0] - u[2]) * std::min (1.0f, dt / 0.06f); u[3] += (u[1] - u[3]) * std::min (1.0f, dt / 0.04f);
+        }
+        const float cents = ask.unrest * restless * std::min (1.3f, std::exp2 (-1.3f * (up + 0.1f))) * (0.8f * unrest[0][2] + 1.4f * unrest[0][3]), stirs = ask.unrest * std::min (1.5f, restless) * (0.17f * unrest[1][2] + 0.09f * unrest[1][3]);
+        const float w = std::min (midiNoteToHz (ask.midi + 0.01f * cents), 0.45f * sr) / sr;
         const float p = std::max (0.0f, ask.kpa), wants = p > kSpeaks ? std::sqrt (std::min (3.0f, (p - kSpeaks) * (1.0f / (1.0f - kSpeaks)))) : 0.0f;
-        const float slow = nature.starts * std::exp2 (-0.62f * up), grows = wants > swing ? (0.35f + 0.65f * p) / (0.33f * slow) : 1.0f / (0.6f * slow);
+        const float slow = nature.starts * std::exp2 (-0.36f * up), grows = wants > swing ? (0.06f + 0.94f * p) / (0.58f * slow) : 1.0f / (0.6f * slow);
         swing = wants > swing ? wants / std::sqrt (1.0f + (wants * wants / std::max (1.0e-6f, swing * swing) - 1.0f) * std::exp (-2.0f * grows * dt)) : wants + (swing - wants) * std::exp (-grows * dt);
-        const float valveTo = ask.open ? 1.0f : 0.0f; valve += (valveTo - valve) * (1.0f - std::exp (-dt / (ask.open ? 0.0015f : 0.007f + 0.004f * std::max (0.0f, -up))));
+        const float valveTo = ask.open ? 1.0f : 0.0f; valve += (valveTo - valve) * (1.0f - std::exp (-dt / (ask.open ? 0.018f - 0.013f * push0 : 0.011f + 0.004f * std::max (0.0f, -up))));
         if (! ask.open && valve < 0.0004f) { rest(); return; }
         // Loud and bright follow from how far it swings now. The high overtones wait until it swings far: they come later than the low ones.
         const float full = swing * std::sqrt (p), wantsLevel = kStrong * ask.gain * full * valve, db = 20.0f * std::log10 (full + 1.0e-5f) + 6.0f * ask.bright;
-        const float at = clampf (db < -10.0f ? 1.0f + (db + 10.0f) * (1.0f / 18.0f) : db < 0.0f ? 2.0f + db * 0.1f : 2.0f + db * (1.0f / 9.5f), 0.0f, 3.0f);
+        const float goes = clampf (db < -10.0f ? 1.0f + (db + 10.0f) * (1.0f / 18.0f) : db < 0.0f ? 2.0f + db * 0.1f : 2.0f + db * (1.0f / 9.5f), 0.0f, 3.0f);
+        late = goes < late ? goes : late + (goes - late) * (1.0f - std::exp (-dt / (0.008f + 0.030f * clampf (-up + 0.6f, 0.0f, 2.2f)))); const float at = late;       // (in a long reed the high overtones take their time)
         const int layer = std::min (2, (int) at); const float loud = at - (float) layer;
         // A reed bent far away becomes the reed that belongs there.
         const float where = key + (std::abs (ask.midi - key) < 0.75f ? 0.0f : ask.midi - key); const int low = (int) std::floor (where + 0.5f);
         const float apart = where + 0.5f - (float) low, side = clampf ((apart - 0.7f) * (1.0f / 0.3f), 0.0f, 1.0f);
         const float *a = waves->wave (set, low + shift, layer), *b = waves->wave (set, low + shift, layer + 1);
         const float *c = side > 0.0f ? waves->wave (set, low + 1 + shift, layer) : nullptr, *d = side > 0.0f ? waves->wave (set, low + 1 + shift, layer + 1) : nullptr;
+        const float* other = waves->wave (set, low + shift + 2, layer); const float stirred = fresh ? stirs : stir, ds = (stirs - stirred) / (float) n; float z = stirred;
         float g = level, m = fresh ? loud : mix; if (layer != lastLayer) m = fresh ? loud : clampf (mixAt - (float) layer, 0.0f, 1.0f);
         const float dg = (wantsLevel - g) / (float) n, dm = (loud - m) / (float) n;
         for (int i = 0; i < n; ++i)
         {
-            g += dg; m += dm;
+            g += dg; m += dm; z += ds;
             const float x = phase * (float) ReedWaves::kSize; const int k = (int) x; const float f = x - (float) k, f2 = f * f, f3 = f2 * f;
             const float w0 = 0.5f * (-f3 + 2.0f * f2 - f), w1 = 0.5f * (3.0f * f3 - 5.0f * f2 + 2.0f), w2 = 0.5f * (-3.0f * f3 + 4.0f * f2 + f), w3 = 0.5f * (f3 - f2);
             const auto read = [&] (const float* t) { return w0 * t[k - 1] + w1 * t[k] + w2 * t[k + 1] + w3 * t[k + 2]; };
             float y = read (a) * (1.0f - m) + read (b) * m;
             if (c != nullptr) y += side * (read (c) * (1.0f - m) + read (d) * m - y);
+            y += z * (read (other) - y);
             out[i] += g * y; phase += w; if (phase >= 1.0f) phase -= 1.0f;
         }
-        level = wantsLevel; mix = loud; mixAt = (float) layer + loud; lastLayer = layer; fresh = false;
+        level = wantsLevel; stir = stirs; mix = loud; mixAt = (float) layer + loud; lastLayer = layer; fresh = false;
     }
 
 private:
     static constexpr float kSpeaks = 0.12f, kStrong = 0.62f;
     const ReedWaves* waves = nullptr;
-    float sr = 48000.0f, phase = 0.0f, swing = 0.0f, valve = 0.0f, level = 0.0f, mix = 0.0f, mixAt = 0.0f; int lastLayer = 0; bool live = false, fresh = true;
+    float sr = 48000.0f, phase = 0.0f, swing = 0.0f, valve = 0.0f, level = 0.0f, mix = 0.0f, mixAt = 0.0f, stir = 0.0f, restless = 1.0f, push0 = 0.4f, late = 0.0f, unrest[2][4] {}; Random rng; int lastLayer = 0; bool live = false, fresh = true;
 };
 
 //==============================================================================

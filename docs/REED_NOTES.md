@@ -1,0 +1,34 @@
+# How the reeds are made
+
+## Two ways, tried side by side (30 December 2026)
+
+**Worked out** (`ReedTongue`): a tongue that swings nearly as a sine in a slot, the air it cuts, the change of that air. Fitted to
+689 recorded accordion notes (TinySOL) together with one curve for the case, it stays 6.7 dB away from a recorded reed, overtone by
+overtone: 8 to 10 dB between keys 44 and 68, 1.5 to 4 above 84. The rest is every reed's own: two reeds of the same key in the same
+accordion are 8.7 dB apart, as far as two neighbors (7.7).
+
+**Measured** (`DrawnTongue`): the overtones of three recorded reeds for every key, soft, middle and loud (`ReedTones.h`, written by
+`tools/bench/reeds/tables.py`), as waves that go over into each other with the swing of the same worked-out tongue. Starts, pressure,
+pitch and the end are worked out; only the color is drawn. This one is used. `-DPELIMANNI_WORKED_OUT_REEDS` brings back the other.
+
+Load, a C major chord on the full register (20 reeds): under 1.4 % of a core for both.
+
+## The yardstick
+
+`tools/bench/reeds/tell.py` looks at held notes and says which of two accordions they are from; the microphone's color is taken out.
+
+| who | straight line | forest |
+| --- | --- | --- |
+| two recorded accordions (TinySOL, PhonosUPF on Freesound) | 88 % | 87 % |
+| PhonosUPF and Pelimanni, first try | 92 | 95 |
+| PhonosUPF and Pelimanni now | 93 | 93 |
+| TinySOL and Pelimanni now | 99 | 100 |
+
+TinySOL is one careful player in one studio: its notes are more alike than any other's, and a program knows it from everybody.
+
+## What recorded reeds do (TinySOL)
+- Soft to loud: 21 dB. The pitch falls about 10 cents at key 44, 5 at 60, none at the top.
+- Held: pitch wanders about a cent below key 64, .1 to .3 above 76; every overtone some tenths of a dB, slowly, each on its own. Faster than nine times a second nearly nothing.
+- Air between the overtones: 38 to 53 dB under the tone, the most in the lowest reeds.
+- Start, until 6 dB under full: 140 to 210 ms soft, 36 to 75 middle, 22 to 50 loud. In low reeds the high overtones come 50 to 100 ms later. Pelimanni is quicker when loud, for the fingers.
+- End: 10 dB down in 10 to 70 ms, then the room.

@@ -4,7 +4,7 @@ Freeware accordions, bandoneon, bayan and harmonicas, with a synth side for blen
 
 ## Where things are
 - `Source/DSP/` the engine, plain C++20 with no JUCE, so any wrapper can use it. Every note is addressed by its own `NoteKey`; there is no global pitch-bend path (a hard requirement). `EngineA.h` is the synth, `PerNoteVoice.h` one note, `PelimanniEngine.h` all of it.
-- The reeds: `ReedInstruments.h` (eighteen instruments, their rows and registers), `ReedVoice.h` (one tongue, one case), `ReedBand.h` (bellows, notes, left hand, note colors, hands, amplifier, room), `Hybrid.h` reeds and synth as one. Measuring scripts: `tools/bench/reeds/`.
+- The reeds: `ReedInstruments.h` (eighteen instruments, their rows and registers), `ReedTones.h` (measured overtones, written by `tools/bench/reeds/tables.py`), `ReedVoice.h` (one tongue, one case), `ReedBand.h` (bellows, notes, left hand, note colors, hands, amplifier, room), `Hybrid.h` reeds and synth as one. Measuring scripts: `tools/bench/reeds/`. Notes and figures: `docs/REED_NOTES.md`.
 - `Source/DSP/Hits.h` a chord on a key, one shot, tail. Tab Hits in `EnvelopeEditor`.
 - `Source/DSP/ToneFilter.h` Cutoff and Type: for the synth a filter, for the reeds a figure per overtone. At home (where the preset has Cutoff, `cutoffHome`) it rests, and every sample stays what it was. Notes: `docs/FILTER_NOTES.md`.
 - `Source/DSP/Chamber.h` the ring of a case (`reedChamber`).
