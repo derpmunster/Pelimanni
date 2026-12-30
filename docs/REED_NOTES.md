@@ -51,3 +51,9 @@ TinySOL is one careful player in one studio: its notes are more alike than any o
 - **Digital accordion**: the accordion's own waves with little unrest, clean on purpose.
 - **Jazz, diatonic, garmon** play the measured accordion reeds with their own rows, tuning and case. **Concertina, garmon, bass and chord harmonica**: hardly any free recordings were found, so they are built from their makers' layouts and from their relatives, not measured.
 - A swell in a phrase is given in dB of loudness. The reeds took it as pressure and came out a third too even (-9 dB was heard as -6): `ReedBand::render` makes up for it.
+
+## Reeds and synth together (stage 6)
+- `synthWave`: saw, square, thin pulse, triangle, organ, glass, all as loud as a saw. The first three are drawn with corrected edges, the last three from tables in three widths (`PartialWaves`), so nothing folds back.
+- `reedWay` Endless: the bellows never turns, only breathes (one breath in about ten seconds, 1.4 dB either way).
+- One bellows is one pressure: a soft chord struck under a loud melody note comes out as loud as the melody, as on the real thing. Write melody and chords apart in time, or give the chords to the left hand or the synth.
+- With "Start from" at the reeds, the synth has to be about as loud as the reeds: Fog After the Reed has the reeds at 42 %.

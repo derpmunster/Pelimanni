@@ -22,6 +22,7 @@
 #include "Envelope.h"
 #include "LadderFilter.h"
 #include "ToneFilter.h"
+#include <array>
 
 namespace pelimanni::dsp
 {
@@ -30,6 +31,7 @@ namespace pelimanni::dsp
 struct EngineAParams
 {
     float sawLevel           = 1.0f;    // 0..1
+    int   wave               = 0;       // SynthWave: what the oscillators draw
     float subLevel           = 0.35f;   // 0..1
     float detuneCents        = 6.0f;    // each saw is offset by +/- this amount
     float driftAmount        = 0.5f;    // 0..1 -> +/- 2 cents at the default, +/- 12 at full, and the
@@ -63,22 +65,68 @@ struct VoiceModulation
 };
 
 //==============================================================================
+enum class SynthWave : int { saw = 0, square, pulse, triangle, organ, glass, count };
+inline constexpr const char* kSynthWaveNames[] { "Saw", "Square", "Thin Pulse", "Triangle", "Organ", "Glass" };
+
+/** Waves made of a few partials, each in three widths, so that a high note keeps only the partials there is room for.
+    All of them are as loud as a saw. */
+class PartialWaves
+{
+public:
+    static const PartialWaves& get() { static const PartialWaves all; return all; }
+    float at (int wave, int width, float phase) const noexcept
+    {
+        const float x = phase * (float) kSize; const int i = std::min (kSize - 1, (int) x); const auto& t = table[wave][width];
+        return t[(size_t) i] + (x - (float) i) * (t[(size_t) i + 1] - t[(size_t) i]);
+    }
+    /** The widest one whose partials stay under half the sample rate. */
+    static int widthFor (float inc) noexcept { return inc * (float) kMost[0] < 0.45f ? 0 : inc * (float) kMost[1] < 0.45f ? 1 : 2; }
+
+private:
+    static constexpr int kSize = 2048, kPartials = 7; static constexpr int kMost[3] { 15, 6, 1 };
+    std::array<float, (size_t) kSize + 1> table[3][3] {};
+    PartialWaves()
+    {
+        struct P { int n; float a; };
+        static constexpr P recipes[3][kPartials] { { { 1, 1.0f }, { 3, -1.0f / 9 }, { 5, 1.0f / 25 }, { 7, -1.0f / 49 }, { 9, 1.0f / 81 }, { 11, -1.0f / 121 }, { 13, 1.0f / 169 } },
+                                                   { { 1, 0.9f }, { 2, 0.8f }, { 3, 0.6f }, { 4, 0.45f }, { 6, 0.25f }, { 8, 0.3f }, { 12, 0.08f } },
+                                                   { { 1, 1.0f }, { 2, 0.06f }, { 4, 0.38f }, { 7, 0.16f }, { 10, 0.12f }, { 13, 0.05f }, { 15, 0.03f } } };
+        for (int w = 0; w < 3; ++w) for (int k = 0; k < 3; ++k)
+        {
+            double power = 0.0; for (const auto& p : recipes[w]) if (p.n <= kMost[k]) power += 0.5 * p.a * p.a;
+            const double level = 0.57735 / std::sqrt (power);
+            for (int i = 0; i <= kSize; ++i) { double y = 0.0; for (const auto& p : recipes[w]) if (p.n <= kMost[k]) y += p.a * std::sin (6.283185307179586 * p.n * (i % kSize) / kSize); table[w][k][(size_t) i] = (float) (level * y); }
+        }
+    }
+};
+
 class PolyBlepSaw
 {
 public:
     void  setPhase (float p) noexcept     { phase = p; }
     void  setIncrement (float i) noexcept { inc = i; }
 
+    void  setWave (int w) noexcept
+    {
+        wave = w; if (w < (int) SynthWave::triangle) { drawn = nullptr; return; }
+        drawn = &PartialWaves::get(); width = PartialWaves::widthFor (inc);
+    }
+
     float process() noexcept
     {
-        const float y = 2.0f * phase - 1.0f - polyBlep (phase, inc);
+        float y = drawn != nullptr ? drawn->at (wave - (int) SynthWave::triangle, width, phase) : 2.0f * phase - 1.0f - polyBlep (phase, inc);
+        if (wave == (int) SynthWave::square || wave == (int) SynthWave::pulse)      // (a saw less the same saw a little later)
+        {
+            const float w = wave == (int) SynthWave::square ? 0.5f : 0.14f; float t = phase + w; if (t >= 1.0f) t -= 1.0f;
+            y = (y - (2.0f * t - 1.0f - polyBlep (t, inc))) * (wave == (int) SynthWave::square ? 0.57735f : 0.83f);
+        }
         phase += inc;
         if (phase >= 1.0f) phase -= 1.0f;
         return y;
     }
 
 private:
-    float phase = 0.0f, inc = 0.0f;
+    float phase = 0.0f, inc = 0.0f; int wave = 0, width = 0; const PartialWaves* drawn = nullptr;
 };
 
 class PolyBlepSquare
@@ -109,7 +157,7 @@ class EngineAVoice
 public:
     void prepare (float sampleRate, int voiceIndex) noexcept
     {
-        sr = sampleRate;
+        sr = sampleRate; (void) PartialWaves::get();      // (drawn here, never while it plays)
         const float controlRate = sr / (float) kControlBlock;
         const uint32_t base = 0xA511E9B3u * (uint32_t) (voiceIndex + 1);
 
@@ -285,6 +333,7 @@ public:
 
         // ---- Audio rate -----------------------------------------------------------
         const float sawGain = p.sawLevel;
+        for (auto* o : { &saw1, &saw2, &saw3, &saw4 }) o->setWave (p.wave);
         const float subGain = p.subLevel;
         const float noiseStep = (noiseTarget - noise) / (float) n;
         const bool  noisy = noiseTarget > 1.0e-5f || noise > 1.0e-5f;

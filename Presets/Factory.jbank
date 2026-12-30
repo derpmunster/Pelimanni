@@ -436,6 +436,7 @@
   <PelimanniPreset name="Pavilion Pad" category="Synth Blends" genre="Cinematic" character="Wide" version="1"
                    description="Bayan and a slow string machine on one bellows.">
     <Param id="reedOn" value="1"/>
+    <Param id="reedClicks" value="0.12"/>
     <Param id="granMix" value="0"/>
     <Param id="ensMix" value="0.4"/>
     <Param id="saturation" value="1"/>
@@ -453,6 +454,7 @@
   <PelimanniPreset name="Reed Stab" category="Synth Blends" genre="House" character="Hard" version="1"
                    description="An accordion and saws, short and hard.">
     <Param id="reedOn" value="1"/>
+    <Param id="reedClicks" value="0.12"/>
     <Param id="granMix" value="0"/>
     <Param id="ensMix" value="0.4"/>
     <Param id="saturation" value="1"/>
@@ -493,6 +495,7 @@
   <PelimanniPreset name="Gated Pavilion" category="Synth Blends" genre="Trance" character="Moving" version="1"
                    description="Held chords cut into sixteenths.">
     <Param id="reedOn" value="1"/>
+    <Param id="reedClicks" value="0.12"/>
     <Param id="granMix" value="0"/>
     <Param id="ensMix" value="0.4"/>
     <Param id="saturation" value="1"/>
@@ -521,6 +524,7 @@
   <PelimanniPreset name="Lake Procession" category="Synth Blends" genre="Trance" character="Moving" version="1"
                    description="Hold one key: a progression plays itself.">
     <Param id="reedOn" value="1"/>
+    <Param id="reedClicks" value="0.12"/>
     <Param id="granMix" value="0"/>
     <Param id="ensMix" value="0.4"/>
     <Param id="saturation" value="1"/>
@@ -534,5 +538,327 @@
     <Param id="ampAttack" value="0.15"/>
     <Param id="ampRelease" value="0.8"/>
     <Param id="outputGain" value="-10.29"/>
+  </PelimanniPreset>
+  <PelimanniPreset name="Fog After the Reed" category="Synth Blends" genre="Ambient" character="Soft" version="1"
+                   description="A reed begins the note and a soft pad goes on with it.">
+    <Param id="reedOn" value="1"/>
+    <Param id="reedClicks" value="0.12"/>
+    <Param id="granMix" value="0"/>
+    <Param id="ensMix" value="0.7"/>
+    <Param id="saturation" value="1"/>
+    <Param id="hybBreath" value="0"/>
+    <Param id="reedWho" value="1"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="reedLeft" value="0"/>
+    <Param id="hybStart" value="1"/>
+    <Param id="hybStartTime" value="0.9"/>
+    <Param id="synthWave" value="0"/>
+    <Param id="sawLevel" value="1"/>
+    <Param id="subLevel" value="0.15"/>
+    <Param id="detune" value="9"/>
+    <Param id="cutoff" value="2200"/>
+    <Param id="reedLevel" value="0.42"/>
+    <Param id="ampSustain" value="1"/>
+    <Param id="reedDynamics" value="0.35"/>
+    <Param id="filterEnvAmt" value="0.4"/>
+    <Param id="ampAttack" value="0.02"/>
+    <Param id="ampRelease" value="1.8"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.3"/>
+    <Param id="fxRvSize" value="0.85"/>
+    <Param id="fxRvDecay" value="3.6"/>
+    <Param id="fxRvDamp" value="0.45"/>
+    <Param id="outputGain" value="2.36"/>
+  </PelimanniPreset>
+  <PelimanniPreset name="Bandoneon From the Fog" category="Synth Blends" genre="Film" character="Dark" version="1"
+                   description="Strings first, and a bandoneon that steps out of them.">
+    <Param id="reedOn" value="1"/>
+    <Param id="reedClicks" value="0.12"/>
+    <Param id="granMix" value="0"/>
+    <Param id="ensMix" value="0.4"/>
+    <Param id="saturation" value="1"/>
+    <Param id="hybBreath" value="0.3"/>
+    <Param id="reedWho" value="2"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="hybStart" value="-1"/>
+    <Param id="hybStartTime" value="1.6"/>
+    <Param id="cutoff" value="1500"/>
+    <Param id="detune" value="10"/>
+    <Param id="filterEnvAmt" value="0.5"/>
+    <Param id="ampAttack" value="0.2"/>
+    <Param id="ampRelease" value="1.6"/>
+    <Param id="synthLevel" value="0.8"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.26"/>
+    <Param id="fxRvSize" value="0.85"/>
+    <Param id="fxRvDecay" value="3.4"/>
+    <Param id="fxRvDamp" value="0.45"/>
+    <Param id="outputGain" value="-5.56"/>
+  </PelimanniPreset>
+  <PelimanniPreset name="Bandoneon in Glass" category="Synth Blends" genre="Film" character="Dark" version="1"
+                   description="Glass around the reeds, and small splinters of them above.">
+    <Param id="reedOn" value="1"/>
+    <Param id="reedClicks" value="0.12"/>
+    <Param id="granMix" value="0.12"/>
+    <Param id="ensMix" value="0.4"/>
+    <Param id="saturation" value="1"/>
+    <Param id="hybBreath" value="0.4"/>
+    <Param id="reedWho" value="2"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="synthWave" value="5"/>
+    <Param id="sawLevel" value="0.8"/>
+    <Param id="subLevel" value="0.1"/>
+    <Param id="detune" value="4"/>
+    <Param id="cutoff" value="7000"/>
+    <Param id="filterEnvAmt" value="0"/>
+    <Param id="ampAttack" value="0.01"/>
+    <Param id="ampDecay" value="1.6"/>
+    <Param id="ampSustain" value="0.35"/>
+    <Param id="ampRelease" value="1.4"/>
+    <Param id="synthLevel" value="0.6"/>
+    <Param id="granPitch" value="12"/>
+    <Param id="granFrom" value="2"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.28"/>
+    <Param id="fxRvSize" value="0.85"/>
+    <Param id="fxRvDecay" value="3.6"/>
+    <Param id="fxRvDamp" value="0.45"/>
+    <Param id="outputGain" value="-5.78"/>
+  </PelimanniPreset>
+  <PelimanniPreset name="Endless Bellows" category="Synth Blends" genre="Ambient" character="Endless" version="1"
+                   description="A bellows that never has to turn, for chords without an end.">
+    <Param id="reedOn" value="1"/>
+    <Param id="reedClicks" value="0.12"/>
+    <Param id="granMix" value="0"/>
+    <Param id="ensMix" value="0.6"/>
+    <Param id="saturation" value="1"/>
+    <Param id="hybBreath" value="0.8"/>
+    <Param id="reedWho" value="3"/>
+    <Param id="reedRegister" value="6"/>
+    <Param id="reedWay" value="3"/>
+    <Param id="synthWave" value="4"/>
+    <Param id="sawLevel" value="0.9"/>
+    <Param id="subLevel" value="0.35"/>
+    <Param id="detune" value="9"/>
+    <Param id="cutoff" value="1900"/>
+    <Param id="filterEnvAmt" value="0.3"/>
+    <Param id="ampAttack" value="0.5"/>
+    <Param id="ampRelease" value="2.2"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.3"/>
+    <Param id="fxRvSize" value="0.9"/>
+    <Param id="fxRvDecay" value="4.2"/>
+    <Param id="fxRvDamp" value="0.45"/>
+    <Param id="outputGain" value="-9.98"/>
+  </PelimanniPreset>
+  <PelimanniPreset name="Saw in Two Hands" category="Synth Blends" genre="Electro" character="Vocal" version="1"
+                   description="A synth lead played through a pair of cupped hands: the mod wheel opens them.">
+    <Param id="reedOn" value="0"/>
+    <Param id="granMix" value="0"/>
+    <Param id="saturation" value="1"/>
+    <Param id="reedWho" value="4"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="hybBody" value="1"/>
+    <Param id="hybWhose" value="5"/>
+    <Param id="hybEdge" value="0.6"/>
+    <Param id="reedHands" value="0.2"/>
+    <Param id="cutoff" value="6500"/>
+    <Param id="detune" value="5"/>
+    <Param id="synSection" value="0.2"/>
+    <Param id="subLevel" value="0.1"/>
+    <Param id="ensMix" value="0.1"/>
+    <Param id="filterEnvAmt" value="0.6"/>
+    <Param id="ampAttack" value="0.008"/>
+    <Param id="ampRelease" value="0.16"/>
+    <Param id="mod1Src" value="7"/>
+    <Param id="mod1Dst" value="13"/>
+    <Param id="mod1Amt" value="0.8"/>
+    <Param id="fxDlOn" value="1"/>
+    <Param id="fxDlMix" value="0.14"/>
+    <Param id="fxDlTime" value="3"/>
+    <Param id="fxDlFeed" value="0.35"/>
+    <Param id="fxDlTone" value="0.5"/>
+    <Param id="outputGain" value="-0.08"/>
+  </PelimanniPreset>
+  <PelimanniPreset name="Saws in the Tone Chamber" category="Synth Blends" genre="Electro" character="Vocal" version="1"
+                   description="A synth that lives in the case of a jazz accordion.">
+    <Param id="reedOn" value="0"/>
+    <Param id="granMix" value="0"/>
+    <Param id="saturation" value="1"/>
+    <Param id="reedWho" value="7"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="hybBody" value="0.9"/>
+    <Param id="hybWhose" value="8"/>
+    <Param id="hybEdge" value="0.35"/>
+    <Param id="cutoff" value="4200"/>
+    <Param id="detune" value="10"/>
+    <Param id="synSection" value="0.8"/>
+    <Param id="subLevel" value="0.25"/>
+    <Param id="ensMix" value="0.35"/>
+    <Param id="filterEnvAmt" value="0.8"/>
+    <Param id="ampAttack" value="0.02"/>
+    <Param id="ampRelease" value="0.35"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.15"/>
+    <Param id="fxRvSize" value="0.5"/>
+    <Param id="fxRvDecay" value="1.7"/>
+    <Param id="fxRvDamp" value="0.45"/>
+    <Param id="outputGain" value="3.95"/>
+  </PelimanniPreset>
+  <PelimanniPreset name="Musette Over the Lasers" category="Synth Blends" genre="Trance" character="Wide" version="1"
+                   description="Three reeds and four saws on one line, for the top of the night.">
+    <Param id="reedOn" value="1"/>
+    <Param id="reedClicks" value="0.12"/>
+    <Param id="granMix" value="0"/>
+    <Param id="ensMix" value="0.4"/>
+    <Param id="saturation" value="1"/>
+    <Param id="hybBreath" value="0.35"/>
+    <Param id="reedWho" value="1"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="cutoff" value="7500"/>
+    <Param id="detune" value="12"/>
+    <Param id="synSection" value="1"/>
+    <Param id="subLevel" value="0.2"/>
+    <Param id="filterEnvAmt" value="1"/>
+    <Param id="fDecay" value="0.4"/>
+    <Param id="fSustain" value="0.5"/>
+    <Param id="ampAttack" value="0.006"/>
+    <Param id="ampRelease" value="0.3"/>
+    <Param id="reedMusette" value="0.75"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.2"/>
+    <Param id="fxRvSize" value="0.7"/>
+    <Param id="fxRvDecay" value="2.4"/>
+    <Param id="fxRvDamp" value="0.45"/>
+    <Param id="fxDlOn" value="1"/>
+    <Param id="fxDlMix" value="0.16"/>
+    <Param id="fxDlTime" value="3"/>
+    <Param id="fxDlFeed" value="0.35"/>
+    <Param id="fxDlTone" value="0.5"/>
+    <Param id="outputGain" value="-3.93"/>
+  </PelimanniPreset>
+  <PelimanniPreset name="Squeezebox House" category="Synth Blends" genre="House" character="Round" version="1"
+                   description="Organ and transistors for short chords off the beat.">
+    <Param id="reedOn" value="1"/>
+    <Param id="reedClicks" value="0.12"/>
+    <Param id="granMix" value="0"/>
+    <Param id="ensMix" value="0.15"/>
+    <Param id="saturation" value="1"/>
+    <Param id="hybBreath" value="0.3"/>
+    <Param id="reedWho" value="6"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="synthWave" value="4"/>
+    <Param id="sawLevel" value="1"/>
+    <Param id="subLevel" value="0.4"/>
+    <Param id="detune" value="3"/>
+    <Param id="cutoff" value="5200"/>
+    <Param id="filterEnvAmt" value="1.2"/>
+    <Param id="fAttack" value="0.005"/>
+    <Param id="fDecay" value="0.18"/>
+    <Param id="fSustain" value="0.25"/>
+    <Param id="ampAttack" value="0.005"/>
+    <Param id="ampDecay" value="0.3"/>
+    <Param id="ampSustain" value="0.5"/>
+    <Param id="ampRelease" value="0.12"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.1"/>
+    <Param id="fxRvSize" value="0.35"/>
+    <Param id="fxRvDecay" value="1"/>
+    <Param id="fxRvDamp" value="0.5"/>
+    <Param id="outputGain" value="-5.2"/>
+  </PelimanniPreset>
+  <PelimanniPreset name="Dub Under the Pier" category="Synth Blends" genre="Dub" character="Deep" version="1"
+                   description="A melodica with a deep shadow, and an echo that stays.">
+    <Param id="reedOn" value="1"/>
+    <Param id="reedClicks" value="0.12"/>
+    <Param id="granMix" value="0"/>
+    <Param id="ensMix" value="0.4"/>
+    <Param id="saturation" value="1"/>
+    <Param id="hybBreath" value="0.8"/>
+    <Param id="reedWho" value="14"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="synthWave" value="3"/>
+    <Param id="sawLevel" value="0.8"/>
+    <Param id="subLevel" value="0.45"/>
+    <Param id="detune" value="4"/>
+    <Param id="cutoff" value="1400"/>
+    <Param id="filterEnvAmt" value="0.3"/>
+    <Param id="ampAttack" value="0.01"/>
+    <Param id="ampRelease" value="0.4"/>
+    <Param id="synthLevel" value="0.7"/>
+    <Param id="fxDlOn" value="1"/>
+    <Param id="fxDlMix" value="0.3"/>
+    <Param id="fxDlTime" value="3"/>
+    <Param id="fxDlFeed" value="0.55"/>
+    <Param id="fxDlTone" value="0.5"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.16"/>
+    <Param id="fxRvSize" value="0.6"/>
+    <Param id="fxRvDecay" value="2.2"/>
+    <Param id="fxRvDamp" value="0.45"/>
+    <Param id="outputGain" value="-6.99"/>
+  </PelimanniPreset>
+  <PelimanniPreset name="Bayan Reese" category="Synth Blends" genre="Drum and Bass" character="Heavy" version="1"
+                   description="The lowest reeds and a restless bass under one hand.">
+    <Param id="reedOn" value="1"/>
+    <Param id="reedClicks" value="0.12"/>
+    <Param id="granMix" value="0"/>
+    <Param id="ensMix" value="0.2"/>
+    <Param id="saturation" value="1"/>
+    <Param id="hybBreath" value="0.4"/>
+    <Param id="reedWho" value="3"/>
+    <Param id="reedRegister" value="6"/>
+    <Param id="cutoff" value="900"/>
+    <Param id="resonance" value="0.12"/>
+    <Param id="detune" value="12"/>
+    <Param id="synSection" value="0.7"/>
+    <Param id="subLevel" value="0.7"/>
+    <Param id="filterEnvAmt" value="0.8"/>
+    <Param id="fDecay" value="0.5"/>
+    <Param id="fSustain" value="0.6"/>
+    <Param id="ampAttack" value="0.006"/>
+    <Param id="ampRelease" value="0.14"/>
+    <Param id="reedLevel" value="0.8"/>
+    <Param id="fxDistOn" value="1"/>
+    <Param id="fxDistMix" value="0.25"/>
+    <Param id="fxDistType" value="3"/>
+    <Param id="fxDistDrive" value="0.35"/>
+    <Param id="fxDistTone" value="0.7"/>
+    <Param id="outputGain" value="-10.71"/>
+  </PelimanniPreset>
+  <PelimanniPreset name="Midnight Machine Harp" category="Synth Blends" genre="Blues" character="Dirty" version="1"
+                   description="A blues harp with a machine in the same mouth.">
+    <Param id="reedOn" value="1"/>
+    <Param id="reedClicks" value="0.12"/>
+    <Param id="granMix" value="0"/>
+    <Param id="ensMix" value="0"/>
+    <Param id="saturation" value="1"/>
+    <Param id="hybBreath" value="1"/>
+    <Param id="reedWho" value="4"/>
+    <Param id="reedRegister" value="1"/>
+    <Param id="synthWave" value="1"/>
+    <Param id="sawLevel" value="0.8"/>
+    <Param id="subLevel" value="0.4"/>
+    <Param id="detune" value="3"/>
+    <Param id="cutoff" value="2600"/>
+    <Param id="filterEnvAmt" value="0.5"/>
+    <Param id="ampAttack" value="0.006"/>
+    <Param id="ampRelease" value="0.12"/>
+    <Param id="hybBody" value="0.6"/>
+    <Param id="hybWhose" value="5"/>
+    <Param id="reedHands" value="0.2"/>
+    <Param id="reedAmp" value="0.5"/>
+    <Param id="synthLevel" value="0.6"/>
+    <Param id="fxDistOn" value="1"/>
+    <Param id="fxDistMix" value="0.2"/>
+    <Param id="fxDistType" value="3"/>
+    <Param id="fxDistDrive" value="0.35"/>
+    <Param id="fxDistTone" value="0.7"/>
+    <Param id="fxRvOn" value="1"/>
+    <Param id="fxRvMix" value="0.15"/>
+    <Param id="fxRvSize" value="0.5"/>
+    <Param id="fxRvDecay" value="1.7"/>
+    <Param id="fxRvDamp" value="0.45"/>
+    <Param id="outputGain" value="-10.07"/>
   </PelimanniPreset>
 </PelimanniBank>

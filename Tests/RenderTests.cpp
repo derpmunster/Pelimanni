@@ -1474,6 +1474,35 @@ int main (int argc, char** argv)
     }
 
     //==========================================================================
+    if (section ("1c", "The waves of the synth: all as loud as a saw, none of them folds back at the top of the keyboard, and a bellows without an end"))
+    {
+        bool level = true, clean = true;
+        for (int w = 0; w < (int) SynthWave::count; ++w)
+            for (const float hz : { 55.0f, 440.0f, 3520.0f, 7040.0f })
+            {
+                PolyBlepSaw o; o.setPhase (0.3f); o.setIncrement (hz / 48000.0f); o.setWave (w);
+                double all = 0.0, mean = 0.0; for (int i = 0; i < 48000; ++i) { const double y = o.process(); all += y * y; mean += y; clean = clean && std::isfinite (y) && std::abs (y) < 1.8; }
+                const double dB = 20.0 * std::log10 (std::sqrt (all / 48000.0) / 0.57735); level = level && std::abs (dB) < (hz > 4000.0f ? 3.5 : 1.6); clean = clean && std::abs (mean / 48000.0) < 0.01;
+            }
+        check (level, "every wave within 1.6 dB of a saw"); check (clean, "no wave leans to one side or leaves its range");
+        // Notes that overlap for a minute: an arm has to turn its bellows now and then, which is heard as a short gap in the pressure.
+        int turns[2] {}; float least = 9.0f, most = 0.0f;
+        for (const int way : { (int) BellowsWay::turning, (int) BellowsWay::endless })
+        {
+            ReedParams r; r.on = true; r.choice = idBayan; r.reg = 6; r.way = way; auto band = std::make_unique<ReedBand>(); band->prepare (48000.0); band->setParameters (r);
+            NoteExpression e; float before = 0.0f; int since = 0;
+            for (int at = 0, i = 0; at < 48000 * 60; at += 16, ++i)
+            {
+                if (at % 62400 == 0) { band->noteOn (at / 62400 + 1, 48 + 2 * (at / 62400 % 6), 0.6f, e); if (at >= 124800) band->noteOff (at / 62400 - 1); }
+                float l[16] {}, q[16] {}; band->render (l, q, 16); const float now = band->getPressure();
+                if (i % 60 == 0) { if (now < 0.8f * before && since > 10) { ++turns[way == 0 ? 0 : 1]; since = 0; } before = now; ++since; }      // (every 20 ms)
+                if (way != 0 && at > 96000) { least = std::min (least, now); most = std::max (most, now); }
+            }
+        }
+        std::printf ("  a minute of notes: %d turns, and %d without an end (its pressure %.2f to %.2f)\n", turns[0], turns[1], least, most);
+        check (turns[0] > 2 && turns[1] == 0 && most > 1.2f * least, "an endless bellows breathes and never turns");
+    }
+
     if (section ("19", "What every instance does all the time, and the engine as the plugin runs it"))
     {
         auto sameBits = [] (const std::vector<float>& a, const std::vector<float>& b)

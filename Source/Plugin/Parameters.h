@@ -19,6 +19,7 @@ namespace ParamIDs
 {
     // Engine A - oscillators
     inline constexpr auto sawLevel     = "sawLevel";
+    inline constexpr auto synthWave    = "synthWave";
     inline constexpr auto subLevel     = "subLevel";
     inline constexpr auto detune       = "detune";
     inline constexpr auto drift        = "drift";
@@ -200,7 +201,7 @@ private:
     struct Kept { std::atomic<float>* value; float usual; };
     std::vector<Kept> kept;                                  // every parameter, and what it has when nothing is set
 
-    std::atomic<float> *sawLevel, *subLevel, *detune, *drift, *cutoff, *resonance, *keyTrack, *filterEnvAmt,
+    std::atomic<float> *sawLevel, *synthWave, *subLevel, *detune, *drift, *cutoff, *resonance, *keyTrack, *filterEnvAmt,
                        *fAttack, *fDecay, *fSustain, *fRelease, *ampAttack, *ampDecay, *ampSustain, *ampRelease,
                        *velSens, *ensMix, *ensRate, *ensDepth, *mpe, *bend, *masterBendRaw, *atCutoff, *atVibrato,
                        *timbreCutoff, *vibratoRate, *spread, *saturation, *outputGain;

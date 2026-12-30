@@ -95,7 +95,7 @@ inline EngineParameters parametersFromValues (const std::map<std::string, float>
 
     EngineParameters p;
     auto& a = p.engineA;
-    a.sawLevel = value ("sawLevel", a.sawLevel);         a.subLevel = value ("subLevel", a.subLevel);
+    a.sawLevel = value ("sawLevel", a.sawLevel); a.wave = ivalue ("synthWave", 0);         a.subLevel = value ("subLevel", a.subLevel);
     a.detuneCents = value ("detune", a.detuneCents);     a.driftAmount = value ("drift", a.driftAmount);
     a.cutoffHz = value ("cutoff", a.cutoffHz);           a.resonance = value ("resonance", a.resonance);
     a.cutoffHomeHz = value ("cutoffHome", a.cutoffHz);   a.filterType = std::clamp (ivalue ("filterType", 0), 0, (int) FilterType::count - 1);

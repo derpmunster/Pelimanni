@@ -138,6 +138,8 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
 
     // ---- Engine A: oscillators ----------------------------------------------------
     addFloat (sawLevel, "Saw Level",   Range (0.0f, 1.0f),  1.0f,  percent());
+    { juce::StringArray waves; for (int i = 0; i < 12; ++i) waves.add (i < (int) dsp::SynthWave::count ? dsp::kSynthWaveNames[i] : "-");
+      p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { synthWave, 1 }, "Synth Wave", waves, 0)); }
     addFloat (subLevel, "Sub Level",   Range (0.0f, 1.0f),  0.3f,  percent());
     addFloat (detune,   "Detune",      Range (0.0f, 12.0f), 6.0f,  withLabel ("cents", 1));
     addFloat (drift,    "Drift",       Range (0.0f, 1.0f),  0.5f,  percent());
@@ -238,7 +240,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         addFloat (reedRoom,     "Room",            whole, reed.room,     named ({ { 0.02f, "Dry" }, { 0.35f, "Close" }, { 0.7f, "In the hall" }, { 1.0f, "Far" } }));
         addFloat (reedChamber,  "Case Ring",       whole, reed.chamber,  percent());
         choice (reedBends, "Bends", juce::StringArray { "Free", "Real", "-", "-" }, 0);
-        choice (reedWay,   "Bellows Way", juce::StringArray { "Turning", "Opening", "Closing", "-" }, 0);
+        choice (reedWay,   "Bellows Way", juce::StringArray { "Turning", "Opening", "Closing", "Endless" }, 0);
         choice (reedShake, "Shake Rate", listed (dsp::kShakes, 12, [] (int i) { return dsp::kShakeNames[i]; }), reed.shakeRate);
         toggle (reedOverlap,  "Slur Overlaps", true);
         toggle (reedEnsemble, "Reeds In Ensemble", false);
@@ -444,7 +446,7 @@ ParameterReader::ParameterReader (juce::AudioProcessorValueTreeState& s)
             if (auto* value = s.getRawParameterValue (ranged->getParameterID()))
                 kept.push_back ({ value, ranged->convertFrom0to1 (ranged->getDefaultValue()) });
 
-    sawLevel = get (s, ParamIDs::sawLevel);   subLevel = get (s, ParamIDs::subLevel);
+    sawLevel = get (s, ParamIDs::sawLevel);   synthWave = get (s, ParamIDs::synthWave);   subLevel = get (s, ParamIDs::subLevel);
     detune   = get (s, ParamIDs::detune);     drift    = get (s, ParamIDs::drift);
     cutoff   = get (s, ParamIDs::cutoff);     resonance = get (s, ParamIDs::resonance);   filterType = get (s, ParamIDs::filterType);
     hitChord = get (s, ParamIDs::hitChord);   hitOneShot = get (s, ParamIDs::hitOneShot);   hitTail = get (s, ParamIDs::hitTail);
@@ -581,6 +583,7 @@ void ParameterReader::read (dsp::EngineParameters& out) const noexcept
 
     auto& a = out.engineA;
     a.sawLevel         = sawLevel->load();
+    a.wave             = juce::jlimit (0, (int) dsp::SynthWave::count - 1, (int) std::lround (synthWave->load()));
     a.subLevel         = subLevel->load();
     a.detuneCents      = detune->load();
     a.driftAmount      = drift->load();

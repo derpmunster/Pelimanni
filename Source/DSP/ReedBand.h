@@ -53,8 +53,8 @@ enum class LeftHand : int { off = 0, standard, free, count };
 inline constexpr const char* kLeftHandNames[] { "Off", "Standard bass", "Free bass" };
 enum class ReedBends : int { free = 0, real, count };
 inline constexpr const char* kReedBendNames[] { "Free", "Real" };
-enum class BellowsWay : int { turning = 0, out, in, count };
-inline constexpr const char* kBellowsWayNames[] { "Turning", "Opening", "Closing" };
+enum class BellowsWay : int { turning = 0, out, in, endless, count };
+inline constexpr const char* kBellowsWayNames[] { "Turning", "Opening", "Closing", "Endless" };
 /** How often a bellows shake goes there and back, in beats. */
 inline constexpr float kShakeBeats[] { 0.5f, 1.0f / 3.0f, 0.25f, 1.0f / 6.0f, 0.125f };
 inline constexpr const char* kShakeNames[] { "1/8", "1/8 T", "1/16", "1/16 T", "1/32" };
@@ -111,6 +111,7 @@ public:
         box.reset(); cup.reset(); cab.reset(); chamber.reset(); for (auto& p : places) p.clear();
         for (auto& h : hand) h = {};
         for (auto& k : clack) k = {};
+        endless = 0.0f;
         for (auto& c : colors) c = {};
         have = 0; clock = 0.0; tail = 0; stoodFor = -1.0f; wetNow = -1.0f; hiss1[0] = hiss1[1] = hiss2[0] = hiss2[1] = 0.0f; ampLow = ampHigh = ampDc = 0.0f; ages = 0; ampNow = 0.0f; ringing = 0.0f;
     }
@@ -325,7 +326,7 @@ private:
         // Between two phrases, and when it has gone one way for long, the bellows turn.
         if (! together && ! slurred && h.sound == 0 && h.sinceTurn > 1.2) { h.opening = ! h.opening; h.sinceTurn = 0.0; }
         else if (! together && h.sinceTurn > 5.0 && want.way == 0 && rng.nextUnipolar() < 0.5f) { h.opening = ! h.opening; h.sinceTurn = 0.0; if (h.sound > 0) h.turn = 0.05f; }
-        if (want.way != 0) h.opening = want.way == 1;
+        if (want.way != 0) h.opening = want.way != 2;
         h.wants = together ? std::max (h.wants, to) : h.sound == 0 ? to : 0.35f * h.wants + 0.65f * to;
         if (h.sound == 0 && ! slurred) h.kpa = std::min (h.wants, h.kpa + h.wants * (want.strikes ? 0.9f : 0.25f + 0.6f * r.push));       // (the hand leans on the bellows before the key is down)
         h.hit = std::max (h.hit, (0.05f + 0.35f * r.push * r.push) * (slurred ? 0.2f : 1.0f));
@@ -369,8 +370,10 @@ private:
             auto& h = hand[s]; h.sound = sounding[s]; h.sinceTurn += (double) dt; if (h.turn > -1.0f) h.turn -= dt;
             h.drift += (life * 0.12f * (rng.nextBipolar()) * std::sqrt (dt) * 3.0f) - h.drift * dt * 1.3f;
             const float to = sounding[s] == 0 ? 0.6f * h.wants : h.wants * dbToGain (0.6f * swellDb) * (1.0f + h.drift) / (1.0f + 0.025f * (float) std::max (0, reeds[s] - 4)) * (h.turn > 0.0f ? 0.25f : 1.0f);
+            // (Endless: a bellows no arm could have. It never turns, it only breathes, slowly.)
+            endless += want.way == 3 ? dt * 0.105f : 0.0f; endless -= std::floor (endless); const float breathes = want.way == 3 ? 1.0f + 0.16f * std::sin (6.2831853f * endless) : 1.0f;
             const float rises = sounding[s] == 0 ? 0.15f : h.turn > 0.0f ? 0.012f : want.strikes ? 0.006f : 0.055f - 0.03f * want.bite;
-            h.kpa += (to - h.kpa) * (1.0f - std::exp (-dt / rises)); h.hit *= std::exp (-dt / 0.09f);
+            h.kpa += (to * breathes - h.kpa) * (1.0f - std::exp (-dt / rises)); h.hit *= std::exp (-dt / 0.09f);
         }
         bellowsAt = clampf (bellowsAt + (hand[0].opening ? 1.0f : -1.0f) * dt * 0.09f * (sounding[0] + sounding[1] > 0 ? std::sqrt (hand[0].kpa + hand[1].kpa) : 0.0f), 0.0f, 1.0f);
         // ---- The reeds ------------------------------------------------------------
@@ -576,7 +579,7 @@ private:
     }
 
     std::unique_ptr<std::array<Note, kNotes>> notes; std::array<Hand, 2> hand; std::array<Clack, 6> clack; std::array<Color, 16> colors; std::array<StagePlace, 2> places; std::array<BodyCurve, 2> body; BodyCurve box, cup, cab; Chamber chamber;
-    ReedParams want; Random rng; float sr = 48000.0f, dt = 0.001f, duller = 0.3f, wetNow = -1.0f, stoodFor = -1.0f, breath = 0.7f, wheel = 0.0f, bellowsAt = 0.4f, shakeAt = 0.0f, vibPhase = 0.0f, handsNow = 0.5f, ampNow = 0.0f, ampLow = 0.0f, ampHigh = 0.0f, ampDc = 0.0f, ringing = 0.0f;
+    ReedParams want; Random rng; float sr = 48000.0f, dt = 0.001f, duller = 0.3f, wetNow = -1.0f, stoodFor = -1.0f, breath = 0.7f, wheel = 0.0f, bellowsAt = 0.4f, shakeAt = 0.0f, endless = 0.0f, vibPhase = 0.0f, handsNow = 0.5f, ampNow = 0.0f, ampLow = 0.0f, ampHigh = 0.0f, ampDc = 0.0f, ringing = 0.0f;
     float hiss1[2] {}, hiss2[2] {}, airNow[2] {}; bool breathUsed = false; int block = 16, have = 0, tail = 0, boxedFor = 0, leftFor = 0; size_t mask = 0, at = 0; uint64_t ages = 0; double clock = 0.0;
     float outBuf[2][kBlock] {};
 };

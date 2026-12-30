@@ -116,7 +116,8 @@ SynthPage::SynthPage (PelimanniProcessor& p) : processor (p), state (p.getState(
 
     // ---- What shapes the tone -------------------------------------------------------------
     section (40, 496, 480, "Synth");
-    knob (state,  80, 564, sawLevel,   "Saws",    "The level of the two saw oscillators");
+    choice (state, 376, 498, 144, synthWave, {}, "What the oscillators draw: a saw for strings and brass, a square or a thin pulse for reeds, an organ, or glass");
+    knob (state,  80, 564, sawLevel,   "Waves",   "The level of the oscillators");
     knob (state, 160, 564, subLevel,   "Sub",     "The level of the oscillator an octave below");
     knob (state, 240, 564, detune,     "Detune",  "How far the oscillators stand apart in pitch: the width of the sound");
     knob (state, 320, 564, synSection, "Section", "How many oscillators share a note: one, a pair, or four that never quite agree");
