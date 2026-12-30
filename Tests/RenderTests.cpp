@@ -581,6 +581,14 @@ int main (int argc, char** argv)
                 for (double hz = 20.0; hz < 1500.0; hz += 1.0) { double re = 0.0, im = 0.0; for (size_t i = from; i < n; i += 8) { const double w = 0.5 - 0.5 * std::cos (6.283185307 * (double) (i - from) / (double) (n - from)); re += w * L[i] * std::cos (6.283185307 * hz * (double) i / 48000.0); im += w * L[i] * std::sin (6.283185307 * hz * (double) i / 48000.0); } const double p = re * re + im * im; all += p; if (hz < 90.0) under += p; }
                 check (under < 0.003 * all, "the left hand's color has no hum under 90 Hz on instrument " + std::to_string (who) + " (" + std::to_string (10.0 * std::log10 (under / all + 1e-12)) + " dB)");
             }
+            // The rhythm of a tune is short, soft touches: the reeds have to speak in them, or only the button is heard (owner, 30 Dec: "they only produce a humm when played").
+            for (const int who : { (int) idPianoAccordion, (int) idBandoneon, (int) idBayan }) for (const int key : { 43, 48, 55, 60, 65 })
+            {
+                auto way = reedsOnly (who); fresh (way); NoteExpression e14; e14.colour = 14; e14.lasts = 0.115f; e->noteOn (1, key, 0.4f, e14); render (*e, 0.4, L, R);
+                const auto loud = [&] (size_t from, size_t to) { double sum = 0.0; for (size_t i = from; i < to; ++i) sum += (double) L[i] * L[i]; return 10.0 * std::log10 (sum / (double) (to - from) + 1e-12); };
+                const double soon = loud (1440, 2880), held = loud (9600, 19200);
+                check (soon > held - 7.0, "a soft left hand note speaks within 0.03 to 0.06 s: instrument " + std::to_string (who) + ", key " + std::to_string (key) + " (" + std::to_string (soon - held) + " dB against the held note)");
+            }
             int wrong = 0; BowSettings bow;
             for (int p = 0; p < kNumBowPhrases; ++p) for (int key = 0; key < 12; ++key)
             {

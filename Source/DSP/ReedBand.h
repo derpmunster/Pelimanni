@@ -141,7 +141,7 @@ public:
         {
             while (note < kChordReeds) note += 12;
             while (note > 79) note -= 12;
-            add (I, key, note, velocity, e, r, true, ReedRegister { "", (uint8_t) (rM | rH), 0 }, 0.62f, false);
+            add (I, key, note, velocity, e, r, true, ReedRegister { "", (uint8_t) (rM | rH), 0 }, kChordShare, false);
             pushAir (1, velocity, r, false);
             return;
         }
@@ -212,7 +212,7 @@ public:
 private:
     static constexpr double kTogether = 0.035;
     static constexpr float  kGain = 0.085f;
-    static constexpr float  kHarpBright = 0.35f, kHarpOpens = 0.55f;
+    static constexpr float  kHarpBright = 0.35f, kHarpOpens = 0.55f, kLeftSpeaks = 3.0f, kChordShare = 0.82f;
 
 #if defined (PELIMANNI_WORKED_OUT_REEDS)
     using Tongue = ReedTongue;                               // (only to compare the two: docs/REED_NOTES.md)
@@ -336,7 +336,7 @@ private:
         for (int i = 0; i < 3; ++i)
         {
             const int at = 55 + (((root + kKinds[kind][i] - 55) % 12) + 12) % 12;               // (all chords lie in one octave, G3 to F#4: that is how they are built)
-            add (I, key, at, velocity, e, r, true, ReedRegister { "", (uint8_t) (rM | rH), 0 }, 0.62f, false);
+            add (I, key, at, velocity, e, r, true, ReedRegister { "", (uint8_t) (rM | rH), 0 }, kChordShare, false);
             for (auto& n : *notes) if (n.on && n.age == ages) n.step = 100 + root;
         }
         pushAir (1, velocity, r, false);
@@ -366,8 +366,8 @@ private:
     {
         const auto& I = reedInstrumentAt (want.choice); if (I.family == ReedFamily::harmonica || I.family == ReedFamily::electric) return;
         Clack* k = &clack[0]; for (auto& o : clack) if (o.a < k->a) k = &o;
-        const float hz = (left ? 210.0f : 320.0f) * (1.0f + 0.25f * hash (note, left ? 7 : 8)) * (down ? 1.0f : 1.35f), fall = down ? 0.011f : 0.008f;
-        k->a = 0.09f * (down ? 0.35f + 0.9f * velocity : 0.4f) * (left ? 1.2f : 1.0f); k->fall = std::exp (-1.0f / (fall * sr)); k->wc = std::cos (kTwoPi * hz / sr); k->ws = std::sin (kTwoPi * hz / sr); k->c = 0.0f; k->s = 1.0f; k->left = left; k->noise = down ? 0.7f : 1.0f; k->c = 1.0f; k->s = 0.0f;
+        const float hz = (left ? 290.0f : 320.0f) * (1.0f + 0.25f * hash (note, left ? 7 : 8)) * (down ? 1.0f : 1.35f), fall = down ? 0.011f : 0.008f;
+        k->a = 0.09f * (down ? 0.35f + 0.9f * velocity : 0.4f) * (left ? 0.6f : 1.0f); k->fall = std::exp (-1.0f / (fall * sr)); k->wc = std::cos (kTwoPi * hz / sr); k->ws = std::sin (kTwoPi * hz / sr); k->c = 0.0f; k->s = 1.0f; k->left = left; k->noise = down ? 0.7f : 1.0f; k->c = 1.0f; k->s = 0.0f;
     }
 
     //==============================================================================
@@ -397,7 +397,7 @@ private:
             const float to = sounding[s] == 0 ? 0.6f * h.wants : h.wants * dbToGain (0.6f * swellDb) * (1.0f + h.drift) / (1.0f + 0.025f * (float) std::max (0, reeds[s] - 4)) * (h.turn > 0.0f ? 0.25f : 1.0f);
             // (Endless: a bellows no arm could have. It never turns, it only breathes, slowly.)
             endless += want.way == 3 ? dt * 0.105f : 0.0f; endless -= std::floor (endless); const float breathes = want.way == 3 ? 1.0f + 0.16f * std::sin (6.2831853f * endless) : 1.0f;
-            const float rises = sounding[s] == 0 ? 0.15f : h.turn > 0.0f ? 0.012f : want.strikes ? 0.006f : 0.055f - 0.03f * want.bite;
+            const float rises = sounding[s] == 0 ? 0.15f : h.turn > 0.0f ? 0.012f : want.strikes ? 0.006f : s == 1 ? 0.010f : 0.055f - 0.03f * want.bite;      // (the left hand plays its rhythm in short touches: the air is there with the button)
             h.kpa += (to * breathes - h.kpa) * (1.0f - std::exp (-dt / rises)); h.hit *= std::exp (-dt / 0.09f);
         }
         bellowsAt = clampf (bellowsAt + (hand[0].opening ? 1.0f : -1.0f) * dt * 0.09f * (sounding[0] + sounding[1] > 0 ? std::sqrt (hand[0].kpa + hand[1].kpa) : 0.0f), 0.0f, 1.0f);
@@ -443,7 +443,7 @@ private:
                 auto& t = n.reed[i]; if (! t.isLive()) continue;
                 ReedAsked ask; const float key = (float) n.reedKey[i] + n.offset;
                 const float sinks = nature.sinks * (0.7f + 0.5f * clampf ((60.0f - key) / 24.0f, -0.8f, 1.6f)) * (kpa - 1.0f);
-                ask.midi = key + n.tuned[i] + bend + goes + n.modBend + want.tune - 0.01f * sinks; ask.kpa = kpa; ask.open = open; ask.unrest = life; if (want.choice == idTransistor || want.choice == idTubeAccordion) ask.tab = electricTab (rowsOf (n));
+                ask.midi = key + n.tuned[i] + bend + goes + n.modBend + want.tune - 0.01f * sinks; ask.kpa = kpa; ask.open = open; ask.unrest = life; ask.quick = n.left ? kLeftSpeaks : 1.0f; if (want.choice == idTransistor || want.choice == idTubeAccordion) ask.tab = electricTab (rowsOf (n));
                 const bool synthRow = want.choice == idSynthAccordion && n.row[i] != rowMiddle; if (synthRow) { ask.tab = 2.0f; ask.midi += 0.01f * sinks; ask.unrest = 0.15f * life; }      // (its module stands in tune whatever the bellows do)
                 ask.bright = n.bright[i] + 2.2f * (want.bright - 0.5f) + 1.2f * (n.timbre - 0.5f) + 0.35f * n.modBright - 0.45f * std::min (2.0f, bent);
                 if (want.choice == idBluesHarp) ask.bright += kHarpBright + kHarpOpens * clampf (std::log2 (std::max (0.1f, kpa)), -1.5f, 1.8f);          // (the harder it is blown, the more treble)
@@ -480,7 +480,7 @@ private:
         body[0].set (curve, block); body[0].process (bus[0][0], bus[0][1], block);
         if (leftUsed || leftFor > 0)
         {
-            leftFor = leftUsed ? 40 : leftFor - 1; float low[kBodyPoints]; for (int i = 0; i < kBodyPoints; ++i) low[i] = curve[i] - (i > 7 ? 2.5f * (float) (i - 7) : 0.0f);      // (the left hand's reeds sound into the bellows, and out through a few holes)
+            leftFor = leftUsed ? 40 : leftFor - 1; float low[kBodyPoints]; for (int i = 0; i < kBodyPoints; ++i) low[i] = curve[i] - (i > 7 ? 1.5f * (float) (i - 7) : 0.0f);      // (the left hand's reeds sound into the bellows, and out through a few holes)
             body[1].set (low, block); body[1].process (bus[1][0], bus[1][1], block);
         }
         float dry[2][kBlock]; for (int c = 0; c < 2; ++c) for (int i = 0; i < block; ++i) dry[c][i] = bus[0][c][i] + bus[1][c][i];

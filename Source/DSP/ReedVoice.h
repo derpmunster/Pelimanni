@@ -37,6 +37,7 @@ struct ReedAsked
     bool  open = true;              // its valve
     float tab = -1.0f;              // an electric one: which waves (ReedWaves::tab), whatever its loudness
     float unrest = 1.0f;            // how much it lives while it is held: 1 as recorded ones do
+    float quick = 1.0f;             // how much sooner than by itself it speaks
 };
 
 class ReedTongue
@@ -193,7 +194,7 @@ public:
         const float trembles = 1.0f + (nature.unrest - 1.0f) * ask.unrest * (0.022f * still * unrest[0][1] + 0.18f * unrest[1][2] + 0.06f * unrest[0][3]);            // (breath is never as even as bellows)
         const float w = std::min (midiNoteToHz (ask.midi + 0.01f * cents), 0.45f * sr) / sr;
         const float p = std::max (0.0f, ask.kpa), wants = p > kSpeaks ? std::sqrt (std::min (3.0f, (p - kSpeaks) * (1.0f / (1.0f - kSpeaks)))) : 0.0f;
-        const float slow = nature.starts * std::exp2 (-0.36f * up), grows = wants > swing ? (0.06f + 0.94f * p) / (0.58f * slow) : 1.0f / (0.6f * slow);
+        const float slow = nature.starts * std::exp2 (-0.36f * up), grows = wants > swing ? ask.quick * (0.06f + 0.94f * std::max (p, ask.quick > 1.0f ? 0.6f : 0.0f)) / (0.58f * slow) : 1.0f / (0.6f * slow);
         swing = wants > swing ? wants / std::sqrt (1.0f + (wants * wants / std::max (1.0e-6f, swing * swing) - 1.0f) * std::exp (-2.0f * grows * dt)) : wants + (swing - wants) * std::exp (-grows * dt);
         const float valveTo = ask.open ? 1.0f : 0.0f; valve += (valveTo - valve) * (1.0f - std::exp (-dt / (ask.open ? 0.018f - 0.013f * push0 : 0.011f + 0.004f * std::max (0.0f, -up))));
         if (! ask.open && valve < 0.0004f) { rest(); return; }
@@ -201,7 +202,7 @@ public:
         const float full = swing * std::sqrt (p), wantsLevel = kStrong * trembles * ask.gain * full * valve, db = 20.0f * std::log10 (full + 1.0e-5f) + 6.0f * ask.bright;
         const float goes = clampf (db < -10.0f ? 1.0f + (db + 10.0f) * (1.0f / 18.0f) : db < 0.0f ? 2.0f + db * 0.1f : 2.0f + db * (1.0f / 9.5f), 0.0f, 3.0f);
         if (ask.tab >= 0.0f) late = clampf (ask.tab + 0.8f * ask.bright, 0.0f, 3.0f);
-        else late = goes < late ? goes : late + (goes - late) * (1.0f - std::exp (-dt / (0.008f + 0.030f * clampf (-up + 0.6f, 0.0f, 2.2f))));       // (in a long reed the high overtones take their time)
+        else late = goes < late ? goes : late + (goes - late) * (1.0f - std::exp (-dt * ask.quick / (0.008f + 0.030f * clampf (-up + 0.6f, 0.0f, 2.2f))));       // (in a long reed the high overtones take their time)
         const float at = late;
         const int layer = std::min (2, (int) at); const float loud = at - (float) layer;
         // A reed bent far away becomes the reed that belongs there (not one that a mouth bends: it stays the same reed).
