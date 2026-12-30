@@ -309,7 +309,7 @@ PresetsPage::PresetsPage (PelimanniProcessor& p) : processor (p), presets (p.get
 
     // ---- What to show -------------------------------------------------------------------------
     // (In the Scene the lower part of the wall has instruments on it: a longer list is scrolled.)
-    const std::tuple<const char*, const char*, juce::Rectangle<int>> parts[] = { { "Find", "All sounds", { 40, 124, 184, 684 } }, { "Style", "All styles", { 256, 124, 184, 364 } },
+    const std::tuple<const char*, const char*, juce::Rectangle<int>> parts[] = { { "Find", "All sounds", { 40, 124, 200, 684 } }, { "Style", "All styles", { 256, 124, 184, 364 } },
                                                                                  { "Yours", "", { 256, 544, 184, 264 } } };
     for (size_t i = 0; i < tags.size(); ++i)
     {

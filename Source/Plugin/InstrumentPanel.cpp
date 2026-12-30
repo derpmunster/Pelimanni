@@ -190,11 +190,13 @@ void InstrumentPanel::tick()
         who = now;
         const auto row = [] (auto& buttons, const dsp::ReedRegister* names, int count, int y)
         {
-            int x = 40;
+            int x = 40, all = 0;
+            for (int i = 0; i < count; ++i) { buttons[(size_t) i]->setButtonText (names[i].name); all += buttons[(size_t) i]->bestWidth() + 2; }
+            const int less = all > 770 ? (all - 770 + count - 1) / count : 0;     // (the twelve switches of a piano accordion stand closer together)
             for (int i = 0; i < (int) buttons.size(); ++i)
             {
                 auto& b = *buttons[(size_t) i]; b.setVisible (i < count); if (i >= count) continue;
-                b.setButtonText (names[i].name); const int width = b.bestWidth(); b.setBounds (x, y, width, 26); x += width + 2;
+                const int width = b.bestWidth() - less; b.setBounds (x, y, width, 26); x += width + 2;
             }
         };
         row (registers, I.reg, I.registers, 166);

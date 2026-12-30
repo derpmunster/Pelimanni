@@ -200,7 +200,7 @@ SynthPage::SynthPage (PelimanniProcessor& p) : processor (p), state (p.getState(
     gateField (1160, 40, gateSteps,   "Steps",   "How many steps there are before the pattern starts again");
     gateField (1210, 48, gateLength,  "Length",  "How much of a step is heard");
     gateField (1268, 48, gateSwing,   "Swing",   "How late every other step comes");
-    gateField (1326, 48, gateDepth,   "Depth",   "How far the sound drops between the steps");
+    gateField (1324, 52, gateDepth,   "Depth",   "How far the sound drops between the steps");
     gateField (1384, 62, gateAttack,  "Attack",  "How softly a step opens");
     gateField (1458, 62, gateRelease, "Release", "How softly a step closes");
 

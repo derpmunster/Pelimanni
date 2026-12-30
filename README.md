@@ -7,9 +7,9 @@ side for blends and pads. No samples, no DRM, no activation, no telemetry. It wo
 
 Home: **[eetusalin.fi](https://eetusalin.fi)**
 
-Status: **in the making**. Nothing is released yet. What builds here is work in progress, and its sounds, presets and
-parameters still change.
+Version 0.1.0. What is in it, and how to install it: [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md).
 
+- Eighteen instruments with their registers and a left hand, 504 presets, and a Tunebook of 608 tunes in twenty-four styles.
 - Per-note pitch, pressure, slide, pan and volume in FL Studio and in every MPE host.
 - FL Studio's own plugin format, VST3, Audio Unit and a standalone app, for Windows and macOS.
 

@@ -76,8 +76,8 @@ private:
         const auto small = letters (Size::small);
         const bool automated = dsp::bowAutomationOf (item) != nullptr;
         const auto second = isCurrent ? Colours::print : Colours::soft;
-        print (g, info.name, 10.0f, y, letters (Size::body, isCurrent ? Weight::semibold : Weight::regular), Colours::print, Align::left, 164.0f);
-        print (g, info.chords, 180.0f, y, small, second, Align::left, genre - 190.0f - (automated ? 76.0f : 0.0f));
+        print (g, info.name, 10.0f, y, letters (Size::body, isCurrent ? Weight::semibold : Weight::regular), Colours::print, Align::left, 200.0f);
+        print (g, info.chords, 216.0f, y, small, second, Align::left, genre - 226.0f - (automated ? 76.0f : 0.0f));
         if (automated) print (g, "Automation", genre - 12.0f, y, letters (Size::small, Weight::semibold), Colours::print, Align::right, 72.0f);
         print (g, dsp::kBowGenreNames[info.genre], genre, y, small, second);
         print (g, dsp::kBowMoodNames[info.mood], mood, y, small, second);
@@ -262,7 +262,7 @@ BowshotsPage::BowshotsPage (PelimanniProcessor& p) : processor (p), state (p.get
             "Swell: long chords that bloom. Progression: chords with a rhythm. Sequence: chords taken apart, note by note. Line: one note at a time, a melody or a bass. "
             "Players: parts for the players, every note with its color, its length and its swell");
     static const char* const automated[] = { "With automation", "Without" };
-    filter (3, 526, "Automation or not", automated, 2, "Automation: the few tunes that move something of the sound while they play, such as the cutoff or the pan. The list says so behind their chords");
+    filter (3, 526, "Automation?", automated, 2, "Automation: the few tunes that move something of the sound while they play, such as the cutoff or the pan. The list says so behind their chords");
     list = &add<PhraseList> ({ 40, 200, 640, 616 }, state);
     list->onShowAll = [this]
     {
