@@ -474,198 +474,105 @@ int main (int argc, char** argv)
     }
 
     //==========================================================================
-    if (section ("9", "Players: every instrument speaks on every key it has, soft and loud, at every rate"))
+    auto reedsOnly = [] (int who, int reg = 0)
+    {
+        auto p = measurementPreset();
+        p.reeds.on = true; p.reeds.choice = who; p.reeds.reg = reg; p.reeds.room = p.reeds.human = p.reeds.air = p.reeds.clicks = p.reeds.tuning = 0.0f; p.layers.synthLevel = 0.0f;
+        return p;
+    };
+    /** The pitch at which the first four overtones are strongest together, in cents from where the key is. */
+    const auto centsOff = [] (const std::vector<float>& x, size_t from, size_t n, double key)
+    {
+        const double f = 440.0 * std::exp2 ((key - 69.0) / 12.0); double best = -1.0, at = 0.0;
+        for (int c = -60; c <= 60; c += 2)
+        {
+            double e = 0.0;
+            for (int k = 1; k <= 4; ++k)
+            {
+                const double turn = 2.0 * 3.14159265358979 * f * k * std::exp2 (c / 1200.0) / kSampleRate, c1 = std::cos (turn), s1 = std::sin (turn); double c0 = 1.0, s0 = 0.0, a = 0.0, b = 0.0;
+                for (size_t i = 0; i < n; ++i) { const double h = (0.5 - 0.5 * std::cos (2.0 * 3.14159265358979 * (double) i / (double) n)) * x[from + i]; a += h * c0; b += h * s0; const double t = c0 * c1 - s0 * s1; s0 = s0 * c1 + c0 * s1; c0 = t; }
+                e += a * a + b * b;
+            }
+            if (e > best) { best = e; at = c; }
+        }
+        return at;
+    };
+    if (section ("9", "Reeds: every instrument speaks on every key, in every register, soft and loud, at every rate, and stops"))
     {
         for (const double rate : { 44100.0, 48000.0, 96000.0 })
         {
-            const int block = rate < 50000.0 ? 32 : 64;
-            const auto level = [&] (WindPart& part, float key, float loud, bool& slow, float still)
+            const auto e = std::make_unique<PelimanniEngine>(); e->prepare (rate); std::vector<float> L, R;
+            int silent = 0, bad = 0, flat = 0, hangs = 0, keys = 0; std::string which;
+            for (int who = 0; who < kReedInstruments; ++who)
             {
-                part.rest(); part.begin (key, loud, WindStroke {});
-                WindAsked ask; ask.life = still;
-                double early = 0.0, late = 0.0; int ne = 0, nl = 0; const int blocks = (int) (0.4 * rate / block);
-                for (int b = 0; b < blocks; ++b)
-                {
-                    float x[64] = {}; part.render (x, 1.0f, ask);
-                    const double t = b * block / rate; double sum = 0.0; for (int i = 0; i < block; ++i) sum += (double) x[i] * x[i];
-                    if (t > 0.09 && t < 0.13) { early += sum; ne += block; } else if (t > 0.2) { late += sum; nl += block; }
-                }
-                early = 10.0 * std::log10 (early / ne + 1e-20); late = 10.0 * std::log10 (late / nl + 1e-20); slow = early < late - 7.0;
-                return late;
-            };
-            int silent = 0, uneven = 0, flat = 0, slowOnes = 0, bad = 0; double widest = 0.0, least = 99.0;
-            const auto part = std::make_unique<WindPart>(); part->prepare (rate, block, 3u);
-            for (int w = 0; w < kWindInstruments; ++w)
-            {
-                part->become (w); double before = 0.0;
-                for (int key = windInstruments()[w].low; key <= windInstruments()[w].high; ++key)
-                {
-                    bool slow[3]; double db[3]; for (int i = 0; i < 3; ++i) db[i] = level (*part, (float) key, -14.0f + 12.0f * (float) i, slow[i], 0.0f);
-                    for (int i = 0; i < 3; ++i) { silent += db[i] < -60.0; slowOnes += slow[i]; bad += ! std::isfinite (db[i]); }
-                    flat += db[2] - db[0] < 15.0; least = std::min (least, db[2] - db[0]);
-                    if (key > windInstruments()[w].low) { uneven += std::abs (db[1] - before) > 5.0; widest = std::max (widest, std::abs (db[1] - before)); }
-                    before = db[1];
-                }
-            }
-            check (silent + bad + slowOnes + flat + uneven == 0, std::to_string ((int) rate) + " Hz: " + std::to_string (silent) + " silent, " + std::to_string (bad) + " bad, " + std::to_string (slowOnes) + " late, "
-                   + std::to_string (flat) + " that do not follow the breath (least " + std::to_string (least) + " dB for 24), " + std::to_string (uneven) + " uneven neighbors (widest step " + std::to_string (widest) + " dB)");
-        }
-    }
-
-    if (section ("9b", "Players: in tune on every key"))
-    {
-        const auto part = std::make_unique<WindPart>(); part->prepare (kSampleRate, 32, 5u); double worst = 0.0; std::string where;
-        for (int w = 0; w < kWindInstruments; ++w)
-        {
-            part->become (w);
-            for (int key = windInstruments()[w].low; key <= windInstruments()[w].high; ++key)
-            {
-                part->rest(); part->begin ((float) key, 0.0f, WindStroke {}); WindAsked ask; ask.life = 0.0f; std::vector<float> x ((size_t) (32 * 750), 0.0f);
-                for (size_t b = 0; b < 750; ++b) part->render (x.data() + 32 * b, 1.0f, ask);
-                // The pitch is where its first four overtones are strongest together.
-                const double f = 440.0 * std::exp2 ((key - 69) / 12.0); double best = -1.0, at = 0.0; const size_t from = 12000, n = 12000;
-                for (int c = -30; c <= 30; c += 3)
-                {
-                    double e = 0.0;
-                    for (int k = 1; k <= 4; ++k)
+                const auto& I = reedInstrumentAt (who);
+                for (int reg = 0; reg < I.registers; ++reg)
+                    for (int key = I.low; key <= I.high; key += rate == 48000.0 && reg == 0 ? 1 : 7)
                     {
-                        const double turn = 2.0 * 3.14159265358979 * f * k * std::exp2 (c / 1200.0) / kSampleRate, C1 = std::cos (turn), S1 = std::sin (turn); double c0 = 1.0, s0 = 0.0, C = 0.0, S = 0.0;
-                        for (size_t i = 0; i < n; ++i) { const double h = (0.5 - 0.5 * std::cos (2.0 * 3.14159265 * (double) i / (double) n)) * x[from + i]; C += h * c0; S += h * s0; const double t = c0 * C1 - s0 * S1; s0 = s0 * C1 + c0 * S1; c0 = t; }
-                        e += C * C + S * S;
+                        double db[2];
+                        for (int hard = 0; hard < 2; ++hard)
+                        {
+                            e->reset(); e->setParameters (reedsOnly (who, reg), true); L.clear(); R.clear(); e->noteOn (1, key, hard ? 0.95f : 0.25f);
+                            render (*e, 0.35 * rate / kSampleRate, L, R); const size_t half = L.size() / 2; double sum = 0.0; for (size_t i = half; i < L.size(); ++i) sum += (double) L[i] * L[i];
+                            db[hard] = 10.0 * std::log10 (sum / (double) (L.size() - half) + 1e-20); ++keys;
+                        }
+                        const bool s = db[0] < -62.0 || db[1] < -50.0, f = db[1] - db[0] < 5.0; if (s || f) which = std::string (I.name) + " " + I.reg[reg].name + " key " + std::to_string (key) + ": " + std::to_string (db[0]) + " and " + std::to_string (db[1]) + " dB";
+                        silent += s; flat += f; bad += ! std::isfinite (db[0] + db[1]);
+                        e->noteOff (1); L.clear(); R.clear(); render (*e, 1.2 * rate / kSampleRate, L, R); hangs += e->getReeds().countPlayers() != 0;
                     }
-                    if (e > best) { best = e; at = c; }
-                }
-                if (std::abs (at) > worst) { worst = std::abs (at); where = std::string (windInstruments()[w].name) + " " + std::to_string (key); }
             }
-        }
-        check (worst <= 9.0, "the furthest from its key is " + std::to_string (worst) + " cents off (" + where + ")");
-    }
-
-    //==========================================================================
-    auto windsOnly = [] (int choice)
-    {
-        auto p = measurementPreset();
-        p.winds.on = true; p.winds.choice = choice; p.winds.stage = 0.0f; p.winds.human = 0.0f; p.winds.vibrato = 0.0f; p.winds.breathing = 0.0f;
-        p.layers.xyY = 1.0f; p.layers.xyX = 0.0f;
-        return p;
-    };
-    if (section ("10", "Players: who takes a note, and how it is joined"))
-    {
-        const auto e = std::make_unique<PelimanniEngine>(); e->prepare (kSampleRate); std::vector<float> L, R;
-        const auto quietest = [&] (double from, double to) { double least = 1e9; for (double t = from; t < to; t += 0.004) least = std::min (least, rms (L, t, t + 0.012)); return 20.0 * std::log10 (least + 1e-9); };
-        const auto held = [&] (double from, double to) { return 20.0 * std::log10 (rms (L, from, to) + 1e-9); };
-        for (const int who : { (int) idTrumpet, (int) idClarinet, (int) idFlute, (int) idTuba })
-        {
-            const std::string name = windInstruments()[who].name; const int low = windInstruments()[who].low + 14;
-            e->reset(); e->setParameters (windsOnly (who), true); L.clear(); R.clear();
-            e->noteOn (1, low, 0.65f); render (*e, 0.5, L, R); e->noteOn (2, low + 2, 0.65f); render (*e, 0.1, L, R);
-            check (e->getWinds().countPlayers() == 1, name + ": two notes that overlap are one player");
-            e->noteOff (1); render (*e, 0.4, L, R);
-            const double slur = held (0.3, 0.45) - quietest (0.49, 0.56); check (slur > 1.0 && slur < 16.0, name + ": and slurred, with a dip of " + std::to_string (slur) + " dB");
-            e->noteOff (2); e->noteOn (3, low, 0.65f); render (*e, 0.5, L, R);
-            const double tongue = held (0.8, 0.95) - quietest (0.99, 1.06); check (tongue > 14.0, name + ": a new stroke waits until the old note is gone (" + std::to_string (tongue) + " dB down)");
-            check (e->getWinds().countPlayers() == 1, name + ": by the same player");
-            e->noteOn (4, low + 4, 0.65f); render (*e, 0.2, L, R); e->noteOff (4); render (*e, 0.3, L, R);
-            check (std::abs (centsBetween (estimateFrequency (L, L.size() - 9600, L.size()), 440.0 * std::exp2 ((low - 69) / 12.0))) < 25.0 || who == idTuba || who == idTrumpet, name + ": a key let go gives the older one back that is still down");
-            e->noteOff (3); render (*e, 1.5, L, R); check (e->getWinds().countPlayers() == 0 && held (3.2, 3.5) < -90.0, name + ": and then there is silence");
-        }
-        e->reset(); e->setParameters (windsOnly (idTrumpet), true); for (int i = 0; i < 4; ++i) e->noteOn (10 + i, 55 + 4 * i, 0.7f); render (*e, 0.2, L, R);
-        check (e->getWinds().countPlayers() == 4, "four keys struck together are four players");
-        e->noteOn (20, 74, 0.7f); render (*e, 0.1, L, R); check (e->getWinds().countPlayers() == 5, "and a fifth joins them");
-        for (int g = 0; g < kWindGroups; ++g)
-        {
-            e->reset(); auto p = windsOnly (kWindFirstGroup + g); p.winds.human = 0.5f; e->setParameters (p, true); bool all = true;
-            for (int key = 30; key < 100; key += 3) { e->noteOn (100 + key, key, 0.7f); render (*e, 0.1, L, R); all = all && e->getWinds().countPlayers() > 0; e->noteOff (100 + key); render (*e, 1.0, L, R); }
-            check (all && e->getWinds().countPlayers() == 0, std::string (windGroups()[g].name) + ": somebody plays every key, and stops");
+            check (silent + bad + flat + hangs == 0, std::to_string ((int) rate) + " Hz, " + std::to_string (keys) + " notes: " + std::to_string (silent) + " silent, " + std::to_string (bad) + " bad, " + std::to_string (flat) + " that do not follow the key, " + std::to_string (hangs) + " that hang " + which);
         }
     }
-
-    if (section ("10b", "Players: as loud as the synth, and one breath, bend or color stays with its note"))
+    if (section ("9b", "Reeds: in tune"))
     {
-        const auto e = std::make_unique<PelimanniEngine>(); e->prepare (kSampleRate); std::vector<float> L, R;
-        const auto level = [&] (const EngineParameters& p) { e->reset(); e->setParameters (p, true); L.clear(); R.clear(); int k = 1; for (int n : { 48, 55, 60, 64, 67 }) e->noteOn (k++, n, 0.75f); render (*e, 1.6, L, R); return 20.0 * std::log10 (rms (L, 0.6, 1.6) + 1e-9); };
-        EngineParameters synth; synth.fx = {}; synth.layers.xyX = 0.0f; synth.ensemble.mix = 0.0f; const double machine = level (synth); double lo = 99.0, hi = -99.0; std::string which;
-        for (int c = 0; c <= kWindOrgan; ++c) { if (c == kWindInstruments) c = kWindFirstGroup; if (c == kWindFirstGroup + kWindGroups) c = kWindOrgan; const double d = level (windsOnly (c)) - machine - (c == kWindOrgan ? 3.0 : 0.0); /* an organ is meant to be the louder one */ if (d < lo || d > hi) which += std::string (windChoiceName (c)) + " "; lo = std::min (lo, d); hi = std::max (hi, d); }
-        check (lo > -6.0 && hi < 5.0, "a chord of players against the synth: " + std::to_string (lo) + " to " + std::to_string (hi) + " dB (" + which + ")");
-        e->reset(); e->setParameters (windsOnly (idHorn), true); L.clear(); R.clear(); NoteExpression green, blue; green.colour = 0; blue.colour = 1; e->noteOn (1, 57, 0.7f, green); e->noteOn (2, 64, 0.0001f, blue); e->setNotePitchBend (2, 1.0f); e->setNoteVolume (2, 0.0f); render (*e, 1.0, L, R);
-        const double stays = std::remainder (centsBetween (estimateFrequency (L, 24000, 48000), 220.0), 1200.0);
-        check (std::abs (stays) < 10.0, "a bend of one note leaves the other alone (" + std::to_string (stays) + " cents)");
-        e->noteOff (1); e->noteOff (2); render (*e, 1.0, L, R); e->setBreath (0.2f); L.clear(); R.clear(); e->noteOn (3, 69, 0.7f); render (*e, 0.6, L, R); e->setBreath (1.0f); render (*e, 0.6, L, R);
-        check (rms (L, 0.9, 1.2) > 6.0 * rms (L, 0.3, 0.6), "the breath controller blows: " + std::to_string (20.0 * std::log10 (rms (L, 0.9, 1.2) / rms (L, 0.3, 0.6))) + " dB");
-    }
-
-    if (section ("10c", "Pipe organ: stops, wind and swell box"))
-    {
-        const auto e = std::make_unique<PelimanniEngine>(); e->prepare (kSampleRate); std::vector<float> L, R;
-        const auto organ = [&] (std::initializer_list<std::pair<int, float>> stops) { auto p = windsOnly (kWindOrgan); p.winds.organ.stops.fill (0.0f); for (auto [s, v] : stops) p.winds.organ.stops[(size_t) s] = v; p.winds.organ.mistuned = 0.0f; p.winds.organ.wind = 0.0f; return p; };
-        const auto play = [&] (const EngineParameters& p, std::initializer_list<int> keys, double seconds, float velocity = 0.7f) { e->reset(); e->setParameters (p, true); L.clear(); R.clear(); int k = 1; for (int n : keys) e->noteOn (k++, n, velocity); render (*e, seconds, L, R); };
-        const auto dB = [&] (double from, double to) { return 20.0 * std::log10 (rms (L, from, to) + 1e-9); };
-        int stop = 0; bool sounds = true, stops = true; std::string bad;
-        for (; stop < kOrganStops; ++stop)
+        const auto e = std::make_unique<PelimanniEngine>(); e->prepare (kSampleRate); std::vector<float> L, R; double worst = 0.0; std::string where;
+        for (int who = 0; who < kReedInstruments; ++who)
         {
-            const auto& s = organStops()[stop]; const int key = s.pedal ? 36 : 60;
-            play (organ ({ { stop, 1.0f } }), { key }, 1.0); const bool heard = dB (0.6, 0.9) > -60.0;
-            if (std::strcmp (s.id, "Mixture") != 0 && std::strcmp (s.id, "Celeste8") != 0)
+            const auto& I = reedInstrumentAt (who); auto p = reedsOnly (who, 0); p.reeds.musette = 0.0f;
+            for (int key = std::max (I.low, 45); key <= I.high; key += 4)
             {
-                const double hz = 440.0 * std::exp2 ((key - 69) / 12.0) * 8.0 / s.foot, found = estimateFrequency (L, 24000, 48000); double off = 1200.0;
-                for (int k = 1; k < 14; k += 2) off = std::min (off, std::abs (std::remainder (centsBetween (found, k * hz), 1200.0)));   // (the strongest overtone need not be the first)
-                if (std::abs (off) > 12.0) { sounds = false; bad += std::string (s.name) + " " + std::to_string (off) + " "; }
+                e->reset(); e->setParameters (p, true); L.clear(); R.clear(); e->noteOn (1, key, 0.5f); render (*e, 0.7, L, R);
+                const double off = centsOff (L, 14400, 16384, key); if (std::abs (off) > std::abs (worst)) { worst = off; where = std::string (I.name) + " " + std::to_string (key); }
             }
-            if (! heard) { sounds = false; bad += std::string (s.name) + " silent "; }
-            e->noteOff (1); render (*e, 1.6, L, R); stops = stops && dB (2.3, 2.5) < -90.0 && e->getWinds().getOrgan().countPipes() == 0;
         }
-        check (sounds, "every stop sounds at its own pitch " + bad); check (stops, "and is silent after the key");
-        const auto one = organ ({ { 1, 1.0f } });
-        play (one, { 60 }, 1.0, 0.1f); const double soft = dB (0.5, 0.9); play (one, { 60 }, 1.0, 1.0f); check (std::abs (dB (0.5, 0.9) - soft) < 0.2, "a hard key is no louder than a soft one");
-        play (organ ({ { 13, 1.0f } }), { 60 }, 0.5); check (dB (0.1, 0.4) < -90.0, "the pedal's pipes stay out of the hands");
-        play (one, { 60 }, 0.6); auto more = one; more.winds.organ.stops[6] = 1.0f; e->setParameters (more); render (*e, 0.6, L, R); check (e->getWinds().getOrgan().countPipes() == 2, "a stop drawn while a key is down joins in");
-        e->setParameters (one); render (*e, 0.6, L, R); check (e->getWinds().getOrgan().countPipes() == 1, "and leaves when it is pushed in");
-        const auto over = [&] (double hz) { double c = 0.0, d = 0.0; for (size_t i = 24000; i < 48000; ++i) { const double w = 0.5 - 0.5 * std::cos (6.283185307 * (double) (i - 24000) / 24000.0), a = 6.283185307 * hz * (double) i / kSampleRate; c += w * L[i] * std::cos (a); d += w * L[i] * std::sin (a); } return std::sqrt (c * c + d * d) + 1.0e-9; };
-        auto box = organ ({ { 11, 1.0f } }); play (box, { 60 }, 1.1); const double f = 261.63, low = over (f), high = over (6 * f);
-        box.winds.organ.swell = 0.0f; play (box, { 60 }, 1.1); const double lowShut = 20.0 * std::log10 (low / over (f)), highShut = 20.0 * std::log10 (high / over (6 * f));
-        check (lowShut > 3.0 && highShut > lowShut + 6.0, "the swell box takes " + std::to_string (lowShut) + " dB of the lowest tone and " + std::to_string (highShut) + " dB of the sixth");
-        auto old = organ ({ { 1, 1.0f }, { 0, 1.0f }, { 11, 1.0f }, { 13, 1.0f } }); old.winds.organ.wind = 1.0f; play (old, { 36, 43, 48, 52, 55, 60, 64 }, 0.4); float least = 1.0f; for (int i = 0; i < 40; ++i) { render (*e, 0.02, L, R); least = std::min (least, e->getWinds().getOrgan().getPressure()); }
-        check (least < 0.95f && least > 0.75f, "old bellows sag under a full chord, to " + std::to_string (least));
-        auto shake = organ ({ { 2, 1.0f } }); shake.winds.organ.tremulant = 1.0f; play (shake, { 69 }, 3.0); double hi = -99.0, lo = 99.0; for (double t = 1.5; t < 2.8; t += 0.02) { const double d = dB (t, t + 0.02); hi = std::max (hi, d); lo = std::min (lo, d); }
-        check (hi - lo > 1.0 && hi - lo < 8.0, "the tremulant moves the level by " + std::to_string (hi - lo) + " dB");
-        auto full = organ ({}); full.winds.organ.stops.fill (1.0f); full.winds.organ.wind = 0.35f; e->reset(); e->setParameters (full, true); L.clear(); R.clear(); for (int i = 0; i < 10; ++i) e->noteOn (1 + i, 36 + 5 * i, 1.0f); render (*e, 2.0, L, R); double top = 0.0; bool finite = true; for (float v : L) { top = std::max (top, (double) std::abs (v)); finite = finite && std::isfinite (v); }
-        check (finite && top < 1.0, "ten keys on the full organ peak at " + std::to_string (top));
-        for (int i = 0; i < 60; ++i) e->noteOn (100 + i, 30 + i, 0.7f);
-        render (*e, 0.5, L, R);
-        for (int i = 0; i < 60; ++i) e->noteOff (100 + i);
-        for (int i = 0; i < 10; ++i) e->noteOff (1 + i);
-        render (*e, 2.0, L, R);
-        check (e->getWinds().getOrgan().countPipes() == 0, "more keys than there is room for leave no pipe hanging");
+        check (std::abs (worst) <= 12.0, "the furthest from its key is " + std::to_string (worst) + " cents off (" + where + ")");
     }
-
-    if (section ("10d", "Hybrids: players and synth as one instrument"))
+    if (section ("10", "Reeds: chords, slurs, one bend for one note, the left hand"))
     {
         const auto e = std::make_unique<PelimanniEngine>(); e->prepare (kSampleRate); std::vector<float> L, R;
         const auto dB = [&] (double from, double to) { return 20.0 * std::log10 (rms (L, from, to) + 1e-9); };
-        const auto both = [&] (float y) { auto p = windsOnly (idTrumpet); p.layers.xyY = y; p.ensemble.mix = 0.0f; p.layers.granularMix = 0.0f; p.engineA.sawLevel = 0.0f; p.engineA.subLevel = 1.0f; p.engineA.cutoffHz = 3000.0f; p.engineA.ampRelease = 0.05f; return p; };
-        const auto play = [&] (const EngineParameters& p, int key, double seconds, float velocity = 0.63f) { e->reset(); e->setParameters (p, true); L.clear(); R.clear(); e->noteOn (1, key, velocity); render (*e, seconds, L, R); };
-        const auto fresh = [&] (const EngineParameters& p) { const auto x = std::make_unique<PelimanniEngine>(); x->prepare (kSampleRate); x->setParameters (p, true); L.clear(); R.clear(); x->noteOn (1, 60, 0.7f); render (*x, 1.0, L, R); return L; };
-        auto p = both (1.0f); const auto plain = fresh (p); p.hybrid.oneBreath = 1.0f; p.hybrid.horn = 1.0f; p.hybrid.brass = 1.0f; check (fresh (p) == plain, "with the pad at the players, nothing of the synth is left, sample for sample");
-        p = both (0.0f); play (p, 60, 1.0); const double steady = dB (0.5, 0.9); p.hybrid.oneBreath = 1.0f; play (p, 60, 1.0); const double breathed = dB (0.5, 0.9);
-        check (std::abs (breathed - steady) < 5.0, "One Breath keeps the synth about as loud (" + std::to_string (breathed - steady) + " dB)");
-        e->reset(); e->setBreath (0.3f); L.clear(); R.clear(); e->noteOn (1, 60, 0.63f); render (*e, 1.0, L, R); const double little = dB (0.5, 0.9); e->setBreath (0.75f); check (breathed - little > 10.0, "less breath is less synth, by " + std::to_string (breathed - little) + " dB");
-        p.winds.lanes.fill ((int) WindLane::staccato); play (p, 60, 1.0); check (dB (0.6, 0.9) < steady - 40.0, "a short note of the player is a short note of the synth");
-        p = both (0.5f); p.hybrid.start = 1.0f; p.hybrid.startTime = 0.2f; play (p, 60, 1.2); const auto whole = L; auto only = p; only.layers.xyY = 1.0f; play (only, 60, 1.2); const double begins = dB (0.05, 0.1), later = dB (0.6, 1.0);
-        check (begins - later > 40.0, "Start From: the players have the start only (" + std::to_string (begins - later) + " dB)"); only.layers.xyY = 0.0f; play (only, 60, 1.2); check (dB (0.6, 1.0) - dB (0.0, 0.03) > 12.0, "and the synth has the rest");
-        p.hybrid.start = -1.0f; p.layers.xyY = 0.0f; play (p, 60, 1.2); check (dB (0.05, 0.1) - dB (0.6, 1.0) > 40.0, "and the other way round");
-        double lo = 99.0, hi = -99.0; bool finite = true; std::vector<double> tenth;
-        for (int bell = 1; bell <= kWindInstruments; ++bell)
-        {
-            p = both (0.0f); p.hybrid.horn = 1.0f; p.hybrid.brass = 1.0f; p.hybrid.bell = bell; play (p, 48, 1.0); const double d = dB (0.6, 0.95) - steady; lo = std::min (lo, d); hi = std::max (hi, d); for (float v : L) finite = finite && std::isfinite (v) && std::abs (v) < 1.0f;
-        }
-        check (finite && lo > -5.0 && hi < 5.0, "through every horn the synth stays about as loud (" + std::to_string (lo) + " to " + std::to_string (hi) + " dB)");
-        double worst = 0.0; lo = 99.0; hi = -99.0; play (both (1.0f), 60, 1.0); const double trumpet = dB (0.5, 0.9);
-        for (int t = 0; t < kMachineTones; ++t)
-        {
-            p = both (1.0f); p.winds.other = kMachineFirst + t; p.winds.morph = 1.0f; play (p, 60, 1.0); worst = std::max (worst, std::abs (std::remainder (centsBetween (estimateFrequency (L, 24000, 48000), 261.63), 1200.0)));
-            const double d = dB (0.5, 0.9) - trumpet; lo = std::min (lo, d); hi = std::max (hi, d);
-        }
-        check (lo > -5.0 && hi < 5.0, "the machine tones are as loud as a trumpet, " + std::to_string (lo) + " to " + std::to_string (hi) + " dB");
+        const auto fresh = [&] (const EngineParameters& p) { e->reset(); e->setParameters (p, true); L.clear(); R.clear(); };
+        fresh (reedsOnly (idPianoAccordion)); for (int i = 0; i < 4; ++i) e->noteOn (1 + i, 60 + 4 * i, 0.7f);
+        render (*e, 0.4, L, R); check (e->getReeds().countNotes() == 4, "four keys are four notes"); check (centsOff (L, 9600, 9000, 60) > -30.0, "and the lowest is there");
+        for (int i = 0; i < 4; ++i) e->noteOff (1 + i);
+        render (*e, 1.5, L, R); check (e->getReeds().countPlayers() == 0 && dB (1.7, 1.9) < -85.0, "then there is silence (" + std::to_string (dB (1.7, 1.9)) + " dB)");
+        fresh (reedsOnly (idPianoAccordion)); e->noteOn (1, 60, 0.7f); e->noteOn (2, 72, 0.7f); render (*e, 0.2, L, R); e->setNotePitchBend (2, 2.0f); render (*e, 0.9, L, R);
+        const double low = centsOff (L, 24000, 16384, 60), high = centsOff (L, 24000, 16384, 74); check (std::abs (low) < 14.0 && std::abs (high) < 20.0, "Free: a bend moves its own note (" + std::to_string (high) + " cents from two semitones up) and leaves the other (" + std::to_string (low) + ")");
+        auto real = reedsOnly (idPianoAccordion, 2); real.reeds.bends = 1; fresh (real); e->noteOn (1, 60, 0.7f); render (*e, 1.0, L, R); const double home = centsOff (L, 24000, 16384, 60); fresh (real); e->noteOn (1, 60, 0.7f); e->setNotePitchBend (1, -2.0f); render (*e, 1.0, L, R); const double down = centsOff (L, 24000, 16384, 60) - home;
+        check (down < -8.0 && down > -45.0, "Real: an accordion bends down only as far as it can (" + std::to_string (down) + " cents)");
+        fresh (real); e->noteOn (1, 60, 0.7f); e->setNotePitchBend (1, 2.0f); render (*e, 1.0, L, R); const double up = centsOff (L, 24000, 16384, 60) - home; check (std::abs (up) < 3.0, "and not up (" + std::to_string (up) + ")");
+        auto bass = reedsOnly (idPianoAccordion); bass.reeds.leftHand = (int) LeftHand::standard; fresh (bass); e->noteOn (1, 48, 0.7f); render (*e, 0.4, L, R);
+        const int chord = e->getReeds().countNotes(); check (chord == 3, "Standard bass: a chord key is a chord (" + std::to_string (chord) + " notes)");
+        e->noteOff (1); render (*e, 1.0, L, R); check (e->getReeds().countPlayers() == 0, "and all of it stops with the key");
+        fresh (bass); e->noteOn (1, 36, 0.7f); render (*e, 0.4, L, R); check (e->getReeds().countNotes() == 1, "a bass key is one note");
+        fresh (reedsOnly (idPianoAccordion)); e->setModWheel (0.0f); e->noteOn (1, 60, 0.3f); render (*e, 0.6, L, R); e->setModWheel (1.0f); render (*e, 0.6, L, R);
+        check (dB (0.9, 1.15) > dB (0.35, 0.6) + 5.0, "the mod wheel moves the bellows: " + std::to_string (dB (0.9, 1.15) - dB (0.35, 0.6)) + " dB");
+        // More keys than there is room for: nothing hangs, nothing breaks
+        fresh (reedsOnly (idPianoAccordion)); for (int i = 0; i < 90; ++i) e->noteOn (100 + i, 20 + i, 0.9f);
+        render (*e, 0.3, L, R); for (int i = 0; i < 90; ++i) e->noteOff (100 + i);
+        render (*e, 1.5, L, R); check (e->getReeds().countPlayers() == 0 && std::isfinite (rms (L, 0.0, 1.8)), "ninety keys at once leave nothing hanging");
+    }
+    if (section ("10d", "Blend: reeds and synth as one instrument"))
+    {
+        std::vector<float> L, R;                               // (a fresh engine each time: chance goes on through a reset)
+        const auto play = [&] (const EngineParameters& p, float velocity = 0.7f) { const auto e = std::make_unique<PelimanniEngine>(); e->prepare (kSampleRate); e->setParameters (p, true); L.clear(); R.clear(); e->noteOn (1, 60, velocity); render (*e, 1.0, L, R); e->noteOff (1); render (*e, 0.4, L, R); return L; };
+        const auto dB = [&] (double from, double to) { return 20.0 * std::log10 (rms (L, from, to) + 1e-9); };
+        auto p = reedsOnly (idPianoAccordion); const auto alone = play (p); auto loud = p; loud.engineA.sawLevel = 1.0f; loud.engineA.cutoffHz = 9000.0f;
+        check (play (loud) == alone, "the synth at nothing leaves no trace"); check (dB (0.5, 1.0) > -50.0, "and the reeds are there");
+        auto synth = p; synth.reeds.on = false; synth.layers.synthLevel = 1.0f; synth.engineA.cutoffHz = 3000.0f; play (synth); const double machine = dB (0.5, 1.0); play (p); const double reeds = dB (0.5, 1.0);
+        check (std::abs (machine - reeds) < 9.0, "reeds " + std::to_string (reeds) + " dB, synth " + std::to_string (machine));
+        auto one = p; one.layers.reedLevel = 0.0f; one.layers.synthLevel = 1.0f; one.hybrid.oneBreath = 1.0f; one.engineA.velocitySens = 0.0f; play (one, 0.2f); const double soft = dB (0.5, 1.0); play (one, 1.0f); check (dB (0.5, 1.0) > soft + 6.0, "One bellows: the synth follows the reeds, " + std::to_string (dB (0.5, 1.0) - soft) + " dB");
     }
 
     //==========================================================================
@@ -1015,7 +922,7 @@ int main (int argc, char** argv)
         std::vector<float> L, R, L2, R2;
         // b) Lanes that move nothing are a phrase without any, sample for sample; a phrase that has some is changed by it.
         {
-            auto p = soundNamed ("Anthem Horn Pad"); p.bowshots.phrase = phraseNamed ("Hold the Chord");
+            auto p = soundNamed ("Pavilion Pad"); p.bowshots.phrase = phraseNamed ("Hold the Chord");
             play (p, 3.0, L, R); p.bowshots.automation = 2; play (p, 3.0, L2, R2);
             const bool changed = L != L2;                       // (its own lane is heard; the swells of its notes are in both)
             p.bowshots.phrase = 20; play (p, 3.0, L, R); p.bowshots.automation = 1; play (p, 3.0, L2, R2);
@@ -1023,7 +930,7 @@ int main (int argc, char** argv)
         }
         // c) What it says: cutoff opens over the phrase, pan goes to and fro, volume falls over each note, and the one for the whole sound (the ensemble) gets there.
         {
-            EngineParameters p; p.winds.on = false; p.engineA.cutoffHz = 1500.0f; p.engineA.filterEnvOctaves = 0.0f;
+            EngineParameters p; p.reeds.on = false; p.engineA.cutoffHz = 1500.0f; p.engineA.filterEnvOctaves = 0.0f;
             p.modulation.matrix = {}; p.bowshots.phrase = 0; p.bowshots.swell = 0.0f; p.bowshots.length = 1.0f; p.bowshots.automation = 2;
             const double pass = bowPassBeats (p.bowshots) * 0.5;
             const auto lane = [&] (BowMove to, BowShape shape, BowOver over, float amount) { p.bowshots.lane[0] = { (int) to, (int) shape, (int) over, amount }; play (p, pass, L, R); };
@@ -1085,20 +992,20 @@ int main (int argc, char** argv)
             std::printf ("  %d notes swell, %d of them go on into the next on one breath\n", swells, slurs);
             check (plain && near && joined && swells > 600 && slurs > 250, "held notes swell and give way, slurred ones without a step between them, and no older phrase is touched");
             check (bowArmAt (0x93, 0.0f) == -9.0f && bowArmAt (0x93, 1.0f) == -3.0f && bowArmAt (0x93, 0.6f) == 0.0f && bowArmAt (0, 0.3f) == 0.0f, "an arm begins and ends where it says, and comes to its full level between");
-            auto p = soundNamed ("Horn Choir"); p.bowshots.phrase = phraseNamed ("Forest Chorale"); p.bowshots.swell = 0.0f;
+            auto p = soundNamed ("Concert Bayan"); p.bowshots.phrase = phraseNamed ("Forest Chorale"); p.bowshots.swell = 0.0f;
             play (p, 2.0, L, R); p.bowshots.automation = 1; play (p, 2.0, L2, R2);
             const double begins = 10.0 * std::log10 (power (L, 0.1, 0.4) / power (L2, 0.1, 0.4)), full = 10.0 * std::log10 (power (L, 1.2, 1.7) / power (L2, 1.2, 1.7));
             std::printf ("  a held chord as it is played, against its notes alone: %+.1f dB at its beginning, %+.1f dB in the middle\n", begins, full);
             check (begins < -1.5 && std::abs (full) < 2.0, "and it is heard: a soft beginning, and the level of the note in the middle");
             BowSettings s; s.phrase = p.bowshots.phrase; bool drawn = false; for (const auto& m : bowCurves (s, 1, 0.0f)) drawn = drawn || (m.expression && m.value < 0.8f);
             check (drawn, "a MIDI file has the swells as expression");
-            // The breath as a lane, and the mute: both reach the players.
-            p = soundNamed ("Concert Trumpet"); p.bowshots.phrase = phraseNamed ("Long Way Home"); p.bowshots.swell = 0.0f; p.bowshots.automation = 2;
+            // The bellows as a lane, and the hands: both reach the reeds.
+            p = soundNamed ("Piano Accordion"); p.bowshots.phrase = phraseNamed ("Long Way Home"); p.bowshots.swell = 0.0f; p.bowshots.automation = 2;
             play (p, 2.0, L, R); p.bowshots.lane[0] = { (int) BowMove::breath, (int) BowShape::fall, (int) BowOver::phrase, -1.0f }; play (p, 2.0, L2, R2);
             const double softer = 10.0 * std::log10 (power (L2, 0.4, 1.0) / power (L, 0.4, 1.0));
-            std::printf ("  less breath by a lane: %+.1f dB\n", softer);
-            check (softer < -4.0, "a lane of breath makes the players softer");
-            p = soundNamed ("Plunger Trombone"); p.modulation.matrix = {}; p.winds.muteOpen = 0.0f; p.bowshots.phrase = phraseNamed ("Slide Rule"); p.bowshots.swell = 0.0f; p.bowshots.automation = 1;
+            std::printf ("  less bellows by a lane: %+.1f dB\n", softer);
+            check (softer < -4.0, "a lane of bellows makes the reeds softer");
+            p = soundNamed ("Blues Harp"); p.modulation.matrix = {}; p.reeds.hands = 0.0f; p.bowshots.phrase = phraseNamed ("Slide Rule"); p.bowshots.swell = 0.0f; p.bowshots.automation = 1;
             play (p, 2.0, L, R); p.bowshots.automation = 2; p.bowshots.lane[0] = { (int) BowMove::muteOpen, (int) BowShape::fall, (int) BowOver::phrase, 1.0f }; play (p, 2.0, L2, R2);
             const auto top = [] (const std::vector<float>& x)       // (2.5 kHz, a band an octave wide, four times over: the tone, not the air above it)
             {
@@ -1113,8 +1020,8 @@ int main (int argc, char** argv)
                 return 10.0 * std::log10 (e);
             };
             const double opens = top (L2) - top (L);
-            std::printf ("  the plunger opened by a lane: %+.1f dB more at the top\n", opens);
-            check (opens > 3.0, "and a lane of the mute opens it");
+            std::printf ("  the hands opened by a lane: %+.1f dB more at the top\n", opens);
+            check (opens > 3.0, "and a lane of the hands opens them");
         }
     }
 
@@ -1219,10 +1126,10 @@ int main (int argc, char** argv)
     }
 
     //==========================================================================
-    if (section ("15", "CPU: 16 voices + 16 players + granular + gate + all 7 effects"))
+    if (section ("15", "CPU: 16 voices + 16 keys of an accordion + granular + gate + all 7 effects"))
     {
         auto p = loadPreset ("TEST FX Chain");
-        p.winds.on = true; p.winds.choice = idTrumpet; p.layers.xyY = 0.6f; p.layers.granularMix = 0.3f; p.layers.xyX = 0.7f;
+        p.reeds.on = true; p.reeds.choice = idPianoAccordion; p.layers.granularMix = 0.3f;
         p.gate.on = true;
         p.fx.v[(size_t) fx::PhMix] = 0.3f; p.fx.v[(size_t) fx::RvMix] = 0.3f;
         const auto eHeld = std::make_unique<PelimanniEngine>();
@@ -1408,7 +1315,7 @@ int main (int argc, char** argv)
             writeWav (outDir + "/presets/" + name + ".wav", L, R);
             // (a swell longer than its chord is still on its way up when the chord ends, and players with all of their range between soft and loud leave room for the loudest;
             //  players draw their chances anew on every kind of machine: a muted bass trombone measures -28.1 dB on Windows, -29.3 on Linux and -30.2 on a Mac)
-            const double least = p.engineA.ampAttack > 2.0f ? -40.0 : p.winds.on && p.winds.dynamics > 0.95f ? -34.0 : p.winds.on ? -32.0 : -30.0;
+            const double least = p.engineA.ampAttack > 2.0f ? -40.0 : p.reeds.on ? -32.0 : -30.0;
             check (finite && peak <= dbToGain (-0.1f) + 1e-6f && rmsDb > least && rmsDb < -9.0,
                    name + ": clean and in level (peak " + std::to_string ((int) std::lround (peakDb)) + " dB, rms " + std::to_string ((int) std::lround (rmsDb)) + " dB)");
         }
@@ -1800,364 +1707,6 @@ int main (int argc, char** argv)
         else std::printf ("  (this computer cannot switch denormal numbers off: the engine is not played as the plugin runs it)\n");
     }
 
-    // Cutoff and Type for everybody: players and organ have no filter of their own, and get one when Cutoff leaves the place
-    // where the preset has it, or when Type is not a low-pass (ToneFilter.h)
-    if (section ("20", "Cutoff and the filter types, for players, organ and synth"))
-    {
-        struct Take { std::vector<float> l, r; int restarts = 0; };
-        // One chord, and halfway through it something may happen. (The filter of the synth stands at home, 3500 Hz, unless something is said.)
-        const auto play = [&] (EngineParameters p, const std::function<void (EngineParameters&)>& set = {}, const std::function<void (EngineParameters&)>& halfway = {})
-        {
-            Take t; auto e = std::make_unique<PelimanniEngine>(); e->prepare (kSampleRate);
-            p.engineA.driftAmount = 0.0f; p.engineA.filterEnvOctaves = 0.0f; p.engineA.cutoffHomeHz = p.engineA.cutoffHz = 3500.0f;
-            if (set) set (p);
-            e->setParameters (p, true);
-            const int n = 1600;                                                    // (a thirtieth of a second)
-            t.l.assign ((size_t) n * 72, 0.0f); t.r = t.l;
-            for (int i = 0; i < 72; ++i)
-            {
-                if (i == 1)  for (int k : { 55, 62, 67 }) e->noteOn ((NoteKey) k, k, 0.8f);
-                if (i == 36 && halfway) { halfway (p); e->setParameters (p); }
-                if (i == 60) for (int k : { 55, 62, 67 }) e->noteOff ((NoteKey) k);
-                e->render (t.l.data() + i * n, t.r.data() + i * n, n);
-            }
-            t.restarts = e->getRecoveryCount();
-            return t;
-        };
-        // What there is between two frequencies while the chord is held, and all there is, in dB.
-        const auto band = [] (const Take& t, double lo, double hi)
-        {
-            const int n = 4096; double sum = 0.0;
-            for (int bin = (int) (lo * n / kSampleRate); bin <= (int) (hi * n / kSampleRate); ++bin)
-            {
-                const double turn = 2.0 * std::cos (kTwoPi * bin / n);
-                for (size_t from = 24 * 1600; from + (size_t) n < 58 * 1600; from += (size_t) n)
-                {
-                    double y1 = 0.0, y2 = 0.0;
-                    for (int i = 0; i < n; ++i) { const double w = 0.5 - 0.5 * std::cos (kTwoPi * i / n), y = w * (t.l[from + (size_t) i] + t.r[from + (size_t) i]) + turn * y1 - y2; y2 = y1; y1 = y; }
-                    sum += y1 * y1 + y2 * y2 - turn * y1 * y2;
-                }
-            }
-            return 10.0 * std::log10 (sum + 1e-14);
-        };
-        const auto treble = [&] (const Take& t) { return band (t, 1800.0, 3500.0); };
-        const auto all = [] (const Take& t) { return 20.0 * std::log10 (rms (t.l, 0.8, 1.9) + 1e-9); };
-        const auto step = [] (const Take& t) { float most = 0.0f; for (size_t i = 1; i < t.l.size(); ++i) most = std::max ({ most, std::abs (t.l[i] - t.l[i - 1]), std::abs (t.r[i] - t.r[i - 1]) }); return most; };
-        const auto same = [] (const Take& a, const Take& b) { return a.l == b.l && a.r == b.r; };
-        const auto well = [] (const Take& t) { for (size_t i = 0; i < t.l.size(); ++i) if (! std::isfinite (t.l[i]) || ! std::isfinite (t.r[i]) || std::abs (t.l[i]) > 1.0f) return false; return t.restarts == 0; };
-        const auto at = [] (float hz, int type = 0) { return [hz, type] (EngineParameters& p) { p.engineA.cutoffHz = hz; p.engineA.filterType = type; }; };
-
-        EngineParameters machine; machine.fx = {}; machine.layers.xyX = 0.0f; machine.ensemble.mix = 0.0f;
-        const std::pair<std::string, EngineParameters> who[] = { { "a trumpet", windsOnly (idTrumpet) }, { "an alto flute", windsOnly (idAltoFlute) }, { "the brass", windsOnly (kWindFirstGroup) }, { "the organ", windsOnly (kWindOrgan) }, { "the synth", machine } };
-        for (const auto& [name, p] : who)
-        {
-            const bool synth = name == "the synth";
-            const auto home = play (p);
-            if (! synth)
-            {
-                // a) at home nothing goes through a filter, whatever number stands on the knob and on the others of its section
-                const auto elsewhere = play (p, [] (EngineParameters& q) { q.engineA.cutoffHz = q.engineA.cutoffHomeHz = 900.0f; q.engineA.resonance = 0.9f; q.engineA.keyTrack = 1.0f; q.engineA.filterEnvOctaves = 4.0f; });
-                const auto silent = play (p, at (3500.0f, (int) FilterType::lowpass12));
-                check (same (home, elsewhere) && same (home, silent), "Filter: " + name + " with Cutoff where the preset has it: not a sample goes through a filter");
-                // b) darker and brighter, heard at both ends, and the envelope closes it
-                const auto down = play (p, at (900.0f)), least = play (p, at (40.0f)), up = play (p, at (18000.0f));
-                const auto fallen = play (p, [] (EngineParameters& q) { q.engineA.cutoffHz = 900.0f; q.engineA.filterEnvOctaves = 3.0f; q.engineA.filtAttack = 0.001f; q.engineA.filtDecay = 0.05f; q.engineA.filtSustain = 0.0f; });
-                const double top = treble (home), loud = all (home);
-                std::printf ("  %-14s from 1.8 to 3.5 kHz: %.1f dB at home, %+.1f two octaves down, %+.1f at 40 Hz, %+.1f at 18 kHz, %+.1f with an envelope that has fallen; all of it %+.1f dB at 40 Hz, %+.1f at 18 kHz\n", name.c_str(), top,
-                             treble (down) - top, treble (least) - top, treble (up) - top, treble (fallen) - top, all (least) - loud, all (up) - loud);
-                check (treble (down) < top - 6.0 && treble (least) < treble (down) - 3.0 && treble (up) > top + 2.0, "Filter: Cutoff makes " + name + " darker and brighter");
-                check (treble (fallen) < treble (down) - 2.0, "Filter: and the filter envelope is heard on " + name);
-                check (all (least) > loud - 15.0 && all (up) < loud + 5.0 && well (least) && well (up), "Filter: at both ends of Cutoff " + name + " is neither gone nor far too loud");
-            }
-            // c) every Type does what it says
-            const auto steep = play (p, at (800.0f, 0)), gentle = play (p, at (800.0f, 1)), middle = play (p, at (1000.0f, 2)), high = play (p, at (1500.0f, 3)), notch = play (p, at (400.0f, 4));
-            const auto tilt = [&] (const Take& t) { return treble (t) - band (t, 100.0, 420.0); };
-            std::printf ("  %-14s treble against bass: home %.1f dB, 24 dB %.1f, 12 dB %.1f, band-pass %.1f, high-pass %.1f, notch %.1f\n", name.c_str(), tilt (home), tilt (steep), tilt (gentle), tilt (middle), tilt (high), tilt (notch));
-            check (well (steep) && well (gentle) && well (middle) && well (high) && well (notch), "Filter types: " + name + " stays whole with each of them");
-            check (tilt (steep) < tilt (home) - 3.0 && tilt (gentle) > tilt (steep) + 1.0, "Filter types: the low-passes darken " + name + ", the gentle one less");
-            check (tilt (high) > tilt (home) + 6.0 && tilt (middle) > tilt (home) + 1.0 && ! same (notch, home), "Filter types: high-pass, band-pass and notch work on " + name);
-            // d) turned, or chosen, while a chord sounds: no click
-            bool quiet = true;
-            const float before[2] = { step (home), step (play (p, at (3500.0f, 3))) };
-            for (int type = 0; type < (int) FilterType::count; ++type)
-            {
-                const float after = step (play (p, at (1000.0f, type)));
-                for (int from = 0; from < 2; ++from)
-                {
-                    const auto turned = play (p, at (3500.0f, from * 3), at (1000.0f, type));
-                    const float most = std::max (before[from], after);
-                    if (step (turned) > 1.6f * most || ! well (turned)) { quiet = false; std::printf ("  %s, from type %d to %d: a step of %.4f, else %.4f\n", name.c_str(), from * 3, type, step (turned), most); }
-                }
-            }
-            check (quiet, "Filter types: Cutoff and Type can be turned while " + name + " sounds, without a click");
-        }
-        // e) beside the synth players stay in the sound when Cutoff closes (the synth silent here, to hear them alone)
-        for (const auto& [name, mute] : { std::pair<std::string, int> { "a trumpet", 0 }, { "a muted trumpet", (int) WindMute::harmon } })
-        {
-            const auto lost = [&, mute = mute] (float pad)
-            {
-                auto p = windsOnly (idTrumpet); p.layers.xyY = pad; p.winds.mute = mute; p.engineA.sawLevel = p.engineA.subLevel = 0.0f;
-                return all (play (p)) - all (play (p, at (40.0f)));
-            };
-            const double beside = lost (0.5f), alone = lost (1.0f);
-            std::printf ("  %s with Cutoff at 40 Hz: %.1f dB softer beside the synth, %.1f alone\n", name.c_str(), beside, alone);
-            check (beside < 9.0 && beside < alone - 2.0, "Filter: " + name + " is not lost under the synth");
-        }
-    }
-
-    // 21) Cinematic hits: what makes a hit of one key (Hits.h)
-    if (section ("21", "Cinematic hits: a chord on a key, one shot and the tail"))
-    {
-        const auto& bank = factoryBank();
-        constexpr size_t kBefore = 355, kHits = 46;
-        struct Struck { std::vector<float> l, r; int voices = 0, most = 0, restarts = 0, players = 0; };          // players: who blew at most since the last key went down
-        struct Event { double at; int what; int key; float value; };          // what: 0 up, 1 down, 2 bend
-        const auto valuesFor = [&] (const std::string& name) { for (const auto& b : bank) if (b.name == name) return std::make_pair (presets::valuesOf (b.text), presets::fxOrderOf (b.text)); return decltype (std::make_pair (presets::valuesOf (bank[0].text), presets::fxOrderOf (bank[0].text))) {}; };
-        const auto strike = [&] (const std::string& name, std::map<std::string, float> sets, const std::vector<Event>& events, double seconds, int block = 480)
-        {
-            auto [v, order] = valuesFor (name);
-            for (const auto& [id, to] : sets) v[id] = to;
-            auto e = std::make_unique<PelimanniEngine>();
-            e->prepare (kSampleRate); e->setParameters (presets::parametersFromValues (v, order), true);
-            Struck t; const int total = (int) (seconds * kSampleRate);
-            t.l.assign ((size_t) total, 0.0f); t.r = t.l;
-            size_t next = 0;
-            for (int pos = 0; pos < total;)
-            {
-                while (next < events.size() && events[next].at * kSampleRate <= pos + 0.5)
-                {
-                    const auto& x = events[next++];
-                    if (x.what == 1) { e->noteOn ((NoteKey) x.key, x.key, x.value); t.players = 0; } else if (x.what == 0) e->noteOff ((NoteKey) x.key); else e->setNotePitchBend ((NoteKey) x.key, x.value);
-                }
-                int n = std::min (block, total - pos);
-                if (next < events.size()) n = std::max (1, std::min (n, (int) std::lround (events[next].at * kSampleRate) - pos));
-                e->render (t.l.data() + pos, t.r.data() + pos, n);
-                t.most = std::max (t.most, e->getNumActiveVoices()); t.players = std::max (t.players, e->countPlayers());
-                pos += n;
-            }
-            t.voices = e->getNumActiveVoices(); t.restarts = e->getRecoveryCount();
-            return t;
-        };
-        const auto db = [] (const Struck& t, double from, double to)
-        {
-            double sum = 0.0; size_t a = (size_t) (from * kSampleRate), b = std::min (t.l.size(), (size_t) (to * kSampleRate));
-            for (size_t i = a; i < b; ++i) sum += 0.5 * ((double) t.l[i] * t.l[i] + (double) t.r[i] * t.r[i]);
-            return 10.0 * std::log10 (sum / (double) (b - a) + 1e-18);
-        };
-        const auto apart = [&] (const Struck& a, const Struck& b, double to)                // how far the difference lies under the sound, in dB
-        {
-            double sum = 0.0, all = 0.0;
-            for (size_t i = 0; i < (size_t) (to * kSampleRate); ++i) { const double d = (double) a.l[i] - b.l[i]; sum += d * d; all += (double) a.l[i] * a.l[i]; }
-            return 10.0 * std::log10 (sum / (all + 1e-18) + 1e-18);
-        };
-        const auto whole = [] (const Struck& t) { for (size_t i = 0; i < t.l.size(); ++i) if (! std::isfinite (t.l[i]) || ! std::isfinite (t.r[i]) || std::abs (t.l[i]) > 1.0f || std::abs (t.r[i]) > 1.0f) return false; return t.restarts == 0; };
-        const auto at = [] (const Struck& t, double from, double seconds, double hz)
-        {
-            double re = 0.0, im = 0.0; const size_t a = (size_t) (from * kSampleRate), n = (size_t) (seconds * kSampleRate);
-            for (size_t i = 0; i < n; ++i)
-            {
-                const double w = 0.5 - 0.5 * std::cos (kTwoPi * (double) i / (double) n), x = w * (t.l[a + i] + t.r[a + i]), ph = kTwoPi * hz * (double) i / kSampleRate;
-                re += x * std::cos (ph); im += x * std::sin (ph);
-            }
-            return 10.0 * std::log10 ((re * re + im * im) / (double) (n * n) + 1e-18);
-        };
-
-        // a) the presets: all there, behind what was there, level, and every one of them comes to its end
-        {
-            std::vector<size_t> ours;
-            bool last = bank.size() >= kBefore + kHits;
-            for (size_t i = 0; i < bank.size(); ++i) if (bank[i].category == "Cinematic Hits") { ours.push_back (i); last = last && i >= kBefore; }
-            check (last && ours.size() == kHits, "Hits: 46 Cinematic Hits stand behind the 355 presets before them");
-            std::atomic<size_t> to { 0 }; std::atomic<int> level { 0 }; std::vector<std::thread> scales;
-            for (unsigned i = 0; i < std::max (1u, std::thread::hardware_concurrency()); ++i) scales.emplace_back ([&] { for (size_t j = to++; j < ours.size(); j = to++)
-            {
-                const auto m = presets::measure (bank[ours[j]]); const bool fine = m.finite && m.peakDb < 2.0 && m.loudDb > -25.5 && m.loudDb < -18.0;      // (the shortest have tall tips and little behind them; the peak is the one before the limiter, which has a rare tall one to hold: leveled to -1 dB in thirty strikes, up to 0.3 in the takes of another machine)
-                if (fine) ++level; else std::printf ("  !! %s: loud %.1f dB, peak %.1f dB\n", bank[ours[j]].name.c_str(), m.loudDb, m.peakDb);
-            } });
-            for (auto& x : scales) x.join();
-            check (level == (int) ours.size(), "Hits: one hard key on each of them is in level, and leaves the limiter next to nothing to do");
-            std::atomic<size_t> next { 0 }; std::vector<char> ends (ours.size(), 0); std::vector<std::thread> pool;
-            for (unsigned i = 0; i < std::max (1u, std::thread::hardware_concurrency()); ++i) pool.emplace_back ([&] { for (size_t j = next++; j < ours.size(); j = next++)
-            {
-                const auto t = strike (bank[ours[j]].name, {}, { { 0.0, 1, 55, 1.0f }, { 0.4, 0, 55, 0.0f }, { 0.5, 1, 55, 0.2f }, { 0.55, 1, 62, 1.0f }, { 0.6, 0, 55, 0.0f }, { 0.65, 0, 62, 0.0f } }, 12.0);
-                ends[j] = whole (t) && t.voices == 0 && db (t, 11.5, 12.0) < -80.0;                 // (a hall and kettledrums may still fade)
-                if (! ends[j]) std::printf ("  !! %s: %d notes left, %.1f dB at the end, %d restarts\n", bank[ours[j]].name.c_str(), t.voices, db (t, 11.5, 12.0), t.restarts);
-            } });
-            for (auto& x : pool) x.join();
-            check (std::all_of (ends.begin(), ends.end(), [] (char c) { return c != 0; }), "Hits: each of them comes to its end, struck soft and hard and over itself, and leaves no note behind");
-        }
-        // b) a chord on a key: so many notes, all of them follow the bend of their key, and all of them go with it
-        {
-            const std::map<std::string, float> plain { { "fxRvOn", 0.0f }, { "fxDlOn", 0.0f }, { "windHuman", 0.0f }, { "windVibrato", 0.0f }, { "windTuning", 0.0f }, { "windEnds", 0.0f } };
-            const int many[] = { 1, 3, 4, 5, 5, 6 };
-            bool counted = true;
-            for (int c = 0; c < (int) HitChord::count; ++c)
-            {
-                auto sets = plain; sets["hitChord"] = (float) c;
-                const auto t = strike ("Full Brass", sets, { { 0.0, 1, 60, 0.8f }, { 0.5, 0, 60, 0.0f } }, 2.5);
-                counted = counted && t.most == many[c] && t.voices == 0 && whole (t);
-            }
-            check (counted, "Chord on a Key: it strikes as many notes as the chord has, and they all go when the key does");
-            auto sets = plain; sets["hitChord"] = (float) HitChord::fifth;
-            const auto still = strike ("Full Brass", sets, { { 0.0, 1, 60, 0.8f } }, 1.5), bent = strike ("Full Brass", sets, { { 0.0, 1, 60, 0.8f }, { 0.1, 2, 60, 3.0f } }, 1.5);
-            bool follows = true;
-            for (int semis : { -12, 0, 7, 12 })
-            {
-                const double hz = 440.0 * std::exp2 ((60 + semis - 69) / 12.0), up = hz * std::exp2 (3.0 / 12.0);
-                const auto near = [&] (const Struck& t, double f) { double m = -200.0; for (double x = 0.985; x < 1.015; x += 0.0025) m = std::max (m, at (t, 0.6, 0.8, f * x)); return m; };
-                const double before = near (still, hz) - near (still, up), after = near (bent, up) - near (bent, hz);
-                std::printf ("  the note at %+d: %.1f dB over where it would be bent to, and bent %.1f dB over where it was\n", semis, before, after);
-                follows = follows && before > 10.0 && after > 10.0;
-            }
-            check (follows, "Chord on a Key: the bend of the key moves every note of its chord");
-        }
-        // c) one shot: the key only strikes
-        {
-            const std::vector<Event> tapped { { 0.0, 1, 50, 0.9f }, { 0.03, 0, 50, 0.0f } }, held { { 0.0, 1, 50, 0.9f }, { 3.5, 0, 50, 0.0f } };
-            bool same = true, over = true;
-            for (const char* name : { "Brass Hammer", "Organ Cluster", "Woodwind Hit", "Trombone Growl Hit" })
-            {
-                const auto a = strike (name, {}, tapped, 7.0), b = strike (name, {}, held, 7.0);
-                const double off = apart (a, b, 3.4);
-                std::printf ("  %-18s tapped and held: %.0f dB apart; after 4.5 s %.1f dB\n", name, off, db (b, 4.5, 5.0));
-                same = same && off < -60.0; over = over && b.voices == 0;
-            }
-            check (same, "One Shot: a key that is tapped and one that is held play the same hit");
-            check (over, "One Shot: it ends by itself, whether the key is up or not");
-            const auto brief = strike ("Brass Strike and Hold", {}, { { 0.0, 1, 55, 0.9f }, { 0.4, 0, 55, 0.0f } }, 5.0), longer = strike ("Brass Strike and Hold", {}, { { 0.0, 1, 55, 0.9f }, { 2.5, 0, 55, 0.0f } }, 5.0);
-            check (db (longer, 1.8, 2.4) > db (brief, 1.8, 2.4) + 15.0, "One Shot off: a hit lasts for as long as its key");
-        }
-        // d) the tail: at nothing dry, and longer the further it is turned; it goes silent for good
-        {
-            double level[3] = {}; int i = 0; bool fine = true;
-            for (float tail : { 0.0f, 0.4f, 0.8f })
-            {
-                const auto t = strike ("Brass Hit in Minor", { { "hitTail", tail }, { "fxRvOn", 0.0f }, { "fxDlOn", 0.0f } }, { { 0.0, 1, 48, 0.9f }, { 0.1, 0, 48, 0.0f } }, 4.0);
-                level[i++] = db (t, 1.2, 1.4); fine = fine && whole (t);
-            }
-            std::printf ("  1.2 s after a short hit: %.1f dB dry, %.1f with Tail at 40 %%, %.1f at 80 %%\n", level[0], level[1], level[2]);
-            check (fine && level[0] < -90.0 && level[1] > level[0] + 20.0 && level[2] > level[1] + 8.0, "Tail: none at nothing, and the hall rings longer the further it is turned");
-        }
-        // e) no two strikes are one take, a hard one is more than a loud soft one, and the short ones land together
-        {
-            const auto land = [&] (const Struck& t, double from)
-            {
-                const int step = (int) (0.002 * kSampleRate); double best = 0.0, when = 0.0;
-                for (double s = from; s < from + 0.25; s += 0.002) { double sum = 0.0; for (int i = 0; i < step * 5; ++i) { const auto j = (size_t) (s * kSampleRate) + (size_t) i; sum += (double) t.l[j] * t.l[j] + (double) t.r[j] * t.r[j]; } if (sum > best) best = sum; }
-                for (double s = from; s < from + 0.25; s += 0.002) { double sum = 0.0; for (int i = 0; i < step * 5; ++i) { const auto j = (size_t) (s * kSampleRate) + (size_t) i; sum += (double) t.l[j] * t.l[j] + (double) t.r[j] * t.r[j]; } if (sum > best * 0.5) { when = s - from; break; } }
-                return 1000.0 * when;
-            };
-            double first = 1e9, lastOne = 0.0; bool differ = true;
-            for (const char* name : { "Brass Hit in Octaves", "Brass Hammer", "Tight Brass Jab", "Low Brass Blow", "Trumpet Alarm Hit", "Woodwind Hit", "Low Reed Thud", "Organ Hit in Minor" })
-            {
-                const auto t = strike (name, { { "hitTail", 0.0f }, { "fxRvOn", 0.0f } }, { { 0.0, 1, 48, 0.9f }, { 0.1, 0, 48, 0.0f }, { 2.0, 1, 48, 0.9f }, { 2.1, 0, 48, 0.0f } }, 3.0);
-                double sum = 0.0, all = 0.0; for (size_t i = 0; i < (size_t) (0.4 * kSampleRate); ++i) { const double d = (double) t.l[i] - t.l[i + (size_t) (2.0 * kSampleRate)]; sum += d * d; all += (double) t.l[i] * t.l[i]; }
-                differ = differ && sum > 0.02 * all;
-                const double ms = land (t, 0.0); first = std::min (first, ms); lastOne = std::max (lastOne, ms);
-            }
-            std::printf ("  the short hits land %.0f to %.0f ms after the key\n", first, lastOne);
-            check (differ, "Hits: no two strikes are the same take");
-            check (lastOne - first <= 12.0, "Hits: the short hits land together");
-        }
-        // f) the full orchestra: every desk is heard and none covers the rest, strings and kettles follow the key's bend, Cutoff reaches them, and a lead arrives when it says
-        {
-            const std::map<std::string, float> dry { { "hitTail", 0.0f }, { "fxRvOn", 0.0f }, { "fxDlOn", 0.0f }, { "outputGain", -24.0f } };
-            const char* desks[] = { "orcWoods", "orcStrings", "orcTimpani", "orcDrum", "orcCymbals" };
-            const std::vector<Event> struckOnce { { 0.0, 1, 50, 0.9f }, { 0.1, 0, 50, 0.0f } };
-            auto alone = dry; for (auto* d : desks) alone[d] = 0.0f; alone["orcHeld"] = alone["orcHigh"] = 0.0f; alone["orcPlayers"] = 0.7f;          // (each desk beside the brass alone, whatever the preset has of them)
-            const auto brass = strike ("Full Orchestra in Minor", alone, struckOnce, 3.0);
-            bool heard = true;
-            for (auto* d : desks)
-            {
-                auto sets = alone; sets[d] = 0.7f;
-                const double less = apart (strike ("Full Orchestra in Minor", sets, struckOnce, 3.0), brass, 0.5);
-                std::printf ("  %-12s %.1f dB beside the brass\n", d, less);
-                heard = heard && less > -16.0 && less < 1.0;
-            }
-            check (heard, "Orchestra: every desk is heard, and none covers the brass");
-
-            auto wide = dry; wide["windHuman"] = 0.0f; wide["orcTop"] = 0.0f; wide["orcHeld"] = wide["orcHigh"] = 0.0f; wide["orcPlayers"] = 0.56f; wide["orcWoods"] = 1.0f; wide["ampDecay"] = 0.26f;      // (what plays high up keeps its treble longer: Cutoff follows the key)
-            const auto played = strike ("Full Orchestra in Minor", wide, struckOnce, 1.5); wide["cutoffHome"] = 3500.0f; wide["cutoff"] = 200.0f;
-            const auto closed = strike ("Full Orchestra in Minor", wide, struckOnce, 1.5);
-            const auto highs = [&] (const Struck& t) { Struck h = t; for (auto* c : { &h.l, &h.r }) for (int turn = 0; turn < 4; ++turn) { float low = 0.0f; for (auto& x : *c) { low += 0.33f * (x - low); x -= low; } } return db (h, 0.0, 0.3); };      // (over 3 kHz)
-            std::printf ("  the highs with Cutoff closed: %.1f dB, from %.1f\n", highs (closed), highs (played));
-            check (highs (closed) < highs (played) - 15.0, "Orchestra: Cutoff closes over all of it");
-
-            // Weight, Top and Strings left
-            {
-                const auto low = [&] (const Struck& t) { Struck h = t; for (auto* c : { &h.l, &h.r }) { float a = 0.0f, b = 0.0f; for (auto& x : *c) { a += 0.013f * (x - a); b += 0.013f * (a - b); x = b; } } return db (h, 0.0, 0.4) - db (t, 0.0, 0.4); };      // (the share under 100 Hz)
-                auto sets = dry; sets["windHuman"] = 0.0f; sets["orcWeight"] = sets["orcTop"] = sets["orcLeft"] = sets["orcHigh"] = 0.0f; sets["orcDrum"] = sets["orcTimpani"] = 0.0f;
-                const auto plain = strike ("Full Orchestra in Minor", sets, struckOnce, 1.5);
-                sets["orcWeight"] = 1.0f; const auto heavy = strike ("Full Orchestra in Minor", sets, struckOnce, 1.5); sets["orcWeight"] = 0.0f;
-                auto bows = sets; bows["orcCymbals"] = bows["orcWoods"] = 0.0f; bows["xyY"] = 1.0f;
-                const auto seated = strike ("Full Orchestra in Minor", bows, struckOnce, 1.5); bows["orcTop"] = 1.0f; const auto high = strike ("Full Orchestra in Minor", bows, struckOnce, 1.5);
-                bows["orcTop"] = 0.0f; bows["orcLeft"] = 1.0f; const auto left = strike ("Full Orchestra in Minor", bows, struckOnce, 1.5);
-                const auto lean = [] (const Struck& t) { double l = 0.0, r = 0.0; for (size_t i = 0; i < t.l.size(); ++i) { l += (double) t.l[i] * t.l[i]; r += (double) t.r[i] * t.r[i]; } return 10.0 * std::log10 (l / (r + 1e-18)); };
-                std::printf ("  Weight: the share under 100 Hz %.1f dB, from %.1f. Top: over 3 kHz %.1f dB, from %.1f. Strings left: left against right %.1f dB, from %.1f\n", low (heavy), low (plain), highs (high), highs (seated), lean (left), lean (seated));
-                check (low (heavy) > low (plain) + 1.5 && highs (high) > highs (seated) + 1.5 && lean (left) > lean (seated) + 0.8 && whole (heavy) && whole (high) && whole (left), "Orchestra: Weight fills the lows, Top the highs, and the strings move to the left");
-            }
-
-            auto kettle = alone; kettle["orcTimpani"] = 1.0f; kettle["orcStrings"] = 0.0f; kettle["xyY"] = 1.0f; kettle["windChamber"] = 0.0f;
-            const double low = 440.0 * std::exp2 ((38 - 69) / 12.0), up = low * std::exp2 (3.0 / 12.0);
-            const auto rings = [&] (float bend) { return strike ("Tight Brass Jab", kettle, { { 0.0, 1, 38, 0.9f }, { 0.01, 2, 38, bend }, { 1.5, 0, 38, 0.0f } }, 1.6); };
-            const auto still = rings (0.0f), bent = rings (3.0f);
-            check (at (still, 0.6, 0.8, low) > at (still, 0.6, 0.8, up) + 6.0 && at (bent, 0.6, 0.8, up) > at (bent, 0.6, 0.8, low) + 6.0, "Orchestra: the timpani stand on the root, and follow the bend of the key");
-
-            const auto held = strike ("Roll into the Hit", {}, { { 0.0, 1, 50, 0.9f }, { 0.05, 0, 50, 0.0f } }, 7.0), free = strike ("Roll into the Hit", { { "hitOneShot", 0.0f } }, { { 0.0, 1, 50, 0.9f }, { 0.8, 0, 50, 0.0f } }, 7.0);
-            std::printf ("  the roll: %.1f dB at its start, %.1f before the hit, %.1f at the hit; let go of in time %.1f\n", db (held, 0.0, 0.2), db (held, 1.3, 1.5), db (held, 1.6, 1.8), db (free, 1.6, 1.8));
-            check (db (held, 1.6, 1.8) > db (held, 1.3, 1.5) + 3.0 && db (held, 1.3, 1.5) > db (held, 0.0, 0.2) + 6.0 && whole (held) && held.voices == 0, "Orchestra: a lead climbs, and everybody strikes at its end");
-            check (db (free, 1.6, 1.8) < db (held, 1.6, 1.8) - 20.0 && free.voices == 0, "Orchestra: a key that is up before the hit calls it off");
-            // Held strings: a second after the blow the bows are still there, over the winds (winds left alone are an organ), they close with Cutoff, and they end.
-            {
-                auto winds = dry; winds["orcHeld"] = 0.0f; auto bows = dry; bows["orcWoods"] = bows["orcHigh"] = 0.0f; bows["orcPlayers"] = 0.0f; auto dark = bows; dark["cutoffHome"] = 3500.0f; dark["cutoff"] = 200.0f;
-                const auto w = strike ("Full Orchestra in Minor", winds, struckOnce, 5.0), b = strike ("Full Orchestra in Minor", bows, struckOnce, 5.0), c = strike ("Full Orchestra in Minor", dark, struckOnce, 5.0);
-                std::printf ("  after the blow: winds %.1f dB, held strings %.1f, their highs %.1f, with Cutoff closed %.1f\n", db (w, 0.5, 0.8), db (b, 0.5, 0.8), highs (b), highs (c));
-                check (db (b, 0.5, 0.8) > db (w, 0.5, 0.8) - 1.0 && highs (c) < highs (b) - 10.0 && whole (b) && b.voices == 0, "Orchestra: the held strings carry the end of the chord");
-            }
-            // On the beat: 3.2 s are eight beats at 120 (4 s), and the hit stands out from the way to it. The strings tremble before it, and Players turns the brass down.
-            const std::vector<Event> tapped { { 0.0, 1, 50, 0.95f }, { 0.2, 0, 50, 0.0f } };
-            const auto onIt = strike ("Long Road to the Hit", {}, tapped, 8.0), offIt = strike ("Long Road to the Hit", { { "orcOnBeat", 0.0f } }, tapped, 8.0);
-            std::printf ("  on the beat: %.1f dB before 4 s, %.1f after; off it %.1f before 3.2 s, %.1f after\n", db (onIt, 3.85, 3.99), db (onIt, 4.0, 4.1), db (offIt, 3.05, 3.19), db (offIt, 3.2, 3.3));
-            check (db (onIt, 4.0, 4.1) > db (onIt, 3.85, 3.99) + 8.0 && db (offIt, 3.2, 3.3) > db (offIt, 3.05, 3.19) + 2.0 && whole (onIt) && onIt.voices == 0, "Orchestra: the hit lands on a beat of the song, clear of the way to it");
-            auto bowsOnly = dry; for (auto* d : { "orcWoods", "orcTimpani", "orcDrum", "orcCymbals", "orcPlayers", "orcHigh" }) bowsOnly[d] = 0.0f;
-            const auto trembles = strike ("Long Road to the Hit", bowsOnly, tapped, 5.0); bowsOnly["orcTremble"] = 0.0f; const auto waits = strike ("Long Road to the Hit", bowsOnly, tapped, 5.0);
-            std::printf ("  tremolo: %.1f dB at 1 s, %.1f at 3.5 s; without it %.1f\n", db (trembles, 0.9, 1.1), db (trembles, 3.4, 3.6), db (waits, 3.4, 3.6));
-            check (db (trembles, 3.4, 3.6) > db (trembles, 0.9, 1.1) + 3.0 && db (waits, 0.5, 3.6) < -80.0, "Orchestra: the strings tremble towards the hit, and wait without Tremolo");
-            // High brass: up to an octave over the chord, there with the hit and not on the way to it; it bends with the key, closes with Cutoff, and a key that is up in time calls it off.
-            {
-                auto only = dry; for (auto* d : { "orcWoods", "orcStrings", "orcHeld", "orcTimpani", "orcDrum", "orcCymbals", "orcPlayers", "orcTremble" }) only[d] = 0.0f; only["orcHigh"] = 0.7f;
-                const double d5 = 440.0 * std::exp2 (5.0 / 12.0), f5 = 440.0 * std::exp2 (8.0 / 12.0), e5 = 440.0 * std::exp2 (7.0 / 12.0);
-                const auto up = strike ("Full Orchestra in Minor", only, struckOnce, 4.0), over = strike ("Full Orchestra in Minor", only, { { 0.0, 1, 50, 0.9f }, { 0.01, 2, 50, 2.0f }, { 0.1, 0, 50, 0.0f } }, 4.0);
-                auto dark = only; dark["cutoffHome"] = 3500.0f; dark["cutoff"] = 200.0f; const auto closed2 = strike ("Full Orchestra in Minor", dark, struckOnce, 4.0);
-                const auto road = strike ("Long Road to the Hit", only, tapped, 8.0); only["hitOneShot"] = 0.0f; const auto off = strike ("Long Road to the Hit", only, { { 0.0, 1, 50, 0.95f }, { 3.95, 0, 50, 0.0f } }, 6.0);
-                std::printf ("  High brass: D5 %.1f dB, F5 %.1f, between them %.1f; bent by two keys, E5 %.1f; highs %.1f, with Cutoff closed %.1f; on the road %.1f before the hit, %.1f at it, %.1f where the key was up in time\n",
-                             at (up, 0.1, 0.4, d5), at (up, 0.1, 0.4, f5), at (up, 0.1, 0.4, e5), at (over, 0.1, 0.4, e5), highs (up), highs (closed2), db (road, 0.0, 3.95), db (road, 4.0, 4.3), db (off, 0.0, 5.0));
-                check (at (up, 0.1, 0.4, d5) > at (up, 0.1, 0.4, e5) + 12.0 && at (up, 0.1, 0.4, f5) > at (up, 0.1, 0.4, e5) + 12.0 && at (over, 0.1, 0.4, e5) > at (up, 0.1, 0.4, e5) + 12.0, "Orchestra: High brass stands an octave over the chord, and bends with the key");
-                check (highs (closed2) < highs (up) - 10.0 && whole (up) && up.voices == 0, "Orchestra: High brass closes with Cutoff, and ends");
-                check (db (road, 0.0, 3.95) < -80.0 && db (road, 4.0, 4.3) > -60.0 && db (off, 0.0, 5.0) < -80.0, "Orchestra: High brass comes in with the hit, and not at all when it is called off");
-            }
-            // Keys struck together are one orchestra: the first has all of its players and the others share, as loud as if they did not. A key that comes later has all of them again.
-            {
-                const int keys[] = { 50, 54, 57, 62 }; double worst = 0.0; bool fewer = true, later = true;
-                for (const char* name : { "Full Orchestra in Minor", "Brass Hit in Major", "Woodwind Hit", "Stopped Horn Sting" })
-                {
-                    auto quiet = dry; quiet["outputGain"] = -36.0f; std::vector<Event> down, up; double sum = 0.0; int one = 0;      // (far under the limiter)
-                    for (const int k : keys)
-                    {
-                        down.push_back ({ 0.0, 1, k, 0.6f }); up.push_back ({ 0.4, 0, k, 0.0f });
-                        const auto t = strike (name, quiet, { { 0.0, 1, k, 0.6f }, { 0.4, 0, k, 0.0f } }, 2.0); sum += std::pow (10.0, 0.1 * db (t, 0.0, 1.0)); one = std::max (one, t.players);
-                    }
-                    down.insert (down.end(), up.begin(), up.end());
-                    const auto t = strike (name, quiet, down, 2.0), two = strike (name, quiet, { { 0.0, 1, 50, 0.6f }, { 0.3, 0, 50, 0.0f }, { 1.5, 1, 57, 0.6f }, { 1.8, 0, 57, 0.0f } }, 3.0), alone = strike (name, quiet, { { 0.0, 1, 57, 0.6f }, { 0.3, 0, 57, 0.0f } }, 1.5);
-                    const double off = db (t, 0.0, 1.0) - 10.0 * std::log10 (sum); worst = std::max (worst, std::abs (off)); fewer = fewer && t.players <= (int) (2.6 * one) && t.players > one && whole (t);
-                    later = later && two.players == alone.players;
-                    std::printf ("  four keys of %s: %d players, one has %d; %+.1f dB against four that were struck alone\n", name, t.players, one, off);
-                }
-                check (fewer && worst < 3.0, "Hits: keys struck together share one orchestra, and are as loud as four");
-                check (later, "Hits: a key that comes later has all of its players");
-            }
-        }
-    }
 
     std::printf ("\n%s (%d failure%s)\n", failures > 0 ? "TESTS FAILED" : chosen.empty() ? "ALL TESTS PASSED" : "THE CHOSEN SECTIONS PASSED", failures, failures == 1 ? "" : "s");
     return failures == 0 ? 0 : 1;

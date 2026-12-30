@@ -4,7 +4,7 @@
   ==============================================================================
 */
 #include "PresetsPage.h"
-#include "../DSP/WindInstruments.h"
+#include "../DSP/ReedInstruments.h"
 
 namespace pelimanni
 {
@@ -12,7 +12,7 @@ namespace pelimanni
 static juce::String inQuotes (const juce::String& name) { return juce::String::charToString (0x201c) + name + juce::String::charToString (0x201d); }
 
 using Plays = PresetManager::Plays;
-static constexpr const char* kPlaysNames[] = { "", "Gate", "Filter pattern", "Forgeruns" };
+static constexpr const char* kPlaysNames[] = { "", "Gate", "Filter pattern", "Tunebook" };
 
 /** The mark of a preset that plays by itself while a key is held: the bars of a gate, the steps of a filter that moves in
     time, or two joined notes for a phrase (as TapparSAW marks its sequences, arpeggios and phrases). 18 units wide. */
@@ -224,7 +224,7 @@ public:
         const auto small = letters (Size::small);
         if (text.isNotEmpty()) { print (g, text, 0.0f, 16.0f, small, Colours::print, Align::left, (float) getWidth()); return; }
         float x = 0.0f;
-        static const char* const meaning[] = { "", "Cut by the gate", "Its filter moves in time", "Plays a phrase (Forgeruns)" };
+        static const char* const meaning[] = { "", "Cut by the gate", "Its filter moves in time", "Plays a phrase (Tunebook)" };
         for (int i = 1; i < (int) Plays::count; ++i)
         {
             if ((marks >> i & 1u) == 0) continue;
@@ -333,8 +333,8 @@ PresetsPage::PresetsPage (PelimanniProcessor& p) : processor (p), presets (p.get
         return &c.getBox();
     };
     character = menu (940, 180, { "Any character" }, "Classic, morphing, unique or experimental, and characters of your own");
-    ways = menu (1132, 188, { "All ways to play", "Played only", "Gates only", "Filter patterns only", "Forgeruns only" },
-                 "Played: the notes sound as you hold them. The others play by themselves while you hold a key: a gate that cuts the sound, a filter that moves in time, or a phrase of Forgeruns");
+    ways = menu (1132, 188, { "All ways to play", "Played only", "Gates only", "Filter patterns only", "Tunebook only" },
+                 "Played: the notes sound as you hold them. The others play by themselves while you hold a key: a gate that cuts the sound, a filter that moves in time, or a phrase of Tunebook");
     search = &add<TextField> ({ 480, 129, 680, 28 }, "Search a name, a word from the description, a category", true);
     search->onTextChange = [this] { nearTo = -1; refilter(); };
     searchKeys = std::make_unique<SearchKeys> (*this);
@@ -580,16 +580,16 @@ void PresetsPage::hearNothing()
     processor.tryKeys ({});
 }
 
-bool PresetsPage::isSlow (const PresetManager::Preset& p)       { return p.category == "Pads" || p.category == "Textures" || p.category == "Pipe Organ"; }
-bool PresetsPage::isChordal (const PresetManager::Preset& p)    { return p.category != "Leads" && p.category != "Basses" && ! p.category.startsWith ("Solo"); }
+bool PresetsPage::isSlow (const PresetManager::Preset& p)       { return p.category == "Pads" || p.category == "Textures"; }
+bool PresetsPage::isChordal (const PresetManager::Preset& p)    { return p.category != "Leads" && p.category != "Basses" && p.category != "Harmonicas"; }
 
 /** C5 as FL Studio counts, or the C that lies well for the instrument. */
 int PresetsPage::keyFor (const PresetManager::Preset& p) const
 {
     if (p.category == "Basses") return 36;
-    const int who = juce::roundToInt (processor.getState().getRawParameterValue (ParamIDs::windWho)->load());
-    if (who < 0 || who >= dsp::kWindInstruments) return 60;
-    const auto& w = dsp::windInstruments()[who];
+    const int who = juce::roundToInt (processor.getState().getRawParameterValue (ParamIDs::reedWho)->load());
+    if (who < 0 || who >= dsp::kReedInstruments) return 60;
+    const auto& w = dsp::reedInstruments()[who];
     int key = 60;
     while (key > (w.low + 2 * w.high) / 3 && key > 24) key -= 12;
     while (key < w.low + 5 && key < 96) key += 12;

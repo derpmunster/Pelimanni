@@ -1,5 +1,5 @@
 # ==============================================================================
-#  Pelimanni - freeware brass, woodwinds and pipe organ, with a synth side
+#  Pelimanni - freeware accordions, bandoneon, bayan and harmonicas, with a synth side
 #  One codebase -> VST3 (Win + macOS Universal), Standalone (Windows),
 #  AU (macOS, for FL Studio Mac / Logic), headless test-bench.
 #

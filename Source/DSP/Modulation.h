@@ -29,14 +29,14 @@ enum class ModSource : int { none = 0, lfo1, lfo2, modEnv, velocity, pressure, t
                              filterEnv, ampEnv, breath, count };   // new entries only ever go at the end (presets store the index)
 enum class ModDest   : int { none = 0, cutoff, resonance, pitch, pan, volume, drift,
                              toneMorph, granularPosition, granularMix, ensembleMix,
-                             xyX, xyY, muteOpen, breath, count };
+                             synthLevel, reedLevel, hands, bellows, count };
 
 inline constexpr const char* kModSourceNames[] = { "None", "LFO 1", "LFO 2", "Mod Env", "Velocity", "Pressure",
                                                    "Slide (Timbre)", "Mod Wheel", "Key Track", "Random",
-                                                   "Filter Env", "Amp Env", "Player's Breath" };
+                                                   "Filter Env", "Amp Env", "Reeds' Loudness" };
 inline constexpr const char* kModDestNames[]   = { "None", "Cutoff", "Resonance", "Pitch", "Pan", "Volume", "Drift",
                                                    "Tone Morph", "Gran Position", "Granular Mix", "Ensemble Mix",
-                                                   "XY Ens-Gran", "XY Synth-Players", "Mute Open", "Breath" };
+                                                   "Synth Level", "Reeds Level", "Hands", "Bellows" };
 
 constexpr int kNumModSources = (int) ModSource::count;
 constexpr int kNumModDests   = (int) ModDest::count;
@@ -68,10 +68,10 @@ constexpr float modDestScale (ModDest d) noexcept
         case ModDest::granularPosition: return 1.0f;
         case ModDest::granularMix:      return 0.4f;
         case ModDest::ensembleMix:      return 1.0f;
-        case ModDest::xyX:              return 1.0f;
-        case ModDest::xyY:              return 1.0f;
-        case ModDest::muteOpen:         return 1.0f;
-        case ModDest::breath:           return 24.0f;  // dB
+        case ModDest::synthLevel:              return 1.0f;
+        case ModDest::reedLevel:              return 1.0f;
+        case ModDest::hands:         return 1.0f;
+        case ModDest::bellows:           return 24.0f;  // dB
         case ModDest::none:
         case ModDest::count:
         default:                        return 0.0f;

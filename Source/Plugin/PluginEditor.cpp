@@ -246,7 +246,7 @@ public:
             { "Uncial Antiqua", "Astigmatic" },                   { "Almendra", "Ana Sanfelippo" } });
 
         print (g, "More about it", kSecond, lower, title, Colours::print);
-        print (g, "Vaski is an old Finnish word for copper and brass.", kSecond, line (lower, 0), body, Colours::soft);
+        print (g, "A pelimanni is a Finnish folk musician who plays for dancers.", kSecond, line (lower, 0), body, Colours::soft);
     }
 
 private:
@@ -366,7 +366,7 @@ void PelimanniEditor::changeListenerCallback (juce::ChangeBroadcaster*)
 void PelimanniEditor::showLooks()
 {
     juce::PopupMenu menu;
-    static const char* const about[] = { "Scene: a brassworks at night", "Dark: plain and clear", "Light: plain and clear" };
+    static const char* const about[] = { "Scene: a dance pavilion on a summer night", "Dark: plain and clear", "Light: plain and clear" };
     for (int i = 0; i < 3; ++i) menu.addItem (about[i], true, (int) Looks::now() == i, [i] { juce::SharedResourcePointer<Looks>()->set ((Look) i); });
     menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (lookButton));
 }
@@ -382,7 +382,7 @@ void PelimanniEditor::buildHeader()
     keyboardLamp->setTooltip ("Shows a keyboard under the pages, to play with the mouse: the lower on a key, the harder. Keys that sound are gold");
     keyboardLamp->onClick = [this] { showKeyboard (keyboardLamp->getToggleState()); };
     lookButton = &header->add<LookButton> ({ 384, pcKeyboard ? 12 : 22, 76, 28 });
-    lookButton->setTooltip ("How the window looks: the brassworks, or plain and clear, dark or light. It goes for every window and is no part of a preset");
+    lookButton->setTooltip ("How the window looks: the pavilion, or plain and clear, dark or light. It goes for every window and is no part of a preset");
     lookButton->onClick = [this] { showLooks(); };
     if (pcKeyboard) controllers = &header->add<Controllers> ({ 274, 40, 190, 24 }, processor);
 
@@ -403,7 +403,7 @@ void PelimanniEditor::buildHeader()
     const std::pair<const char*, const char*> words[] = {
         { "Synth",    "The sound: instrument, tone, envelopes and what moves them" },
         { "FX",       "Distortion, phaser, chorus, delay, reverb, equalizer and compressor, in any order" },
-        { "Forgeruns", "Phrases in the key you hold, in time with the song" },
+        { "Tunebook", "Phrases in the key you hold, in time with the song" },
         { "Browser",  "Every preset: find one, hear it, load it, and save your own" } };
     int x = 1160;
     for (const int i : { (int) presets, (int) synth, (int) fx, (int) bowshots })          // (the Browser stands first, where the work begins)

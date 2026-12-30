@@ -8,7 +8,7 @@
     LadderFilter.h: one control block of a state variable filter (Zavalishin,
     "The Art of VA Filter Design", ch. 4).
 
-    OvertoneFilter is what a note of the players or of the organ goes through.
+    OvertoneFilter is what a note of the reeds goes through.
     They are drawn overtone by overtone (WindDrawn.h, PipeOrgan.h), so it is no
     filter that sound runs through, but a figure for each overtone: how much of
     it such a filter lets by. It remembers nothing and cannot ring or click, and
@@ -175,7 +175,7 @@ private:
     static constexpr float kTakes = 0.012f;        // seconds
     static constexpr float kLeast = 40.0f;         // Hz, the left end of Cutoff
     static constexpr float kTop = 4000.0f;         // Hz, where it closes from
-    static constexpr float kDeep = 150.0f;         // Hz: low brass has next to nothing below its second overtone
+    static constexpr float kDeep = 150.0f;         // Hz: low reeds have next to nothing below its second overtone
     static constexpr float kBrighter = 12.0f;      // dB that high overtones get with Cutoff at the right end
 
     /** One filter, as the square of what it does to a frequency. */

@@ -152,7 +152,7 @@ juce::StringArray PresetManager::valuesOf (int which) const
 {
     // The factory's own come first and in its order, then whatever packs and your presets add.
     static const juce::StringArray known[] = {
-        { "Solo Brass", "Solo Woodwinds", "Sections", "Pipe Organ", "Hybrids", "Pads", "Leads", "Keys & Plucks", "Basses", "Textures", "Rhythmic", "Forgeruns" },
+        { "Accordions", "Bandoneon", "Bayan", "Harmonicas", "Electronic Accordions", "Synth Blends" },
         { "Orchestral", "Jazz", "Church", "Trance", "House", "Ambient", "Cinematic", "Pop", "Hip-hop", "Drum & Bass", "Indie" },
         { "Acoustic", "Classic", "Morphing", "Unique", "Experimental" },
         { "Factory" } };

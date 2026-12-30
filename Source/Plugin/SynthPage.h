@@ -21,34 +21,6 @@ namespace pelimanni
 class EnvelopeEditor;
 class InstrumentPanel;
 
-class Hearth;
-
-/** The pad: ensemble or grains from left to right, synth or players from bottom to top. */
-class XYPad : public juce::Component, public juce::SettableTooltipClient
-{
-public:
-    explicit XYPad (APVTS& state);
-    ~XYPad() override;
-    /** What modulation adds to both ways at this moment: the gold point stands where the sound is. */
-    void tick (float addedX, float addedY);
-    void paint (juce::Graphics&) override;
-    void mouseEnter (const juce::MouseEvent&) override  { repaint(); }
-    void mouseExit (const juce::MouseEvent&) override   { repaint(); }
-    void mouseDown (const juce::MouseEvent&) override;
-    void mouseDrag (const juce::MouseEvent&) override;
-    void mouseUp (const juce::MouseEvent&) override;
-    void mouseDoubleClick (const juce::MouseEvent&) override;
-
-private:
-    void setFromMouse (juce::Point<float>);
-    juce::Rectangle<float> field() const        { return getLocalBounds().toFloat().withTrimmedTop (48.0f).withTrimmedBottom (24.0f); }
-
-    juce::RangedAudioParameter &px, &py, &windOn;
-    float lastSum = -1.0f, addX = 0.0f, addY = 0.0f;
-    bool held = false;
-    std::unique_ptr<Hearth> hearth;              // the fire of the Scene
-};
-
 /** The sixteen steps of the trance gate: drag a bar to set how loud a step is, or draw across them. */
 class GateGrid : public juce::Component, public juce::SettableTooltipClient
 {
@@ -83,14 +55,13 @@ public:
 
 private:
     void timerCallback() override;
-    void showModulation();                       // the gold arcs, the point on the pad
+    void showModulation();                       // the gold arcs
     void applyGatePattern (int index);           // index == kNumGatePatterns: a random one
 
     PelimanniProcessor& processor;
     APVTS& state;
     InstrumentPanel* instrument = nullptr;
     EnvelopeEditor* envelopes = nullptr;
-    XYPad* pad = nullptr;
     GateGrid* gateGrid = nullptr;
     PhrasePicker* phrase = nullptr;
     Knob *cutoff = nullptr, *resonance = nullptr, *volume = nullptr, *drift = nullptr, *toneMorph = nullptr, *granular = nullptr, *ensemble = nullptr;

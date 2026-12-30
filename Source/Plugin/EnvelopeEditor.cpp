@@ -32,8 +32,8 @@ public:
     {
         setTitle ("Envelope");
         setTooltip ("Drag a point to set a time or the sustain level, drag a line up or down to change its curve. Double-click sets it back");
-        toneA = state.getParameter (ParamIDs::windWho);
-        toneB = state.getParameter (ParamIDs::windOther);
+        toneA = state.getParameter (ParamIDs::reedWho);
+        toneB = state.getParameter (ParamIDs::reedOther);
         morph  = state.getParameter (ParamIDs::toneMorph);
         amount = state.getParameter (ParamIDs::toneEnvAmt);
     }
@@ -379,9 +379,9 @@ EnvelopeEditor::EnvelopeEditor (PelimanniProcessor& p) : state (p.getState())
     const std::pair<const char*, const char*> words[] = {
         { "Volume",     "How a note fades in, settles and dies away" },
         { "Filter",     "How the brightness of a note moves. Amount says how far" },
-        { "Tone",      "How the tone of the players moves from their instrument towards the second one over a note" },
+        { "Tone",      "How the tone of the reeds moves from their instrument towards the second one over a note" },
         { "Modulation", "An envelope for anything: it is the source Mod envelope in the Modulation table" },
-        { "Hits",       "One key as a hit: a chord on it, an end by itself, the hall behind it, and the rest of the orchestra" } };
+        { "Hits",       "One key as a hit: a chord on it, an end by itself, and the hall behind it" } };
     for (int i = 0; i < 5; ++i)
     {
         auto& b = add<WordButton> ({ 840, 280 + 31 * i, 112, 28 }, words[i].first, WordButton::Kind::page);
@@ -426,27 +426,6 @@ EnvelopeEditor::EnvelopeEditor (PelimanniProcessor& p) : state (p.getState())
     strikes.choice (state, 984, 288, 240, ParamIDs::hitChord, "One key strikes", "The notes that sound with every key. The bend of the key moves all of them");
     strikes.lamp (state, 984, 344, ParamIDs::hitOneShot, "One shot", "On: the key only strikes. The sound ends by itself, after Attack and Decay of the volume. Off: it lasts as long as the key");
     strikes.fine (state, { 984, 378, 240, FineSetting::rowHeight }, ParamIDs::hitTail, "Tail", "A hall of its own behind the hit: how much of it there is, and how long it rings", FineSetting::Style::row);
-    strikes.fine (state, { 984, 448, 240, FineSetting::rowHeight }, ParamIDs::orcLead, "Lead", "Cymbals and timpani roll for so long, and then everybody strikes. Press the key that much earlier", FineSetting::Style::row);
-    strikes.lamp (state, 984, 418, ParamIDs::orcOnBeat, "Hit on the beat", "On: Lead becomes one, two, four or eight beats of the song, whichever is nearest. Press the key on a beat, and the hit lands on one");
-
-    orchestra = &extras[hits]->add<Page> (kWindow);
-    orchestra->word (1280, 304, "The orchestra behind the players", Align::left, letters (Size::body, Weight::semibold), Colours::print);
-    const std::tuple<const char*, const char*, const char*> desks[] = {
-        { ParamIDs::orcWoods,   "Woodwinds", "Flutes to bassoons, an octave over the players" },
-        { ParamIDs::orcStrings, "Strings",   "The whole section, one short bow with everybody" },
-        { ParamIDs::orcTimpani, "Timpani",   "Kettledrums on the note of the key" },
-        { ParamIDs::orcDrum,    "Bass drum", "The large concert drum. It has no pitch" },
-        { ParamIDs::orcCymbals, "Cymbals",   "A pair struck together, and one that rings on behind it" },
-        { ParamIDs::orcLength,  "Length",    "How long strings, drums and cymbals ring" },
-        { ParamIDs::orcWeight,  "Weight",    "Basses an octave under the chord, deeper drums, and rounder low brass" },
-        { ParamIDs::orcTop,     "Top",       "Violins one and two octaves over the chord, and the woodwinds up there with them" },
-        { ParamIDs::orcLeft,    "Strings left", "At nothing the strings sit as in the hall, low ones to the right. Turned up, all of them move to the left" },
-        { ParamIDs::orcPlayers, "Players",   "How loud the players in front are beside the rest of the orchestra" },
-        { ParamIDs::orcTremble, "Tremolo",   "The strings tremble while the hit is on its way. Needs a Lead" },
-        { ParamIDs::orcHeld,    "Held strings", "Violins and violas that keep their bows on the strings after the blow, with vibrato. Without them the winds are left alone in a long chord" },
-        { ParamIDs::orcHigh,    "High brass", "Trumpets and horns up to an octave over the chord, where the violins and flutes are. They come in with the hit" } };
-    for (int i = 0; i < 13; ++i)                                                          // (the last one stands beside the heading)
-        orchestra->fine (state, i == 12 ? juce::Rectangle<int> (1560, 292, 240, FineSetting::rowHeight) : juce::Rectangle<int> (1280 + 280 * (i / 6), 318 + 26 * (i % 6), 240, FineSetting::rowHeight), std::get<0> (desks[i]), std::get<1> (desks[i]), std::get<2> (desks[i]), FineSetting::Style::row);
 
     tabs[volume]->setToggleState (true, juce::dontSendNotification);
     showTab (volume);
@@ -477,7 +456,6 @@ void EnvelopeEditor::showTab (int t)
 void EnvelopeEditor::tick()
 {
     if (tab == tone && shownEnvelope() != lastShown) showTab (tone);   // the tone follows another envelope now
-    if (tab == hits) orchestra->setDimmed (state.getRawParameterValue (ParamIDs::windOn)->load() < 0.5f);
     graph->tick();
 }
 

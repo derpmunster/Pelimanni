@@ -47,7 +47,6 @@ private:
     std::array<WordButton*, 5> tabs {};
     std::array<Page*, 3> tables {};              // attack, decay, sustain, release and the bends of each envelope
     std::array<Page*, 5> extras {};              // what a tab has besides
-    Page* orchestra = nullptr;                   // on the tab Hits: who strikes behind the players
     Graph* graph = nullptr;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (EnvelopeEditor)

@@ -33,19 +33,13 @@ Third-party components
     plugin is built with Image-Line's FL Studio plugin SDK headers, which are
     fetched at build time and are not part of the Pelimanni source.
   * No recording is in Pelimanni. Figures of its sound (levels of overtones,
-    times, noise) were measured from recorded players and organs, with thanks:
-    ChoraleBricks (CC BY 4.0, https://zenodo.org/records/20849469), the URMP
-    dataset of the University of Rochester, the Musical Instrument Samples of
-    the University of Iowa, and the organ recordings at
-    https://zenodo.org/records/22707773, /19497225 and /22151507.
+    times, noise) were measured from recorded players, with thanks:
+    TinySOL (CC BY 4.0, https://zenodo.org/records/3685367) and players who
+    share their recordings on freesound.org.
   * The FX suite (Source/DSP/FxSuite.h), the Bowshots phrase builder and
     player (Source/DSP/Bowshots.h, Source/DSP/BowshotsMidi.h) and parts of the
     FL Studio wrapper (Source/FL/Pelimanni_FL.cpp, Tests/FLHostTest.cpp)
     contain code from TapparSAW, used under the MIT license below.
-  * The cymbals and drums of the orchestra (Source/DSP/Bronze.h, Orchestra.h)
-    contain code and figures from NiilBongo, and its strings
-    (Source/DSP/AcousticStrokes.h) are those of Jousimies: both by the same
-    author as Pelimanni and TapparSAW.
   * The Windows installer is made with Inno Setup (https://jrsoftware.org),
     Copyright (C) 1997-2026 Jordan Russell, portions Copyright (C) 2000-2026
     Martijn Laan. Its setup program is part of the installer, not of

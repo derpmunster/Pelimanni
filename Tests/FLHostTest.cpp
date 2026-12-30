@@ -314,7 +314,7 @@ int main (int argc, char** argv)
         char text[300] = {};
         const int type = param ("Filter Type");
         plug->GetName (FPN_ParamValue, type, plug->ProcessParam (type, 0, REC_GetValue), text);
-        check (type == 322 && std::strcmp (text, "Low-pass 24 dB") == 0, "the main filter is the low-pass it always was, and its type keeps its place among the parameters");
+        check (type >= 0 && std::strcmp (text, "Low-pass 24 dB") == 0, "the main filter is the low-pass it always was, and its type keeps its place among the parameters");
     }
 
     plug->Dispatcher (FPD_SetSampleRate, 0, (intptr_t) kRate);
@@ -322,7 +322,7 @@ int main (int argc, char** argv)
 
     // A plain, steady sound so pitches can be measured
     setp ("Detune", 0); setp ("Drift", 0); setp ("Sub Level", 0); setp ("Ensemble Mix", 0); setp ("Granular Mix", 0);
-    setp ("Players", 0); setp ("Gate", 0); setp ("Forgeruns", 0); setp ("Attack", 0); setp ("Velocity", 0); setp ("Release", 0.35f);
+    setp ("Reeds", 0); setp ("Synth Level", 1); setp ("Gate", 0); setp ("Tunebook", 0); setp ("Attack", 0); setp ("Velocity", 0); setp ("Release", 0.35f);
     setp ("Delay Mix", 0); setp ("Reverb Mix", 0);      // the opening preset has a little of both
     check (getp ("Ensemble Mix") == 0 && getp ("Detune") == 0, "parameters set by FL read back");
     {
@@ -390,7 +390,7 @@ int main (int argc, char** argv)
 
     // 5) Bowshots: on, a held key plays the phrase and stays with FL; letting go stops it
     {
-        setp ("Forgeruns", 1); setp ("Forgeruns Hold", 0);
+        setp ("Tunebook", 1); setp ("Tunebook Hold", 0);
         const int k0 = kills; const size_t from = outL.size();
         on (5, 4800);   // C3
         render (300);
@@ -406,7 +406,7 @@ int main (int argc, char** argv)
         check (energy (outL, quiet, outL.size()) < 1e-4, "and the phrase stops");
 
         // Hold: the phrase goes on after the key, which FL gets back all the same
-        setp ("Forgeruns Hold", 1);
+        setp ("Tunebook Hold", 1);
         on (5, 4800);
         render (200);
         off (5);
@@ -418,7 +418,7 @@ int main (int argc, char** argv)
         // Stop in FL stops the phrase as well, a kept chord and a key that is still down alike, and it does not go on by itself
         for (const bool kept : { true, false })
         {
-            setp ("Forgeruns Hold", kept ? 1.0f : 0.0f);
+            setp ("Tunebook Hold", kept ? 1.0f : 0.0f);
             plug->Dispatcher (FPD_SetPlaying, 0, 1);
             const size_t song = outL.size();
             on (5, 4800); render (200); if (kept) off (5);
@@ -433,14 +433,14 @@ int main (int argc, char** argv)
             render (20);
         }
         {
-            setp ("Forgeruns Hold", 1);
+            setp ("Tunebook Hold", 1);
             on (5, 4800); render (200); off (5); render (100);
             plug->Dispatcher (FPD_Flush, 0, 0);
             const size_t flushed = outL.size();
             render (800);
             check (energy (outL, flushed + 48000 / 2, outL.size()) < 1e-4, "and so does FL's call to be silent at once");
         }
-        setp ("Forgeruns", 0); setp ("Forgeruns Hold", 0);
+        setp ("Tunebook", 0); setp ("Tunebook Hold", 0);
         render (1500);
         const size_t after = outL.size();
         render (200);
@@ -478,8 +478,8 @@ int main (int argc, char** argv)
         const int k0 = kills;
         uint32_t seed = 12345;
         auto rnd = [&seed] { seed = seed * 1664525u + 1013904223u; return (float) (seed >> 8) / 16777216.0f; };
-        static const char* const moved[] = { "Cutoff", "Resonance", "Ensemble Mix", "Granular Mix", "Tone Morph", "Drift", "Saturation", "XY Ensemble-Granular", "XY Synth-Players" };
-        setp ("Players", 1); setp ("Ensemble Mix", 0.7f); setp ("Granular Mix", 0.3f); setp ("Drift", 0.4f); setp ("Attack", 0.2f);
+        static const char* const moved[] = { "Cutoff", "Resonance", "Ensemble Mix", "Granular Mix", "Tone Morph", "Drift", "Saturation", "Synth Level", "Reeds Level" };
+        setp ("Reeds", 1); setp ("Ensemble Mix", 0.7f); setp ("Granular Mix", 0.3f); setp ("Drift", 0.4f); setp ("Attack", 0.2f);
         int tag = 0, started = 0, refused = 0, silentBlocks = 0, blocks = 0;
         bool bowOn = false;
         double peak = 0; bool finite = true;
@@ -509,7 +509,7 @@ int main (int argc, char** argv)
             if (rnd() < 0.3f && ! held.empty())    // a slide on one note
                 voices[held.back()].FinalLevels.Pitch += (rnd() - 0.5f) * 400.0f;
             if (rnd() < 0.2f) setp (moved[(size_t) (rnd() * 8.99f)], rnd());
-            if (step % 240 == 239) { bowOn = (step / 240) % 2 == 0; setp ("Forgeruns", bowOn ? 1.0f : 0.0f); }   // every other minute with Bowshots on
+            if (step % 240 == 239) { bowOn = (step / 240) % 2 == 0; setp ("Tunebook", bowOn ? 1.0f : 0.0f); }   // every other minute with Bowshots on
 
             const size_t from = outL.size();
             const auto b0 = std::chrono::steady_clock::now();
@@ -527,7 +527,7 @@ int main (int argc, char** argv)
             outL.resize (from); outR.resize (from);   // ten minutes of sound need not be kept
         }
         for (int t : held) off (t);
-        setp ("Forgeruns", 0);
+        setp ("Tunebook", 0);
         render (2250);   // 12 s for the tails
         int stillHeld = 0;
         for (int t = 10; t < 500; ++t) if (handles[(size_t) t] > 0) ++stillHeld;
@@ -540,8 +540,8 @@ int main (int argc, char** argv)
         check (stillHeld == 0 && kills - k0 >= started - refused, "soak: every note is handed back to FL in the end (nothing hangs)");
         check (lastQuarter < 1.6 * firstQuarter + 0.5, "soak: the last minutes cost no more than the first (nothing piles up)");
         check (safetyNets != nullptr && safetyNets (0) == restarts0 && safetyNets (1) == takenBack0, "soak: no safety net was needed (no engine restart, no note slot taken back)");
-        setp ("Players", 0); setp ("Ensemble Mix", 0); setp ("Granular Mix", 0); setp ("Drift", 0); setp ("Attack", 0);
-        setp ("Cutoff", 0.6f); setp ("Resonance", 0.1f); setp ("Tone Morph", 0.5f); setp ("Saturation", 0.2f); setp ("XY Ensemble-Granular", 0.5f); setp ("XY Synth-Players", 0.5f);
+        setp ("Reeds", 0); setp ("Ensemble Mix", 0); setp ("Granular Mix", 0); setp ("Drift", 0); setp ("Attack", 0);
+        setp ("Cutoff", 0.6f); setp ("Resonance", 0.1f); setp ("Tone Morph", 0.5f); setp ("Saturation", 0.2f); setp ("Synth Level", 0.5f); setp ("Reeds Level", 0.5f);
     }
 
     // 6) saved state

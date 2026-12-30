@@ -55,59 +55,56 @@ namespace ParamIDs
     inline constexpr auto granPitch    = "granPitch";
     inline constexpr auto granDensity  = "granDensity";
     inline constexpr auto granSpread   = "granSpread";
-    // The players: who plays, and the second instrument their tone can go over to
-    inline constexpr auto windOn       = "windOn";
-    inline constexpr auto windWho      = "windWho";
-    inline constexpr auto windOther    = "windOther";
-    inline constexpr auto toneMorph    = "toneMorph";
-    inline constexpr auto toneLfoRate  = "toneLfoRate";
-    inline constexpr auto toneLfoDepth = "toneLfoDepth";
-    inline constexpr auto toneEnvSrc   = "toneEnvSrc";
-    inline constexpr auto toneEnvAmt   = "toneEnvAmt";
-    // How they play. "windLane1" .. "windLane16": what a note does by its color (or MIDI channel)
-    inline juce::String windLane (int i) { return "windLane" + juce::String (i + 1); }
-    inline constexpr auto windFrill    = "windFrill";
-    inline constexpr auto windFrills   = "windFrills";
-    inline constexpr auto windMute     = "windMute";
-    inline constexpr auto windMuteOpen = "windMuteOpen";
-    inline constexpr auto windVibrato  = "windVibrato";
-    inline constexpr auto windVibDelay = "windVibDelay";
-    inline constexpr auto windDynamics = "windDynamics";
-    inline constexpr auto windBright   = "windBright";
-    inline constexpr auto windAir      = "windAir";
-    inline constexpr auto windSlur     = "windSlur";
-    inline constexpr auto windOverlap  = "windOverlap";
-    inline constexpr auto windLungs    = "windLungs";
-    inline constexpr auto windHuman    = "windHuman";
-    inline constexpr auto windTuning   = "windTuning";
-    inline constexpr auto windPlayers  = "windPlayers";
-    inline constexpr auto windStage    = "windStage";
-    inline constexpr auto windEnds     = "windEnds";
-    inline constexpr auto windEnsemble = "windEnsemble";
-    inline constexpr auto windEndsThin = "windEndsThin";
-    inline constexpr auto windChamber  = "windChamber";
-    // Players and synth as one (Hybrid.h)
-    inline constexpr auto hybBreath    = "hybBreath";
-    inline constexpr auto hybHorn      = "hybHorn";
-    inline constexpr auto hybBell      = "hybBell";
-    inline constexpr auto hybBrass     = "hybBrass";
-    inline constexpr auto hybStart     = "hybStart";
-    inline constexpr auto hybStartTime = "hybStartTime";
-    inline constexpr auto granFrom     = "granFrom";
-    // Pipe organ (stop n: "orgStop1" ...)
-    inline juce::String orgStop (int i) { return "orgStop" + juce::String (i + 1); }
-    inline constexpr auto orgSplit     = "orgSplit";
-    inline constexpr auto orgSwell     = "orgSwell";
-    inline constexpr auto orgTremulant = "orgTremulant";
-    inline constexpr auto orgTremRate  = "orgTremRate";
-    inline constexpr auto orgWind      = "orgWind";
-    inline constexpr auto orgChiff     = "orgChiff";
-    inline constexpr auto orgMistuned  = "orgMistuned";
-    inline constexpr auto orgAir       = "orgAir";
-    inline constexpr auto orgSpeech    = "orgSpeech";
-    // XY pad
-    inline constexpr auto xyX          = "xyX";
-    inline constexpr auto xyY          = "xyY";
+    // The reeds: which instrument, its registers, and the second one its tone can go over to
+    inline constexpr auto reedOn           = "reedOn";
+    inline constexpr auto reedWho          = "reedWho";
+    inline constexpr auto reedRegister     = "reedRegister";
+    inline constexpr auto reedLeft         = "reedLeft";
+    inline constexpr auto reedLeftRegister = "reedLeftRegister";
+    inline constexpr auto reedSplit        = "reedSplit";
+    inline constexpr auto reedOther        = "reedOther";
+    inline constexpr auto toneMorph        = "toneMorph";
+    inline constexpr auto toneLfoRate      = "toneLfoRate";
+    inline constexpr auto toneLfoDepth     = "toneLfoDepth";
+    inline constexpr auto toneEnvSrc       = "toneEnvSrc";
+    inline constexpr auto toneEnvAmt       = "toneEnvAmt";
+    // How they are played. "reedLane1" .. "reedLane16": what a note does by its color (or MIDI channel)
+    inline juce::String reedLane (int i) { return "reedLane" + juce::String (i + 1); }
+    inline constexpr auto reedFrill        = "reedFrill";
+    inline constexpr auto reedFrills       = "reedFrills";
+    inline constexpr auto reedBellows      = "reedBellows";
+    inline constexpr auto reedBite         = "reedBite";
+    inline constexpr auto reedMusette      = "reedMusette";
+    inline constexpr auto reedAir          = "reedAir";
+    inline constexpr auto reedClicks       = "reedClicks";
+    inline constexpr auto reedDynamics     = "reedDynamics";
+    inline constexpr auto reedBright       = "reedBright";
+    inline constexpr auto reedVibrato      = "reedVibrato";
+    inline constexpr auto reedVibDelay     = "reedVibDelay";
+    inline constexpr auto reedVibRate      = "reedVibRate";
+    inline constexpr auto reedHands        = "reedHands";
+    inline constexpr auto reedAmp          = "reedAmp";
+    inline constexpr auto reedTuning       = "reedTuning";
+    inline constexpr auto reedHuman        = "reedHuman";
+    inline constexpr auto reedEnds         = "reedEnds";
+    inline constexpr auto reedEndsThin     = "reedEndsThin";
+    inline constexpr auto reedRoom         = "reedRoom";
+    inline constexpr auto reedChamber      = "reedChamber";
+    inline constexpr auto reedBends        = "reedBends";
+    inline constexpr auto reedWay          = "reedWay";
+    inline constexpr auto reedShake        = "reedShake";
+    inline constexpr auto reedOverlap      = "reedOverlap";
+    inline constexpr auto reedEnsemble     = "reedEnsemble";
+    // Reeds and synth as one (Hybrid.h)
+    inline constexpr auto reedLevel        = "reedLevel";
+    inline constexpr auto synthLevel       = "synthLevel";
+    inline constexpr auto hybBreath        = "hybBreath";
+    inline constexpr auto hybBody          = "hybBody";
+    inline constexpr auto hybWhose         = "hybWhose";
+    inline constexpr auto hybEdge          = "hybEdge";
+    inline constexpr auto hybStart         = "hybStart";
+    inline constexpr auto hybStartTime     = "hybStartTime";
+    inline constexpr auto granFrom         = "granFrom";
     // Modulation (LFO n: "lfo1Shape" ..., matrix slot n: "mod1Src", "mod1Dst", "mod1Amt")
     inline constexpr auto modEnvA      = "modEnvA";
     inline constexpr auto modEnvD      = "modEnvD";
@@ -177,22 +174,6 @@ namespace ParamIDs
     inline constexpr auto hitChord     = "hitChord";
     inline constexpr auto hitOneShot   = "hitOneShot";
     inline constexpr auto hitTail      = "hitTail";
-    // Who strikes behind the brass (Orchestra.h)
-    inline constexpr auto orcWoods     = "orcWoods";
-    inline constexpr auto orcStrings   = "orcStrings";
-    inline constexpr auto orcTimpani   = "orcTimpani";
-    inline constexpr auto orcDrum      = "orcDrum";
-    inline constexpr auto orcCymbals   = "orcCymbals";
-    inline constexpr auto orcLength    = "orcLength";
-    inline constexpr auto orcLead      = "orcLead";
-    inline constexpr auto orcWeight    = "orcWeight";
-    inline constexpr auto orcTop       = "orcTop";
-    inline constexpr auto orcLeft      = "orcLeft";
-    inline constexpr auto orcPlayers   = "orcPlayers";
-    inline constexpr auto orcTremble   = "orcTremble";
-    inline constexpr auto orcOnBeat    = "orcOnBeat";
-    inline constexpr auto orcHeld      = "orcHeld";
-    inline constexpr auto orcHigh      = "orcHigh";
 }
 
 juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
@@ -225,16 +206,10 @@ private:
                        *timbreCutoff, *vibratoRate, *spread, *saturation, *outputGain;
 
     std::atomic<float> *granMix, *grainSize, *granPitch, *granDensity, *granSpread,
-                       *windOn, *windWho, *windOther, *toneMorph, *toneLfoRate, *toneLfoDepth, *toneEnvSrc, *toneEnvAmt,
-                       *windFrill, *windFrills, *windMute, *windMuteOpen, *windVibrato, *windVibDelay, *windDynamics, *windBright, *windAir,
-                       *windSlur, *windOverlap, *windLungs, *windHuman, *windTuning, *windPlayers, *windStage, *windEnds, *windEndsThin, *windChamber, *windEnsemble,
-                       *hybBreath, *hybHorn, *hybBell, *hybBrass, *hybStart, *hybStartTime, *granFrom,
-                       *orgSplit, *orgSwell, *orgTremulant, *orgTremRate, *orgWind, *orgChiff, *orgMistuned, *orgAir, *orgSpeech,
-                       *xyX, *xyY, *modEnvA, *modEnvD, *modEnvS, *modEnvR,
-                       *synSection, *synBreath, *synVibrato, *filterType, *hitChord, *hitOneShot, *hitTail,
-                       *orcWoods, *orcStrings, *orcTimpani, *orcDrum, *orcCymbals, *orcLength, *orcLead, *orcWeight, *orcTop, *orcLeft, *orcPlayers, *orcTremble, *orcOnBeat, *orcHeld, *orcHigh;
-    std::array<std::atomic<float>*, 16> windLane {};
-    std::array<std::atomic<float>*, dsp::kOrganStops> orgStop {};
+                       *reedOn, *reedWho, *reedRegister, *reedLeft, *reedLeftRegister, *reedSplit, *reedOther, *toneMorph, *toneLfoRate, *toneLfoDepth, *toneEnvSrc, *toneEnvAmt, *reedFrill, *reedFrills, *reedBellows, *reedBite, *reedMusette, *reedAir, *reedClicks, *reedDynamics, *reedBright, *reedVibrato, *reedVibDelay, *reedVibRate, *reedHands, *reedAmp, *reedTuning, *reedHuman, *reedEnds, *reedEndsThin, *reedRoom, *reedChamber, *reedBends, *reedWay, *reedShake, *reedOverlap, *reedEnsemble, *reedLevel, *synthLevel, *hybBreath, *hybBody, *hybWhose, *hybEdge, *hybStart, *hybStartTime, *granFrom,
+                       *modEnvA, *modEnvD, *modEnvS, *modEnvR,
+                       *synSection, *synBreath, *synVibrato, *filterType, *hitChord, *hitOneShot, *hitTail;
+    std::array<std::atomic<float>*, 16> reedLane {};
     std::array<std::array<std::atomic<float>*, 3>, 3> envCurve {};
     std::array<std::atomic<float>*, 2> lfoShape {}, lfoRate {}, lfoSync {}, lfoDiv {};
     std::array<std::atomic<float>*, dsp::kNumModSlots> modSrc {}, modDst {}, modAmt {};

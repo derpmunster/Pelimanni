@@ -184,7 +184,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     addFloat (granDensity, "Granular Density", Range (2.0f, 8.0f),   6.0f,  withLabel ("x", 1));
     addFloat (granSpread,  "Granular Drift",   Range (0.1f, 1.5f),   0.6f,  seconds());
 
-    // ---- The players ----------------------------------------------------------------
+    // ---- The reeds ------------------------------------------------------------------
     {
         const auto listed = [] (int count, int slots, const char* (*name) (int))
         {
@@ -192,74 +192,67 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
             for (int i = 0; i < slots; ++i) names.add (i < count ? name (i) : "-");
             return names;
         };
-        // (both lists have room: new names take a place that is free, and nothing in a host's automation moves)
-        const auto who = listed (dsp::kWindChoices, dsp::kWindChoices, [] (int i) { return dsp::windChoiceName (i); });
-        juce::StringArray other { "None" };
-        for (int i = 0; i < dsp::kWindFirstGroup - 1; ++i)
-            other.add (i < dsp::kWindInstruments ? dsp::windInstruments()[i].name
-                       : i >= dsp::kMachineFirst && i < dsp::kMachineFirst + dsp::kMachineTones ? dsp::kMachineToneList[i - dsp::kMachineFirst].name : "-");
-        p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { windOn, 1 },    "Players", false));
-        p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { windWho, 1 },   "Instrument", who, 0));
-        p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { windOther, 1 }, "Second Instrument", other, 0));
+        const auto choice = [&p] (const juce::String& id, const juce::String& name, const juce::StringArray& names, int def) { p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { id, 1 }, name, names, def)); };
+        const auto toggle = [&p] (const juce::String& id, const juce::String& name, bool def) { p.push_back (std::make_unique<juce::AudioParameterBool> (juce::ParameterID { id, 1 }, name, def)); };
+        const dsp::ReedParams reed; const dsp::HybridParams hybrid;
+        // (the lists have room: new names take a place that is free, and nothing in a host's automation moves)
+        const auto who = listed (dsp::kReedInstruments, dsp::kReedChoices, [] (int i) { return dsp::reedChoiceName (i); });
+        juce::StringArray other { "None" }, whose { "As Played" };
+        for (int i = 0; i < dsp::kReedChoices - 1; ++i) { other.add (dsp::reedChoiceName (i)); whose.add (dsp::reedChoiceName (i)); }
+        toggle (reedOn, "Reeds", false);
+        choice (reedWho, "Instrument", who, 0);
+        const auto place = juce::AudioParameterIntAttributes().withStringFromValueFunction ([] (int v, int) { return juce::String (v); });
+        p.push_back (std::make_unique<juce::AudioParameterInt> (juce::ParameterID { reedRegister, 1 }, "Register", 1, dsp::kReedRegisterSlots, reed.reg + 1, place));
+        choice (reedLeft, "Left Hand", listed ((int) dsp::LeftHand::count, 8, [] (int i) { return dsp::kLeftHandNames[i]; }), 0);
+        p.push_back (std::make_unique<juce::AudioParameterInt> (juce::ParameterID { reedLeftRegister, 1 }, "Left Register", 1, dsp::kReedRegisterSlots, 1, place));
+        p.push_back (std::make_unique<juce::AudioParameterInt> (juce::ParameterID { reedSplit, 1 }, "Left Hand Below", 24, 96, reed.split,
+                         juce::AudioParameterIntAttributes().withStringFromValueFunction ([] (int v, int) { return juce::MidiMessage::getMidiNoteName (v, true, true, 4); })));
+        choice (reedOther, "Second Instrument", other, 0);
         addFloat (toneMorph,    "Tone Morph",     Range (0.0f, 1.0f),  0.0f, percent());
         addFloat (toneLfoRate,  "Tone LFO Rate",  Range (0.05f, 0.2f), 0.1f, withLabel ("Hz", 3));
         addFloat (toneLfoDepth, "Tone LFO Depth", Range (0.0f, 1.0f),  0.0f, percent());
-        p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { toneEnvSrc, 1 }, "Tone Envelope",
-                                                                   juce::StringArray { "Off", "Filter Env", "Volume Env", "Mod Env" }, 0));
+        choice (toneEnvSrc, "Tone Envelope", juce::StringArray { "Off", "Filter Env", "Volume Env", "Mod Env" }, 0);
         addFloat (toneEnvAmt,   "Tone Envelope Amount", Range (-1.0f, 1.0f), 0.5f, percent());
 
-        const auto lanes = listed ((int) dsp::WindLane::count, dsp::kWindLaneSlots, [] (int i) { return dsp::kWindLaneNames[i]; });
-        for (int i = 0; i < 16; ++i)
-            p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { windLane (i), 1 }, "Color " + juce::String (i + 1), lanes, dsp::kWindLaneOfColor[i]));
-        p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { windFrill, 1 }, "Ornament",
-                                                                   listed ((int) dsp::WindFrill::count, 24, [] (int i) { return dsp::kWindFrillNames[i]; }), 0));
-        addFloat (windFrills,   "Ornament Amount", Range (0.0f, 1.0f), 0.5f, percent());
-        p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { windMute, 1 }, "Mute",
-                                                                   listed ((int) dsp::WindMute::count, 16, [] (int i) { return dsp::kWindMuteNames[i]; }), 0));
-        addFloat (windMuteOpen, "Mute Open",       Range (0.0f, 1.0f), 0.0f, percent());
-        addFloat (windVibrato,  "Players Vibrato", Range (0.0f, 1.0f), 0.5f, named ({ { 0.02f, "Off" }, { 0.35f, "Slight" }, { 0.65f, "As players" }, { 1.0f, "Wide" } }));
-        addFloat (windVibDelay, "Vibrato Delay",   Range (0.05f, 1.5f), 0.35f, seconds());
-        addFloat (windDynamics, "Dynamics",        Range (0.0f, 1.0f), 0.6f, percent());
-        addFloat (windBright,   "Brightness",      Range (0.0f, 1.0f), 0.5f, named ({ { 0.25f, "Dark" }, { 0.45f, "Warm" }, { 0.55f, "As played" }, { 0.75f, "Bright" }, { 1.0f, "Brilliant" } }));
-        addFloat (windAir,      "Air",             Range (0.0f, 1.0f), 0.5f, named ({ { 0.25f, "Clean" }, { 0.65f, "As played" }, { 1.0f, "Breathy" } }));
-        addFloat (windSlur,     "Slur",            Range (0.0f, 1.0f), 0.35f, named ({ { 0.1f, "At once" }, { 0.5f, "As players" }, { 0.75f, "Smooth" }, { 1.0f, "Glide" } }));
-        p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { windOverlap, 1 }, "Slur Overlaps", true));
-        addFloat (windLungs,    "Breathing",       Range (0.0f, 1.0f), 0.5f, named ({ { 0.02f, "Endless" }, { 0.35f, "Deep" }, { 0.65f, "As players" }, { 1.0f, "Short" } }));
-        addFloat (windHuman,    "Human",           Range (0.0f, 1.0f), 0.5f, percent());
-        addFloat (windTuning,   "Intonation",      Range (0.0f, 1.0f), 0.5f, named ({ { 0.05f, "Piano" }, { 0.65f, "Listening" }, { 1.0f, "Pure" } }));
-        addFloat (windPlayers,  "Section Size",    Range (0.0f, 1.0f), 0.5f, named ({ { 0.1f, "One each" }, { 0.45f, "Fewer" }, { 0.55f, "As written" }, { 1.0f, "More" } }));
-        addFloat (windStage,    "Stage",           Range (0.0f, 1.0f), 0.3f, named ({ { 0.02f, "Dry" }, { 0.35f, "Close" }, { 0.7f, "In the hall" }, { 1.0f, "Far" } }));
-        addFloat (windEnds,     "Note Ends",       Range (0.0f, 1.0f), 0.3f, named ({ { 0.1f, "Cut" }, { 0.45f, "As played" }, { 0.7f, "Soft" }, { 1.0f, "Long" } }));
-        p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { windEnsemble, 1 }, "Players In Ensemble", false));
+        const auto lanes = listed ((int) dsp::ReedLane::count, dsp::kReedLaneSlots, [] (int i) { return dsp::kReedLaneNames[i]; });
+        for (int i = 0; i < 16; ++i) choice (reedLane (i), "Color " + juce::String (i + 1), lanes, dsp::kReedLaneOfColor[i]);
+        choice (reedFrill, "Ornament", listed ((int) dsp::ReedFrill::count, 24, [] (int i) { return dsp::kReedFrillNames[i]; }), 0);
+        const Range whole (0.0f, 1.0f);
+        addFloat (reedFrills,   "Ornament Amount", whole, reed.frills, percent());
+        addFloat (reedBellows,  "Bellows",         whole, reed.bellows,  named ({ { 0.2f, "Whisper" }, { 0.45f, "Gentle" }, { 0.55f, "As played" }, { 0.8f, "Strong" }, { 1.0f, "All out" } }));
+        addFloat (reedBite,     "Bite",            whole, reed.bite,     named ({ { 0.15f, "Soft" }, { 0.6f, "As played" }, { 1.0f, "Snappy" } }));
+        addFloat (reedMusette,  "Musette",         whole, reed.musette,  named ({ { 0.05f, "In tune" }, { 0.35f, "Light" }, { 0.65f, "As tuned" }, { 1.0f, "Wide" } }));
+        addFloat (reedAir,      "Air",             whole, reed.air,      named ({ { 0.02f, "None" }, { 0.55f, "As played" }, { 1.0f, "Breathy" } }));
+        addFloat (reedClicks,   "Key Noise",       whole, reed.clicks,   percent());
+        addFloat (reedDynamics, "Dynamics",        whole, reed.dynamics, percent());
+        addFloat (reedBright,   "Brightness",      whole, reed.bright,   named ({ { 0.25f, "Dark" }, { 0.45f, "Warm" }, { 0.55f, "As built" }, { 0.75f, "Bright" }, { 1.0f, "Brilliant" } }));
+        addFloat (reedVibrato,  "Reeds Vibrato",   whole, reed.vibrato,  percent());
+        addFloat (reedVibDelay, "Vibrato Delay",   Range (0.0f, 1.5f), reed.vibDelay, seconds());
+        addFloat (reedVibRate,  "Reeds Vibrato Speed", Range (2.0f, 9.0f), reed.vibRate, withLabel ("Hz", 1));
+        addFloat (reedHands,    "Hands",           whole, reed.hands,    named ({ { 0.1f, "Closed" }, { 0.4f, "Cupped" }, { 0.6f, "Around it" }, { 1.0f, "Open" } }));
+        addFloat (reedAmp,      "Harp Amp",        whole, reed.amp,      named ({ { 0.02f, "Off" }, { 0.35f, "Warm" }, { 0.7f, "Dirty" }, { 1.0f, "Screaming" } }));
+        addFloat (reedTuning,   "Reed Tuning",     whole, reed.tuning,   named ({ { 0.05f, "Exact" }, { 0.6f, "Tuned" }, { 1.0f, "Old" } }));
+        addFloat (reedHuman,    "Human",           whole, reed.human,    percent());
+        addFloat (reedEnds,     "Note Ends",       whole, reed.ends,     named ({ { 0.1f, "Cut" }, { 0.45f, "As played" }, { 0.7f, "Soft" }, { 1.0f, "Long" } }));
+        addFloat (reedEndsThin, "Note Ends Low Cut", whole, reed.endsThin, percent());
+        addFloat (reedRoom,     "Room",            whole, reed.room,     named ({ { 0.02f, "Dry" }, { 0.35f, "Close" }, { 0.7f, "In the hall" }, { 1.0f, "Far" } }));
+        addFloat (reedChamber,  "Case Ring",       whole, reed.chamber,  percent());
+        choice (reedBends, "Bends", juce::StringArray { "Free", "Real", "-", "-" }, 0);
+        choice (reedWay,   "Bellows Way", juce::StringArray { "Turning", "Opening", "Closing", "-" }, 0);
+        choice (reedShake, "Shake Rate", listed (dsp::kShakes, 12, [] (int i) { return dsp::kShakeNames[i]; }), reed.shakeRate);
+        toggle (reedOverlap,  "Slur Overlaps", true);
+        toggle (reedEnsemble, "Reeds In Ensemble", false);
 
-        const dsp::HybridParams hybrid;
-        juce::StringArray bells { "As Played" }; for (int i = 0; i < 39; ++i) bells.add (i < dsp::kWindInstruments ? dsp::windInstruments()[i].name : "-");
-        addFloat (hybBreath,    "One Breath",      Range (0.0f, 1.0f),   hybrid.oneBreath, percent());
-        addFloat (hybHorn,      "Synth Through Horn", Range (0.0f, 1.0f), hybrid.horn,     percent());
-        p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { hybBell, 1 }, "Horn", bells, 0));
-        addFloat (hybBrass,     "Horn Edge",       Range (0.0f, 1.0f),   hybrid.brass,     percent());
-        addFloat (hybStart,     "Start From",      Range (-1.0f, 1.0f),  hybrid.start,     named ({ { -0.05f, "Synth starts" }, { 0.05f, "Both" }, { 1.0f, "Players start" } }));
+        addFloat (reedLevel,    "Reeds Level",     whole, 1.0f, percent());
+        addFloat (synthLevel,   "Synth Level",     whole, 1.0f, percent());
+        addFloat (hybBreath,    "One Bellows",     whole, hybrid.oneBreath, percent());
+        addFloat (hybBody,      "Synth Through Case", whole, hybrid.body,   percent());
+        choice (hybWhose, "Case", whose, 0);
+        addFloat (hybEdge,      "Case Edge",       whole, hybrid.edge,      percent());
+        addFloat (hybStart,     "Start From",      Range (-1.0f, 1.0f),  hybrid.start,     named ({ { -0.05f, "Synth starts" }, { 0.05f, "Both" }, { 1.0f, "Reeds start" } }));
         addFloat (hybStartTime, "Start Time",      Range (0.02f, 3.0f, 0.0f, 0.4f), hybrid.startTime, seconds());
-        p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { granFrom, 1 }, "Grains From", juce::StringArray { "Everything", "Synth", "Players" }, 0));
-
-        const dsp::OrganParams organ;
-        for (int i = 0; i < dsp::kOrganStops; ++i)
-            addFloat (orgStop (i), dsp::organStops()[i].name, Range (0.0f, 1.0f), organ.stops[(size_t) i], Attr().withLabel ("%").withStringFromValueFunction ([] (float v, int) { return v < 0.005f ? juce::String ("In") : juce::String (juce::roundToInt (100.0f * v)) + " %"; }).withValueFromStringFunction ([] (const juce::String& t) { return typedNumber (t) * 0.01f; }));
-        p.push_back (std::make_unique<juce::AudioParameterInt> (juce::ParameterID { orgSplit, 1 }, "Pedal Below", 0, 84, organ.split,
-                         juce::AudioParameterIntAttributes().withStringFromValueFunction ([] (int v, int) { return v == 0 ? juce::String ("Nowhere") : juce::MidiMessage::getMidiNoteName (v, true, true, 4); })));
-        addFloat (orgSwell,     "Swell Box",       Range (0.0f, 1.0f), organ.swell,     percent());
-        addFloat (orgTremulant, "Tremulant",       Range (0.0f, 1.0f), organ.tremulant, percent());
-        addFloat (orgTremRate,  "Tremulant Rate",  Range (2.5f, 8.0f), organ.tremRate,  withLabel ("Hz", 1));
-        addFloat (orgWind,      "Organ Wind",      Range (0.0f, 1.0f), organ.wind,      named ({ { 0.05f, "Steady" }, { 0.6f, "Living" }, { 1.0f, "Old bellows" } }));
-        addFloat (orgChiff,     "Pipe Starts",     Range (0.0f, 1.0f), organ.chiff,     named ({ { 0.2f, "Smooth" }, { 0.65f, "As built" }, { 1.0f, "Clear" } }));
-        addFloat (orgMistuned,  "Pipe Tuning",     Range (0.0f, 1.0f), organ.mistuned,  named ({ { 0.05f, "Exact" }, { 0.6f, "Tuned" }, { 1.0f, "Old church" } }));
-        addFloat (orgAir,       "Pipe Air",        Range (0.0f, 1.0f), organ.air,       percent());
-        addFloat (orgSpeech,    "Pipe Speech",     Range (0.0f, 1.0f), organ.speech,    named ({ { 0.25f, "Prompt" }, { 0.65f, "As built" }, { 1.0f, "Slow" } }));
+        choice (granFrom, "Grains From", juce::StringArray { "Everything", "Synth", "Reeds" }, 0);
     }
-
-    // ---- XY pad -------------------------------------------------------------------
-    addFloat (xyX, "XY Ensemble-Granular", Range (0.0f, 1.0f), 0.5f, percent());
-    addFloat (xyY, "XY Synth-Players",     Range (0.0f, 1.0f), 1.0f, percent());
 
     // ---- Modulation ---------------------------------------------------------------
     juce::StringArray shapes, divisions, sources, dests;
@@ -315,10 +308,10 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     }
 
     // ---- Bowshots -----------------------------------------------------------------
-    p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowOn, 1 },     "Forgeruns", false));
+    p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowOn, 1 },     "Tunebook", false));
     // The phrase by its number in the library. The parameter has room for 4,096, so the library
     // can grow at its end without moving a phrase's place in a host's automation.
-    p.push_back (std::make_unique<juce::AudioParameterInt>    (juce::ParameterID { bowPhrase, 1 }, "Forgeruns Phrase", 0, dsp::kBowPhraseSlots - 1, 0,
+    p.push_back (std::make_unique<juce::AudioParameterInt>    (juce::ParameterID { bowPhrase, 1 }, "Tunebook Phrase", 0, dsp::kBowPhraseSlots - 1, 0,
                      juce::AudioParameterIntAttributes()
                          .withStringFromValueFunction ([] (int v, int) { return v >= 0 && v < dsp::kNumBowPhrases ? juce::String (dsp::kBowPhrases[v].name) : juce::String ("-"); })
                          .withValueFromStringFunction ([] (const juce::String& text)
@@ -327,23 +320,23 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
                                  if (text.trim().equalsIgnoreCase (dsp::kBowPhrases[i].name)) return i;
                              return juce::jlimit (0, dsp::kNumBowPhrases - 1, text.getIntValue());
                          })));
-    p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowRate, 1 },   "Forgeruns Speed", bowRates, 1));
-    addFloat (bowSwell,  "Forgeruns Swell",  Range (0.0f, 1.0f),   0.6f,  percent());
-    addFloat (bowLegato, "Forgeruns Length", Range (0.25f, 1.25f), 0.95f, percent());
-    p.push_back (std::make_unique<juce::AudioParameterInt>    (juce::ParameterID { bowOctave, 1 }, "Forgeruns Octave", -2, 2, 0));
-    p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowLatch, 1 },  "Forgeruns Hold", false));
-    p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowKey, 1 },    "Forgeruns Key", bowKeys, 0));
-    p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowScale, 1 },  "Forgeruns Scale", bowScales, 0));
-    p.push_back (std::make_unique<juce::AudioParameterInt>    (juce::ParameterID { bowSwing, 1 },  "Forgeruns Swing", -1, 100, -1,
+    p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowRate, 1 },   "Tunebook Speed", bowRates, 1));
+    addFloat (bowSwell,  "Tunebook Swell",  Range (0.0f, 1.0f),   0.6f,  percent());
+    addFloat (bowLegato, "Tunebook Length", Range (0.25f, 1.25f), 0.95f, percent());
+    p.push_back (std::make_unique<juce::AudioParameterInt>    (juce::ParameterID { bowOctave, 1 }, "Tunebook Octave", -2, 2, 0));
+    p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowLatch, 1 },  "Tunebook Hold", false));
+    p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowKey, 1 },    "Tunebook Key", bowKeys, 0));
+    p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowScale, 1 },  "Tunebook Scale", bowScales, 0));
+    p.push_back (std::make_unique<juce::AudioParameterInt>    (juce::ParameterID { bowSwing, 1 },  "Tunebook Swing", -1, 100, -1,
                      juce::AudioParameterIntAttributes().withStringFromValueFunction ([] (int v, int) { return v < 0 ? juce::String ("As written") : juce::String (v) + " %"; })));
-    p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowLoose, 1 },  "Forgeruns Loose", false));
-    p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowFlair, 1 },  "Forgeruns Flair", false));
-    p.push_back (std::make_unique<juce::AudioParameterInt>    (juce::ParameterID { bowSeed, 1 },   "Forgeruns Flair Seed", 1, 9999, 1));
+    p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowLoose, 1 },  "Tunebook Loose", false));
+    p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowFlair, 1 },  "Tunebook Flair", false));
+    p.push_back (std::make_unique<juce::AudioParameterInt>    (juce::ParameterID { bowSeed, 1 },   "Tunebook Flair Seed", 1, 9999, 1));
     {
         const dsp::BowSettings defaults;
         for (int i = 0; i < 4; ++i)
         {
-            const juce::String part = juce::String ("Forgeruns ") + dsp::kFlairParts[i];
+            const juce::String part = juce::String ("Tunebook ") + dsp::kFlairParts[i];
             const auto& d = defaults.part[i];
             p.push_back (std::make_unique<juce::AudioParameterInt> (juce::ParameterID { bowFlairEvery (i), 1 }, part + " Every", 0, 8, (int) d.every,
                              juce::AudioParameterIntAttributes().withStringFromValueFunction ([] (int v, int) { return v == 0 ? juce::String ("Never") : v == 1 ? juce::String ("Every bar") : juce::String (v) + " bars"; })));
@@ -408,7 +401,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
 
     // Bowshots Automation: as the phrase was written (most have none), off, or four lanes of the player's own that move something
     // of the sound along with the phrase. A lane that moves nothing leaves no trace.
-    p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowAuto, 1 }, "Forgeruns Automation", juce::StringArray { "As written", "Off", "Your own" }, 0));
+    p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowAuto, 1 }, "Tunebook Automation", juce::StringArray { "As written", "Off", "Your own" }, 0));
     {
         juce::StringArray targets, shapes, times;
         for (auto* n : dsp::kBowMoveNames)  targets.add (n);
@@ -416,15 +409,13 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         for (auto* n : dsp::kBowOverNames)  times.add (n);
         for (int i = 0; i < dsp::kBowLanes; ++i)
         {
-            const juce::String lane = "Forgeruns Automation " + juce::String (i + 1);
+            const juce::String lane = "Tunebook Automation " + juce::String (i + 1);
             p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowLaneTo (i), 1 },    lane, targets, 0));
             p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowLaneShape (i), 1 }, lane + " Shape", shapes, 0));
             p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowLaneOver (i), 1 },  lane + " Over", times, 0));
             addFloat (bowLaneAmt (i), lane + " Amount", Range (-1.0f, 1.0f), 0.5f, percent());
         }
     }
-    addFloat (windEndsThin, "Note Ends Low Cut", Range (0.0f, 1.0f), 0.0f, percent());
-    addFloat (windChamber, "Instrument Ring", Range (0.0f, 1.0f), 0.0f, percent());
 
     // What kind of filter Cutoff turns (ToneFilter.h)
     {
@@ -442,25 +433,6 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         addFloat (hitTail, "Tail", Range (0.0f, 1.0f), 0.0f, percent());
     }
 
-    // Who strikes behind the brass (Orchestra.h)
-    {
-        addFloat (orcWoods,   "Orchestra Woodwinds", Range (0.0f, 1.0f), 0.0f, percent());
-        addFloat (orcStrings, "Orchestra Strings",   Range (0.0f, 1.0f), 0.0f, percent());
-        addFloat (orcTimpani, "Orchestra Timpani",   Range (0.0f, 1.0f), 0.0f, percent());
-        addFloat (orcDrum,    "Orchestra Bass Drum", Range (0.0f, 1.0f), 0.0f, percent());
-        addFloat (orcCymbals, "Orchestra Cymbals",   Range (0.0f, 1.0f), 0.0f, percent());
-        addFloat (orcLength,  "Orchestra Length",    Range (0.0f, 1.0f), 0.35f, percent());
-        addFloat (orcLead,    "Orchestra Lead",      Range (0.0f, 4.0f), 0.0f, seconds());
-        addFloat (orcWeight,  "Orchestra Weight",    Range (0.0f, 1.0f), 0.0f, percent());
-        addFloat (orcTop,     "Orchestra Top",       Range (0.0f, 1.0f), 0.0f, percent());
-        addFloat (orcLeft,    "Orchestra Strings Left", Range (0.0f, 1.0f), 0.0f, percent());
-        addFloat (orcPlayers, "Orchestra Players",   Range (0.0f, 1.0f), 0.7f, percent());
-        addFloat (orcTremble, "Orchestra Strings Tremble", Range (0.0f, 1.0f), 0.0f, percent());
-        p.push_back (std::make_unique<juce::AudioParameterBool> (juce::ParameterID { orcOnBeat, 1 }, "Orchestra Hit on the Beat", false));
-        addFloat (orcHeld, "Orchestra Held Strings", Range (0.0f, 1.0f), 0.0f, percent());
-        addFloat (orcHigh, "Orchestra High Brass", Range (0.0f, 1.0f), 0.0f, percent());
-    }
-
     return { p.begin(), p.end() };
 }
 
@@ -476,15 +448,6 @@ ParameterReader::ParameterReader (juce::AudioProcessorValueTreeState& s)
     detune   = get (s, ParamIDs::detune);     drift    = get (s, ParamIDs::drift);
     cutoff   = get (s, ParamIDs::cutoff);     resonance = get (s, ParamIDs::resonance);   filterType = get (s, ParamIDs::filterType);
     hitChord = get (s, ParamIDs::hitChord);   hitOneShot = get (s, ParamIDs::hitOneShot);   hitTail = get (s, ParamIDs::hitTail);
-    orcWoods = get (s, ParamIDs::orcWoods);
-    orcStrings = get (s, ParamIDs::orcStrings);
-    orcTimpani = get (s, ParamIDs::orcTimpani);
-    orcDrum = get (s, ParamIDs::orcDrum);
-    orcCymbals = get (s, ParamIDs::orcCymbals);
-    orcLength = get (s, ParamIDs::orcLength);
-    orcLead = get (s, ParamIDs::orcLead);
-    orcWeight = get (s, ParamIDs::orcWeight); orcTop = get (s, ParamIDs::orcTop); orcLeft = get (s, ParamIDs::orcLeft);
-    orcPlayers = get (s, ParamIDs::orcPlayers); orcTremble = get (s, ParamIDs::orcTremble); orcOnBeat = get (s, ParamIDs::orcOnBeat); orcHeld = get (s, ParamIDs::orcHeld); orcHigh = get (s, ParamIDs::orcHigh);
     keyTrack = get (s, ParamIDs::keyTrack);   filterEnvAmt = get (s, ParamIDs::filterEnvAmt);
     fAttack  = get (s, ParamIDs::fAttack);    fDecay   = get (s, ParamIDs::fDecay);
     fSustain = get (s, ParamIDs::fSustain);   fRelease = get (s, ParamIDs::fRelease);
@@ -508,32 +471,53 @@ ParameterReader::ParameterReader (juce::AudioProcessorValueTreeState& s)
     granMix = get (s, ParamIDs::granMix);       grainSize = get (s, ParamIDs::grainSize);
     granPitch = get (s, ParamIDs::granPitch);   granDensity = get (s, ParamIDs::granDensity);
     granSpread = get (s, ParamIDs::granSpread);
-    windOn = get (s, ParamIDs::windOn);             windWho = get (s, ParamIDs::windWho);
-    windOther = get (s, ParamIDs::windOther);       toneMorph = get (s, ParamIDs::toneMorph);
-    toneLfoRate = get (s, ParamIDs::toneLfoRate);   toneLfoDepth = get (s, ParamIDs::toneLfoDepth);
-    toneEnvSrc = get (s, ParamIDs::toneEnvSrc);     toneEnvAmt = get (s, ParamIDs::toneEnvAmt);
-    for (int i = 0; i < 16; ++i) windLane[(size_t) i] = get (s, ParamIDs::windLane (i));
-    windFrill = get (s, ParamIDs::windFrill);       windFrills = get (s, ParamIDs::windFrills);
-    windMute = get (s, ParamIDs::windMute);         windMuteOpen = get (s, ParamIDs::windMuteOpen);
-    windVibrato = get (s, ParamIDs::windVibrato);   windVibDelay = get (s, ParamIDs::windVibDelay);
-    windDynamics = get (s, ParamIDs::windDynamics); windBright = get (s, ParamIDs::windBright);
-    windAir = get (s, ParamIDs::windAir);           windSlur = get (s, ParamIDs::windSlur);
-    windOverlap = get (s, ParamIDs::windOverlap);   windLungs = get (s, ParamIDs::windLungs);
-    windHuman = get (s, ParamIDs::windHuman);       windTuning = get (s, ParamIDs::windTuning);
-    windPlayers = get (s, ParamIDs::windPlayers);   windStage = get (s, ParamIDs::windStage);
-    windEnds = get (s, ParamIDs::windEnds); windEndsThin = get (s, ParamIDs::windEndsThin); windChamber = get (s, ParamIDs::windChamber);         windEnsemble = get (s, ParamIDs::windEnsemble);
-    hybBreath = get (s, ParamIDs::hybBreath); hybHorn = get (s, ParamIDs::hybHorn); hybBell = get (s, ParamIDs::hybBell); hybBrass = get (s, ParamIDs::hybBrass); hybStart = get (s, ParamIDs::hybStart); hybStartTime = get (s, ParamIDs::hybStartTime); granFrom = get (s, ParamIDs::granFrom);
-    for (int i = 0; i < dsp::kOrganStops; ++i) orgStop[(size_t) i] = get (s, ParamIDs::orgStop (i));
-    orgSplit = get (s, ParamIDs::orgSplit);
-    orgSwell = get (s, ParamIDs::orgSwell);
-    orgTremulant = get (s, ParamIDs::orgTremulant);
-    orgTremRate = get (s, ParamIDs::orgTremRate);
-    orgWind = get (s, ParamIDs::orgWind);
-    orgChiff = get (s, ParamIDs::orgChiff);
-    orgMistuned = get (s, ParamIDs::orgMistuned);
-    orgAir = get (s, ParamIDs::orgAir);
-    orgSpeech = get (s, ParamIDs::orgSpeech);
-    xyX = get (s, ParamIDs::xyX);               xyY = get (s, ParamIDs::xyY);
+    for (int i = 0; i < 16; ++i) reedLane[(size_t) i] = get (s, ParamIDs::reedLane (i));
+    reedOn = get (s, ParamIDs::reedOn);
+    reedWho = get (s, ParamIDs::reedWho);
+    reedRegister = get (s, ParamIDs::reedRegister);
+    reedLeft = get (s, ParamIDs::reedLeft);
+    reedLeftRegister = get (s, ParamIDs::reedLeftRegister);
+    reedSplit = get (s, ParamIDs::reedSplit);
+    reedOther = get (s, ParamIDs::reedOther);
+    toneMorph = get (s, ParamIDs::toneMorph);
+    toneLfoRate = get (s, ParamIDs::toneLfoRate);
+    toneLfoDepth = get (s, ParamIDs::toneLfoDepth);
+    toneEnvSrc = get (s, ParamIDs::toneEnvSrc);
+    toneEnvAmt = get (s, ParamIDs::toneEnvAmt);
+    reedFrill = get (s, ParamIDs::reedFrill);
+    reedFrills = get (s, ParamIDs::reedFrills);
+    reedBellows = get (s, ParamIDs::reedBellows);
+    reedBite = get (s, ParamIDs::reedBite);
+    reedMusette = get (s, ParamIDs::reedMusette);
+    reedAir = get (s, ParamIDs::reedAir);
+    reedClicks = get (s, ParamIDs::reedClicks);
+    reedDynamics = get (s, ParamIDs::reedDynamics);
+    reedBright = get (s, ParamIDs::reedBright);
+    reedVibrato = get (s, ParamIDs::reedVibrato);
+    reedVibDelay = get (s, ParamIDs::reedVibDelay);
+    reedVibRate = get (s, ParamIDs::reedVibRate);
+    reedHands = get (s, ParamIDs::reedHands);
+    reedAmp = get (s, ParamIDs::reedAmp);
+    reedTuning = get (s, ParamIDs::reedTuning);
+    reedHuman = get (s, ParamIDs::reedHuman);
+    reedEnds = get (s, ParamIDs::reedEnds);
+    reedEndsThin = get (s, ParamIDs::reedEndsThin);
+    reedRoom = get (s, ParamIDs::reedRoom);
+    reedChamber = get (s, ParamIDs::reedChamber);
+    reedBends = get (s, ParamIDs::reedBends);
+    reedWay = get (s, ParamIDs::reedWay);
+    reedShake = get (s, ParamIDs::reedShake);
+    reedOverlap = get (s, ParamIDs::reedOverlap);
+    reedEnsemble = get (s, ParamIDs::reedEnsemble);
+    reedLevel = get (s, ParamIDs::reedLevel);
+    synthLevel = get (s, ParamIDs::synthLevel);
+    hybBreath = get (s, ParamIDs::hybBreath);
+    hybBody = get (s, ParamIDs::hybBody);
+    hybWhose = get (s, ParamIDs::hybWhose);
+    hybEdge = get (s, ParamIDs::hybEdge);
+    hybStart = get (s, ParamIDs::hybStart);
+    hybStartTime = get (s, ParamIDs::hybStartTime);
+    granFrom = get (s, ParamIDs::granFrom);
     modEnvA = get (s, ParamIDs::modEnvA);       modEnvD = get (s, ParamIDs::modEnvD);
     modEnvS = get (s, ParamIDs::modEnvS);       modEnvR = get (s, ParamIDs::modEnvR);
     for (int i = 0; i < 2; ++i)
@@ -607,7 +591,6 @@ void ParameterReader::read (dsp::EngineParameters& out) const noexcept
     out.hits.chord     = juce::jlimit (0, (int) dsp::HitChord::count - 1, juce::roundToInt (hitChord->load()));
     out.hits.oneShot   = hitOneShot->load() > 0.5f;
     out.hits.tail      = hitTail->load();
-    out.orchestra      = { orcWoods->load(), orcStrings->load(), orcTimpani->load(), orcDrum->load(), orcCymbals->load(), orcLength->load(), orcLead->load(), orcWeight->load(), orcTop->load(), orcLeft->load(), orcPlayers->load(), orcTremble->load(), orcOnBeat->load() > 0.5f, orcHeld->load(), orcHigh->load() };
     a.filterEnvOctaves = filterEnvAmt->load();
     a.filtAttack       = fAttack->load();
     a.filtDecay        = fDecay->load();
@@ -650,52 +633,51 @@ void ParameterReader::read (dsp::EngineParameters& out) const noexcept
     L.toneLfoDepth    = toneLfoDepth->load();
     L.toneEnvSource   = choice (toneEnvSrc);
     L.toneEnvAmount   = toneEnvAmt->load();
-    L.windsInEnsemble = windEnsemble->load() > 0.5f;
-    L.xyX             = xyX->load();
-    L.xyY             = xyY->load();
+    L.reedsInEnsemble = reedEnsemble->load() > 0.5f;
+    L.synthLevel      = synthLevel->load();
+    L.reedLevel       = reedLevel->load();
+    L.grainsFrom      = juce::jlimit (0, 2, choice (granFrom));
 
-    auto& w = out.winds;
-    w.on         = windOn->load() > 0.5f;
-    w.choice     = juce::jlimit (0, dsp::kWindChoices - 1, choice (windWho));
-    w.other      = choice (windOther) - 1;
-    w.morph      = toneMorph->load();
-    for (size_t i = 0; i < 16; ++i) w.lanes[i] = choice (windLane[i]);
-    w.frill      = choice (windFrill);
-    w.frills     = windFrills->load();
-    w.mute       = choice (windMute);
-    w.muteOpen   = windMuteOpen->load();
-    w.vibrato    = windVibrato->load();
-    w.vibDelay   = windVibDelay->load();
-    w.dynamics   = windDynamics->load();
-    w.bright     = windBright->load();
-    w.air        = windAir->load();
-    w.slur       = windSlur->load();
-    w.overlap    = windOverlap->load() > 0.5f;
-    w.breathing  = windLungs->load();
-    w.human      = windHuman->load();
-    w.intonation = windTuning->load();
-    w.players    = windPlayers->load();
-    w.stage      = windStage->load();
-    w.ends       = windEnds->load();
-    w.endsThin   = windEndsThin->load();
-    w.chamber    = windChamber->load();
+    auto& w = out.reeds;
+    w.on        = reedOn->load() > 0.5f;
+    w.choice    = juce::jlimit (0, dsp::kReedInstruments - 1, choice (reedWho));
+    w.reg       = choice (reedRegister) - 1;
+    w.leftHand  = juce::jlimit (0, (int) dsp::LeftHand::count - 1, choice (reedLeft));
+    w.leftReg   = choice (reedLeftRegister) - 1;
+    w.split     = choice (reedSplit);
+    w.other     = choice (reedOther) - 1;
+    w.morph     = toneMorph->load();
+    for (size_t i = 0; i < 16; ++i) w.lanes[i] = choice (reedLane[i]);
+    w.frill     = choice (reedFrill);
+    w.frills    = reedFrills->load();
+    w.bellows   = reedBellows->load();
+    w.bite      = reedBite->load();
+    w.musette   = reedMusette->load();
+    w.air       = reedAir->load();
+    w.clicks    = reedClicks->load();
+    w.dynamics  = reedDynamics->load();
+    w.bright    = reedBright->load();
+    w.vibrato   = reedVibrato->load();
+    w.vibDelay  = reedVibDelay->load();
+    w.vibRate   = reedVibRate->load();
+    w.hands     = reedHands->load();
+    w.amp       = reedAmp->load();
+    w.tuning    = reedTuning->load();
+    w.human     = reedHuman->load();
+    w.ends      = reedEnds->load();
+    w.endsThin  = reedEndsThin->load();
+    w.room      = reedRoom->load();
+    w.chamber   = reedChamber->load();
+    w.bends     = juce::jlimit (0, (int) dsp::ReedBends::count - 1, choice (reedBends));
+    w.way       = juce::jlimit (0, (int) dsp::BellowsWay::count - 1, choice (reedWay));
+    w.shakeRate = juce::jlimit (0, dsp::kShakes - 1, choice (reedShake));
+    w.overlap   = reedOverlap->load() > 0.5f;
     out.hybrid.oneBreath = hybBreath->load();
-    out.hybrid.horn      = hybHorn->load();
-    out.hybrid.bell      = choice (hybBell);
-    out.hybrid.brass     = hybBrass->load();
+    out.hybrid.body      = hybBody->load();
+    out.hybrid.whose     = juce::jlimit (0, (int) dsp::kReedInstruments, choice (hybWhose));
+    out.hybrid.edge      = hybEdge->load();
     out.hybrid.start     = hybStart->load();
     out.hybrid.startTime = hybStartTime->load();
-    L.grainsFrom         = juce::jlimit (0, 2, choice (granFrom));
-    for (size_t i = 0; i < (size_t) dsp::kOrganStops; ++i) w.organ.stops[i] = orgStop[i]->load();
-    w.organ.split     = choice (orgSplit);
-    w.organ.swell     = orgSwell->load();
-    w.organ.tremulant = orgTremulant->load();
-    w.organ.tremRate  = orgTremRate->load();
-    w.organ.wind      = orgWind->load();
-    w.organ.chiff     = orgChiff->load();
-    w.organ.mistuned  = orgMistuned->load();
-    w.organ.air       = orgAir->load();
-    w.organ.speech    = orgSpeech->load();
 
     for (size_t i = 0; i < 2; ++i)
     {

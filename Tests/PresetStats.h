@@ -120,8 +120,8 @@ inline Stats measure (const BankPreset& bp, int strikes = 6)
     engine->setParameters (p, true);
     double beat = 0.0;
     // (a soloist is measured where the instrument is at home)
-    const auto& w = p.winds; const bool alone = w.on && w.choice >= 0 && w.choice < kWindInstruments;
-    const int octave = alone ? 12 * (int) std::lround ((0.5 * (windInstruments()[w.choice].low + windInstruments()[w.choice].high) - 54.0) / 12.0) : 0;
+    const auto& w = p.reeds; const auto& I = reedInstrumentAt (w.choice);
+    const int octave = w.on ? 12 * (int) std::lround ((0.5 * (I.low + I.high) - 66.0) / 12.0) : 0;
     if (! hit) return measureChord (*engine, octave, 1, beat);
     Stats all = measureChord (*engine, octave, 1, beat, 1, 0.9f);
     for (int i = 1; i < strikes; ++i) { const auto s = measureChord (*engine, octave, 1 + i, beat, 1, 0.9f); all.loudDb += s.loudDb; all.peakDb = std::max (all.peakDb, s.peakDb); all.finite = all.finite && s.finite; }

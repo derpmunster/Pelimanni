@@ -1,6 +1,6 @@
 /*
   ==============================================================================
-    Pelimanni - Freeware brass, woodwinds and pipe organ, with a synth side
+    Pelimanni - Freeware accordions, bandoneon, bayan and harmonicas, with a synth side
     DspUtils.h - Small, dependency-free DSP helpers shared by all engines.
 
     Everything under Source/DSP is plain C++17/20 with no JUCE dependency, so

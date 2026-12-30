@@ -98,7 +98,7 @@ constexpr int kBowPhraseSlots = 4096;
 // phrases have some written into them (kBowAutomation); most have none, and the player can put lanes of their own in its place.
 // New targets, shapes and times only at the END of their lists: presets and songs store the number.
 enum class BowMove : int { none = 0, cutoff, resonance, pan, volume, breath, muteOpen, tone, granular, ensemble, modX, modY, count };
-inline constexpr const char* kBowMoveNames[]  = { "Nothing", "Cutoff", "Resonance", "Pan", "Volume", "Breath", "Mute opening", "Tone morph", "Granular mix", "Ensemble mix",
+inline constexpr const char* kBowMoveNames[]  = { "Nothing", "Cutoff", "Resonance", "Pan", "Volume", "Bellows", "Hands opening", "Tone morph", "Granular mix", "Ensemble mix",
                                                   "Brightness (Mod X)", "Pressure (Mod Y)" };
 enum class BowShape : int { rise = 0, fall, swell, wave, step, random, count };
 inline constexpr const char* kBowShapeNames[] = { "Rise", "Fall", "Swell", "Wave", "Step", "Random" };

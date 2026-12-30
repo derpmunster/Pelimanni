@@ -100,7 +100,6 @@ inline EngineParameters parametersFromValues (const std::map<std::string, float>
     a.cutoffHz = value ("cutoff", a.cutoffHz);           a.resonance = value ("resonance", a.resonance);
     a.cutoffHomeHz = value ("cutoffHome", a.cutoffHz);   a.filterType = std::clamp (ivalue ("filterType", 0), 0, (int) FilterType::count - 1);
     p.hits.chord = std::clamp (ivalue ("hitChord", 0), 0, (int) HitChord::count - 1);   p.hits.oneShot = value ("hitOneShot", 0.0f) > 0.5f;   p.hits.tail = value ("hitTail", 0.0f);
-    p.orchestra = { value ("orcWoods", 0.0f), value ("orcStrings", 0.0f), value ("orcTimpani", 0.0f), value ("orcDrum", 0.0f), value ("orcCymbals", 0.0f), value ("orcLength", 0.35f), value ("orcLead", 0.0f), value ("orcWeight", 0.0f), value ("orcTop", 0.0f), value ("orcLeft", 0.0f), value ("orcPlayers", 0.7f), value ("orcTremble", 0.0f), value ("orcOnBeat", 0.0f) > 0.5f, value ("orcHeld", 0.0f), value ("orcHigh", 0.0f) };
     a.keyTrack = value ("keyTrack", a.keyTrack);         a.filterEnvOctaves = value ("filterEnvAmt", a.filterEnvOctaves);
     a.filtAttack = value ("fAttack", a.filtAttack);      a.filtDecay = value ("fDecay", a.filtDecay);
     a.filtSustain = value ("fSustain", a.filtSustain);   a.filtRelease = value ("fRelease", a.filtRelease);
@@ -128,27 +127,24 @@ inline EngineParameters parametersFromValues (const std::map<std::string, float>
     L.granularSpread = value ("granSpread", L.granularSpread);
     L.toneEnvSource = std::clamp (ivalue ("toneEnvSrc", 0), 0, 3);   L.toneEnvAmount = value ("toneEnvAmt", 0.5f);
     L.toneLfoRateHz = value ("toneLfoRate", L.toneLfoRateHz); L.toneLfoDepth = value ("toneLfoDepth", L.toneLfoDepth);
-    L.windsInEnsemble = value ("windEnsemble", 0) > 0.5f;
+    L.reedsInEnsemble = value ("reedEnsemble", 0) > 0.5f;   L.reedLevel = value ("reedLevel", 1.0f);   L.synthLevel = value ("synthLevel", 1.0f);
     {
-        auto& w = p.winds;
-        w.on = value ("windOn", 0) > 0.5f; w.choice = ivalue ("windWho", 0); w.other = ivalue ("windOther", 0) - 1; w.morph = value ("toneMorph", 0.0f);
-        for (int i = 0; i < 16; ++i) w.lanes[(size_t) i] = ivalue (("windLane" + std::to_string (i + 1)).c_str(), kWindLaneOfColor[i]);
-        w.frill = ivalue ("windFrill", 0); w.frills = value ("windFrills", w.frills); w.mute = ivalue ("windMute", 0); w.muteOpen = value ("windMuteOpen", w.muteOpen);
-        w.vibrato = value ("windVibrato", w.vibrato); w.vibDelay = value ("windVibDelay", w.vibDelay); w.dynamics = value ("windDynamics", w.dynamics); w.bright = value ("windBright", w.bright);
-        w.air = value ("windAir", w.air); w.slur = value ("windSlur", w.slur); w.overlap = value ("windOverlap", 1) > 0.5f; w.breathing = value ("windLungs", w.breathing);
-        w.human = value ("windHuman", w.human); w.intonation = value ("windTuning", w.intonation); w.players = value ("windPlayers", w.players); w.stage = value ("windStage", w.stage); w.ends = value ("windEnds", w.ends); w.endsThin = value ("windEndsThin", w.endsThin); w.chamber = value ("windChamber", w.chamber);
-        auto& o = w.organ;
-        for (int i = 0; i < kOrganStops; ++i) o.stops[(size_t) i] = value ("orgStop" + std::to_string (i + 1), o.stops[(size_t) i]);
-        o.split = ivalue ("orgSplit", o.split); o.swell = value ("orgSwell", o.swell); o.tremulant = value ("orgTremulant", o.tremulant); o.tremRate = value ("orgTremRate", o.tremRate); o.wind = value ("orgWind", o.wind);
-        o.chiff = value ("orgChiff", o.chiff); o.mistuned = value ("orgMistuned", o.mistuned); o.air = value ("orgAir", o.air); o.speech = value ("orgSpeech", o.speech);
+        auto& w = p.reeds;
+        w.on = value ("reedOn", 0) > 0.5f; w.choice = std::clamp (ivalue ("reedWho", 0), 0, kReedInstruments - 1); w.other = ivalue ("reedOther", 0) - 1; w.morph = value ("toneMorph", 0.0f);
+        w.reg = ivalue ("reedRegister", w.reg + 1) - 1; w.leftHand = ivalue ("reedLeft", 0); w.leftReg = ivalue ("reedLeftRegister", 1) - 1; w.split = ivalue ("reedSplit", w.split);
+        for (int i = 0; i < 16; ++i) w.lanes[(size_t) i] = ivalue ("reedLane" + std::to_string (i + 1), kReedLaneOfColor[i]);
+        const std::pair<const char*, float*> plain[] = { { "reedFrills", &w.frills }, { "reedBellows", &w.bellows }, { "reedBite", &w.bite }, { "reedMusette", &w.musette }, { "reedAir", &w.air }, { "reedClicks", &w.clicks },
+            { "reedDynamics", &w.dynamics }, { "reedBright", &w.bright }, { "reedVibrato", &w.vibrato }, { "reedVibDelay", &w.vibDelay }, { "reedVibRate", &w.vibRate }, { "reedHands", &w.hands }, { "reedAmp", &w.amp },
+            { "reedTuning", &w.tuning }, { "reedHuman", &w.human }, { "reedEnds", &w.ends }, { "reedEndsThin", &w.endsThin }, { "reedRoom", &w.room }, { "reedChamber", &w.chamber } };
+        for (const auto& [id, to] : plain) *to = value (id, *to);
+        w.frill = ivalue ("reedFrill", 0); w.bends = ivalue ("reedBends", 0); w.way = ivalue ("reedWay", 0); w.shakeRate = ivalue ("reedShake", w.shakeRate); w.overlap = value ("reedOverlap", 1) > 0.5f;
     }
     L.grainsFrom = std::clamp (ivalue ("granFrom", 0), 0, 2);
     {
         auto& h = p.hybrid;
-        h.oneBreath = value ("hybBreath", h.oneBreath); h.horn = value ("hybHorn", h.horn); h.bell = ivalue ("hybBell", 0); h.brass = value ("hybBrass", h.brass);
+        h.oneBreath = value ("hybBreath", h.oneBreath); h.body = value ("hybBody", h.body); h.whose = ivalue ("hybWhose", 0); h.edge = value ("hybEdge", h.edge);
         h.start = value ("hybStart", h.start); h.startTime = value ("hybStartTime", h.startTime);
     }
-    L.xyX = value ("xyX", L.xyX);  L.xyY = value ("xyY", L.xyY);
 
     for (int i = 0; i < 2; ++i)
     {

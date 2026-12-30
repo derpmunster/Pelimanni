@@ -58,7 +58,7 @@ struct Player
     void plain()
     {
         for (const auto& [id, value] : { std::pair<const char*, float> { ids::detune, 0.0f }, { ids::drift, 0.0f }, { ids::subLevel, 0.0f }, { ids::ensMix, 0.0f }, { ids::granMix, 0.0f },
-                                         { ids::windOn, 0.0f }, { ids::ampAttack, 0.005f }, { ids::ampRelease, 0.1f }, { ids::ampSustain, 1.0f } })
+                                         { ids::reedOn, 0.0f }, { ids::synthLevel, 1.0f }, { ids::ampAttack, 0.005f }, { ids::ampRelease, 0.1f }, { ids::ampSustain, 1.0f } })
             set (id, value);
         for (const char* mix : { "fxDlOn", "fxRvOn" }) if (synth.getState().getParameter (mix) != nullptr) set (mix, 0.0f);
     }
@@ -161,7 +161,7 @@ int main()
 
         // a sound with players and a reverb: there such values stayed
         int at = -1;
-        for (int i = 0; i < manager.getPresets().size(); ++i) if (manager.getPresets().getReference (i).name == "Titan Pad") at = i;
+        for (int i = 0; i < manager.getPresets().size(); ++i) if (manager.getPresets().getReference (i).name == "Pavilion Pad") at = i;
         const bool found = at >= 0 && manager.loadPreset (at);
         p.play (0.3);
         juce::MemoryBlock good, damaged;
@@ -218,7 +218,7 @@ int main()
         } lost;
         give (good);
         chord();
-        const char* const sent[] = { "fxRvMix", ids::windAir, ids::windBright, ids::windVibrato, ids::velSens, ids::vibratoRate, ids::cutoff };
+        const char* const sent[] = { "fxRvMix", ids::reedAir, ids::reedBright, ids::reedVibrato, ids::velSens, ids::vibratoRate, ids::cutoff };
         for (const char* id : sent)
         {
             juce::AudioProcessorParameter* param = synth.getState().getParameter (id);
@@ -327,10 +327,10 @@ int main()
             map.deliver();
             check (low < 0.001f && ! other && valueOf (ids::cutoff) < 0.001f, "over its whole way, and the same number on another channel does not");
 
-            map.waitFor (ids::windOn); map.takes (controller (1, 21, 100)); map.deliver();       // the same knob for a switch, too
-            check (valueOf (ids::windOn) == 1.0f && std::abs (valueOf (ids::cutoff) - 100.0f / 127.0f) < 0.01f, "one knob can move several controls, and a switch is on or off");
+            map.waitFor (ids::reedOn); map.takes (controller (1, 21, 100)); map.deliver();       // the same knob for a switch, too
+            check (valueOf (ids::reedOn) == 1.0f && std::abs (valueOf (ids::cutoff) - 100.0f / 127.0f) < 0.01f, "one knob can move several controls, and a switch is on or off");
             map.takes (controller (1, 21, 30)); map.deliver();
-            check (valueOf (ids::windOn) == 0.0f, "and off again");
+            check (valueOf (ids::reedOn) == 0.0f, "and off again");
 
             map.waitFor (ids::cutoff); map.takes (controller (3, 74, 10)); map.deliver();
             check (map.getLinks().size() == 2 && map.sourceOf (ids::cutoff) == "Controller 74, channel 3", "another knob takes the place of the one before");
@@ -410,26 +410,26 @@ int main()
         const auto cutoff = [&synth] { return (double) synth.getState().getRawParameterValue (ids::cutoff)->load(); };
         auto& presets = synth.getPresetManager();
         const auto load = [&presets] (const char* name) { for (int i = 0; i < presets.getPresets().size(); ++i) if (presets.getPresets().getReference (i).name == name) return presets.loadPreset (i); return false; };
-        load ("Tuba and Saw");
+        load ("Reed Stab");
         const double where = cutoff();
         check (std::abs (home() - where) < 1.0 && std::abs (where - 3500.0) > 100.0, "a preset is at home where it has Cutoff");
         p.set (ids::cutoff, 700.0f);
         juce::MemoryBlock project, older;
         synth.getStateInformation (project);
         const auto file = juce::File::createTempFile (".preset");
-        const bool saved = presets.savePresetFile (file, { "Dark Tuba", "User", {}, {}, {} });
+        const bool saved = presets.savePresetFile (file, { "Dark Reeds", "User", {}, {}, {} });
         if (auto xml = juce::AudioProcessor::getXmlFromBinary (project.getData(), (int) project.getSize()))
         {
             xml->removeAttribute (pelimanni::PresetManager::kCutoffHome);
             juce::AudioProcessor::copyXmlToBinary (*xml, older);
         }
-        load ("Concert Trumpet");
+        load ("Piano Accordion");
         const bool elsewhere = std::abs (home() - where) > 1.0;
         synth.setStateInformation (project.getData(), (int) project.getSize());
         check (elsewhere && std::abs (home() - where) < 1.0 && std::abs (cutoff() - 700.0) < 1.0, "a project comes back with Cutoff turned, and knows where it was");
-        load ("Concert Trumpet");
+        load ("Piano Accordion");
         check (saved && presets.loadPresetFile (file) && std::abs (home() - where) < 1.0 && std::abs (cutoff() - 700.0) < 1.0, "so does a preset that was saved with Cutoff turned");
-        load ("Concert Trumpet");
+        load ("Piano Accordion");
         synth.setStateInformation (older.getData(), (int) older.getSize());
         check (std::abs (home() - cutoff()) < 1.0 && std::abs (cutoff() - 700.0) < 1.0, "a project from before that is at home where it has Cutoff, so that it sounds as it did");
         file.deleteFile();

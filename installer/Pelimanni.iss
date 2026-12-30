@@ -46,7 +46,7 @@ WizardSmallImageBackColor=none
 
 [Messages]
 WelcomeLabel1=Pelimanni {#Version}
-WelcomeLabel2=Brass, woodwinds and pipe organ: for FL Studio, for every music program that takes VST3 plugins, and as a standalone app.%n%nPelimanni is freeware. Use it for anything, also for music you sell, and give it to anyone. Only do not sell it.%n%nIf FL Studio or another music program is open, save your work and close it before you go on.
+WelcomeLabel2=Accordions, bandoneon, bayan and harmonicas: for FL Studio, for every music program that takes VST3 plugins, and as a standalone app.%n%nPelimanni is freeware. Use it for anything, also for music you sell, and give it to anyone. Only do not sell it.%n%nIf FL Studio or another music program is open, save your work and close it before you go on.
 WizardSelectComponents=What do you want to install?
 SelectComponentsDesc=Whatever suits this computer is ticked already.
 SelectComponentsLabel2=In FL Studio, use the plugin that is made for it. Only there does every note keep its own slides, pitch, pan and volume. The VST3 plugin is for all other music programs.

@@ -9,7 +9,7 @@
         one lets go, Ctrl adds. Every name says how many presets it would leave
       - middle, the presets that pass, from A to Z in two columns, with a search, a menu
         for the character and one for how they play. A mark tells which play by
-        themselves: a gate, a filter that moves in time, or a phrase of Forgeruns
+        themselves: a gate, a filter that moves in time, or a phrase of Tunebook
         (`PresetManager::Plays`, read from the settings, never written by hand). A click
         loads a preset and, with Play on click, lets it be heard
       - right, the preset that is loaded, and saving: a name, a category, a style (the

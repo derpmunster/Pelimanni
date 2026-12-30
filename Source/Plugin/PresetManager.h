@@ -4,7 +4,7 @@
 
     A preset is a small, human-readable XML document:
 
-      <PelimanniPreset name="Concert Horn" category="Solo Brass" genre="Orchestral"
+      <PelimanniPreset name="Bandoneon" category="Bandoneon" genre="Tango"
                        character="Classic" description="..." version="1">
         <Param id="ampAttack" value="0.09"/>
         ...
@@ -58,7 +58,7 @@ public:
     void refresh();
 
     /** Not a parameter, but kept with every sound and project: where the preset had Cutoff before anyone turned it. The
-        players and the organ have no filter as long as it is there (dsp::OvertoneFilter). */
+        reeds have no filter as long as it is there (dsp::OvertoneFilter). */
     static constexpr const char* kCutoffHome = "cutoffHome";
     /** A frequency from a file: 0 for one that is no number or no sound. */
     static float soundHertz (double hz) noexcept { return std::isfinite (hz) && hz >= 20.0 && hz <= 20000.0 ? (float) hz : 0.0f; }
