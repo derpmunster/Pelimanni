@@ -205,17 +205,17 @@ SynthPage::SynthPage (PelimanniProcessor& p) : processor (p), state (p.getState(
     gateField (1458, 62, gateRelease, "Release", "How softly a step closes");
 
     section (1560, 640, 240);
-    lamp (state, 1560, 644, bowOn, "Tunebook", "On: a key you hold plays the phrase in that key's chord, and letting go stops it. Off: the keys play the synth", Size::title);
+    lamp (state, 1560, 644, bowOn, "Tunebook", "On: a key you hold plays the tune in that key's chord, and letting go stops it. Off: the keys play the instrument", Size::title);
     bowshots = &add<Page> (kWindow);
-    auto& hold = bowshots->lamp (state, 0, 644, bowLatch, "Hold", "The phrase plays on after you let go, until the next chord, or Stop on the Tunebook page");
+    auto& hold = bowshots->lamp (state, 0, 644, bowLatch, "Hold", "The tune plays on after you let go, until the next chord, or Stop on the Tunebook page");
     hold.setTopLeftPosition (1800 - hold.getWidth(), 644);
     phrase = &bowshots->add<PhrasePicker> ({ 1560, 682, 240, 32 }, state);
-    phrase->setTooltip ("The phrase. A click opens the library, by genre and role; the Tunebook page has a search");
+    phrase->setTooltip ("The tune. A click opens the library, by genre and role; the Tunebook page has a search");
     bowshots->choice (state, 1560, 728, 240, bowRate, "Speed", "Half, normal or double time against the song");
     const std::tuple<juce::String, const char*, const char*> bowFields[] = {
-        { bowSwell,  "Swell",  "How much the phrase grows and fades" },
+        { bowSwell,  "Swell",  "How much the tune grows and fades" },
         { bowLegato, "Length", "How long its notes are held: short and apart, or into one another" },
-        { bowOctave, "Octave", "Moves the phrase by whole octaves" } };
+        { bowOctave, "Octave", "Moves the tune by whole octaves" } };
     for (int i = 0; i < 3; ++i)
         bowshots->fine (state, { 1560 + 84 * i, 812, 72, Grid::named }, std::get<0> (bowFields[i]), std::get<1> (bowFields[i]), std::get<2> (bowFields[i]));
 

@@ -11,11 +11,11 @@ int main (int argc, char** argv)
     auto bank = presets::readBank (argv[1]); const presets::BankPreset* it = nullptr; for (auto& b : bank) if (b.name == argv[2]) it = &b;
     if (it == nullptr) { std::fprintf (stderr, "no preset %s\n", argv[2]); return 1; }
     auto v = presets::valuesOf (it->text);
-    for (int i = 5; i < argc; ++i) { const std::string a = argv[i]; const auto e = a.find ('='); v[a.substr (0, e)] = std::stof (a.substr (e + 1)); }
+    double bpm = 120.0; for (int i = 5; i < argc; ++i) { const std::string a = argv[i]; if (a.rfind ("bpm=", 0) == 0) { bpm = std::stod (a.substr (4)); continue; } const auto e = a.find ('='); v[a.substr (0, e)] = std::stof (a.substr (e + 1)); }
     struct Event { double at; std::string what; std::vector<double> x; }; std::vector<Event> ev; std::string line;
     while (std::getline (std::cin, line)) { std::istringstream s (line); Event e; if (! (s >> e.at >> e.what)) continue; for (double d; s >> d;) e.x.push_back (d); ev.push_back (e); }
     std::stable_sort (ev.begin(), ev.end(), [] (const Event& a, const Event& b) { return a.at < b.at; });
-    auto e = std::make_unique<dsp::PelimanniEngine>(); e->prepare (48000.0); auto p = presets::parametersFromValues (v, presets::fxOrderOf (it->text)); e->setParameters (p, true); const int total = (int) (std::atof (argv[4]) * 48000.0);
+    auto e = std::make_unique<dsp::PelimanniEngine>(); e->prepare (48000.0); e->setTransport (bpm, 0.0, false); auto p = presets::parametersFromValues (v, presets::fxOrderOf (it->text)); e->setParameters (p, true); const int total = (int) (std::atof (argv[4]) * 48000.0);
     std::vector<float> l ((size_t) total), r ((size_t) total), out; size_t next = 0;
     for (int pos = 0; pos < total;)
     {

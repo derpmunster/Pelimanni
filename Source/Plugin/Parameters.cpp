@@ -313,7 +313,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowOn, 1 },     "Tunebook", false));
     // The phrase by its number in the library. The parameter has room for 4,096, so the library
     // can grow at its end without moving a phrase's place in a host's automation.
-    p.push_back (std::make_unique<juce::AudioParameterInt>    (juce::ParameterID { bowPhrase, 1 }, "Tunebook Phrase", 0, dsp::kBowPhraseSlots - 1, 0,
+    p.push_back (std::make_unique<juce::AudioParameterInt>    (juce::ParameterID { bowPhrase, 1 }, "Tunebook Tune", 0, dsp::kBowPhraseSlots - 1, 0,
                      juce::AudioParameterIntAttributes()
                          .withStringFromValueFunction ([] (int v, int) { return v >= 0 && v < dsp::kNumBowPhrases ? juce::String (dsp::kBowPhrases[v].name) : juce::String ("-"); })
                          .withValueFromStringFunction ([] (const juce::String& text)
@@ -331,6 +331,9 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowScale, 1 },  "Tunebook Scale", bowScales, 0));
     p.push_back (std::make_unique<juce::AudioParameterInt>    (juce::ParameterID { bowSwing, 1 },  "Tunebook Swing", -1, 100, -1,
                      juce::AudioParameterIntAttributes().withStringFromValueFunction ([] (int v, int) { return v < 0 ? juce::String ("As written") : juce::String (v) + " %"; })));
+    p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowParts[0], 1 }, "Tune Melody", true));
+    p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowParts[1], 1 }, "Tune Chords", true));
+    p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowParts[2], 1 }, "Tune Bass", true));
     p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowLoose, 1 },  "Tunebook Loose", false));
     p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { bowFlair, 1 },  "Tunebook Flair", false));
     p.push_back (std::make_unique<juce::AudioParameterInt>    (juce::ParameterID { bowSeed, 1 },   "Tunebook Flair Seed", 1, 9999, 1));
@@ -548,6 +551,7 @@ ParameterReader::ParameterReader (juce::AudioProcessorValueTreeState& s)
     bowLatch = get (s, ParamIDs::bowLatch);
     bowKey = get (s, ParamIDs::bowKey);           bowScale = get (s, ParamIDs::bowScale);
     bowSwing = get (s, ParamIDs::bowSwing);       bowLoose = get (s, ParamIDs::bowLoose);
+    for (int i = 0; i < 3; ++i) bowParts[i] = get (s, ParamIDs::bowParts[i]);
     bowFlair = get (s, ParamIDs::bowFlair);       bowSeed = get (s, ParamIDs::bowSeed);
     bowAuto = get (s, ParamIDs::bowAuto);
     for (int i = 0; i < 4; ++i)
@@ -730,6 +734,7 @@ void ParameterReader::read (dsp::EngineParameters& out) const noexcept
     b.scale  = juce::jlimit (0, dsp::kBowScales, choice (bowScale));
     b.swing  = juce::jlimit (-1, 100, choice (bowSwing));
     b.loose  = bowLoose->load() > 0.5f ? 1 : 0;
+    for (int i = 0; i < 3; ++i) b.parts[i] = bowParts[i]->load() > 0.5f;
     b.flair  = bowFlair->load() > 0.5f ? 1 : 0;
     b.seed   = juce::jmax (1, choice (bowSeed));
     b.automation = juce::jlimit (0, 2, choice (bowAuto));

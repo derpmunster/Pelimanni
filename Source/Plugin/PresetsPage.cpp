@@ -224,7 +224,7 @@ public:
         const auto small = letters (Size::small);
         if (text.isNotEmpty()) { print (g, text, 0.0f, 16.0f, small, Colours::print, Align::left, (float) getWidth()); return; }
         float x = 0.0f;
-        static const char* const meaning[] = { "", "Cut by the gate", "Its filter moves in time", "Plays a phrase (Tunebook)" };
+        static const char* const meaning[] = { "", "Cut by the gate", "Its filter moves in time", "Plays a tune (Tunebook)" };
         for (int i = 1; i < (int) Plays::count; ++i)
         {
             if ((marks >> i & 1u) == 0) continue;
@@ -334,14 +334,14 @@ PresetsPage::PresetsPage (PelimanniProcessor& p) : processor (p), presets (p.get
     };
     character = menu (940, 180, { "Any character" }, "Classic, morphing, unique or experimental, and characters of your own");
     ways = menu (1132, 188, { "All ways to play", "Played only", "Gates only", "Filter patterns only", "Tunebook only" },
-                 "Played: the notes sound as you hold them. The others play by themselves while you hold a key: a gate that cuts the sound, a filter that moves in time, or a phrase of Tunebook");
+                 "Played: the notes sound as you hold them. The others play by themselves while you hold a key: a gate that cuts the sound, a filter that moves in time, or a tune of Tunebook");
     search = &add<TextField> ({ 480, 129, 680, 28 }, "Search a name, a word from the description, a category", true);
     search->onTextChange = [this] { nearTo = -1; refilter(); };
     searchKeys = std::make_unique<SearchKeys> (*this);
     search->addKeyListener (searchKeys.get());
     playOnClick = &add<Lamp> ({ 1190, 129, 10, 28 }, "Play on click");
     playOnClick->setSize (playOnClick->bestWidth(), 28);
-    playOnClick->setTooltip ("A preset you click plays a note at once, or its own pattern or phrase. It stays quiet while the song plays or you hold a key");
+    playOnClick->setTooltip ("A preset you click plays a note at once, or its own pattern or tune. It stays quiet while the song plays or you hold a key");
     playOnClick->setToggleState (playOnClickFile().loadFileAsString().trim() != "Off", juce::dontSendNotification);
     playOnClick->onClick = [this]
     {
@@ -379,7 +379,7 @@ PresetsPage::PresetsPage (PelimanniProcessor& p) : processor (p), presets (p.get
     favourite->setSize (favourite->bestWidth(), 28);
     favourite->setTooltip ("Gives this preset a star, or takes it away");
     favourite->onClick = [this] { toggleFavourite(); };
-    hearButton = button (1500, 206, 144, "Hear it", "Plays the preset's own phrase, or a chord, until it ends or you click again. Every preset you choose meanwhile is heard the same way",
+    hearButton = button (1500, 206, 144, "Hear it", "Plays the preset's own tune, or a chord, until it ends or you click again. Every preset you choose meanwhile is heard the same way",
                          [this] { if (hearing) hearNothing(); else hear (true); });
     button (1656, 206, 144, "More like this", "The presets of the same category, those with the most similar settings first", [this] { moreLikeThis(); });
 

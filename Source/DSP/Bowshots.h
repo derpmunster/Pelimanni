@@ -112,7 +112,7 @@ struct BowNote                  // in ticks while written, in beats once a pass 
 inline double bowHeld (const BowNote& n, float scale) { return n.slurs ? n.len : (double) n.len * scale; }
 /** Its colour, 0..15, or -1 where it has none. */
 inline int bowColour (const BowNote& n) { return (int) (n.colour & kBowColour) - 1; }
-constexpr int kBowMost = 512;   // notes in one pass, Flair included
+constexpr int kBowMost = 768;   // notes in one pass, Flair included
 
 // The phrase as written, in ticks. Returns the count.
 inline int decodeBow (int index, BowNote* out, int most)
@@ -143,6 +143,7 @@ struct BowSettings
     int32_t loose = 0;     // a little human timing and loudness
     int32_t hold = 0;      // keeps the chord after you let go
     int32_t flair = 0, seed = 1;
+    bool    parts[3] { true, true, true };                       // which parts of a tune play: melody, chords, bass (BowPart)
     Part part[4] = { {4, 8, 2, 50}, {2, 16, 0, 50}, {1, 16, 0, 25}, {0, 4, 2, 100} };   // Fills, Variations, Repeats, Breaths
     // Bowshots' own (do not change the notes, only how they sound):
     float swell = 0.6f;    // 0 = notes start at full level, 1 = slow bloom from silence
@@ -165,7 +166,8 @@ struct BowSettings
     bool sameNotes (const BowSettings& o) const noexcept
     {
         if (on != o.on || phrase != o.phrase || key != o.key || scale != o.scale || octave != o.octave || speed != o.speed
-            || swing != o.swing || loose != o.loose || hold != o.hold || flair != o.flair || seed != o.seed)
+            || swing != o.swing || loose != o.loose || hold != o.hold || flair != o.flair || seed != o.seed
+            || parts[0] != o.parts[0] || parts[1] != o.parts[1] || parts[2] != o.parts[2])
             return false;
         for (int i = 0; i < 4; ++i)
             if (part[i].every != o.part[i].every || part[i].len != o.part[i].len || part[i].pos != o.part[i].pos || part[i].amount != o.part[i].amount)
@@ -204,8 +206,9 @@ struct BowDice { uint32_t s; float next() { s ^= s << 13; s ^= s >> 17; s ^= s <
 // of the song (or from the key press), so Flair falls on the same bars every time. Returns the count.
 inline int buildBowPass(const BowSettings& s, long pass, BowNote* out, int most) {
     const int index = std::clamp((int)s.phrase, 0, kNumBowPhrases - 1); const BowInfo& info = kBowPhrases[index];
-    const int bars = std::max(1, (int)info.bars), end = bars * 4 * kBowTicks, role = info.role; const bool parts = bowInParts(role), line = bowLine(role) || parts;
+    const int bars = std::max(1, info.ownBars()), end = info.bars * 4 * kBowTicks; const float barTicks = (float)end / (float)bars; const int role = info.role; const bool parts = bowInParts(role), line = bowLine(role) || parts;
     int n = decodeBow(index, out, most); if (!n) return 0;
+    if (parts && ! (s.parts[0] && s.parts[1] && s.parts[2])) { int k = 0; for (int i = 0; i < n; ++i) if (s.parts[(int)bowPartOf(out[i].colour)]) out[k++] = out[i]; n = k; if (!n) return 0; }
     // A phrase in parts: only the part that leads is varied, as a line; the others are put aside and come back below.
     BowNote others[kBowMost]; int numOthers = 0;
     if (parts) { int k = 0; for (int i = 0; i < n; ++i) if (out[i].colour & kBowLeads) out[k++] = out[i]; else others[numOthers++] = out[i]; n = k; }
@@ -221,7 +224,7 @@ inline int buildBowPass(const BowSettings& s, long pass, BowNote* out, int most)
         const BowSettings::Part& f = s.part[p]; if (f.every <= 0 || f.amount <= 0) continue;
         const long bar = pass * bars + b; if ((bar + 1) % f.every) continue; // the last bar of each group
         BowDice dice{bowHash((uint32_t)s.seed, (uint32_t)index, (uint32_t)bar, (uint32_t)p)}; const float amt = f.amount / 100.f;
-        const float w = std::clamp((int)f.len, 1, 16) * 3.f, b0 = b * 48.f, from = b0 + (f.pos == 0 ? 0 : f.pos == 1 ? 24 - w / 2 : 48 - w), to = from + w;
+        const float w = std::min(barTicks, std::clamp((int)f.len, 1, 16) * 3.f), b0 = b * barTicks, from = b0 + (f.pos == 0 ? 0 : f.pos == 1 ? .5f * barTicks - w / 2 : barTicks - w), to = from + w;
         auto inside = [&](int i) { return out[i].at >= from - .01f && out[i].at < to - .01f && !keep(i); };
         if (p == 0) { // Fills: a run into what comes next, or chords struck again
             int before = -1, after = -1; for (int i = 0; i < n; ++i) { if (out[i].at < from - .01f && (before < 0 || out[i].at > out[before].at)) before = i; if (out[i].at >= to - .01f && (after < 0 || out[i].at < out[after].at)) after = i; }
@@ -373,6 +376,7 @@ struct BowEvent
     float beats  = 0.0f;   // .. and how long it will be held
     bool  straight = false;    // .. and that it is played plainly (BowTouch)
     float pan = 0.0f;          // .. and where its part sits
+    int   part = -1;           // .. and which it is, where it is one of a tune (BowPart)
 };
 
 /**
@@ -667,7 +671,7 @@ private:
         const float plain = bowInParts (info.role) ? 0.55f + 0.45f * 0.78f : 1.0f;
         const float vel = std::clamp (x.vel * (0.55f + 0.45f * run.keyVelocity) / plain, 0.05f, 1.0f);
         const double start = std::max (run.beat, passStart + x.at), end = passStart + x.at + std::max (0.05, bowHeld (x, live.length));
-        starts[(size_t) startCount++] = { note, vel, start, end, bowLine (info.role), bowColour (x), x.turn, run.loop, x.touch };
+        starts[(size_t) startCount++] = { note, vel, start, end, bowLine (info.role), bowColour (x), x.turn, run.loop, x.touch, bowInParts (info.role) ? (int) bowPartOf (x.colour) : -1 };
     }
 
     void flushStarts (Events& ev, int& count) noexcept
@@ -684,7 +688,7 @@ private:
             }
             const int32_t key = kKeyBase + (int32_t) (nextKey++ & 0x0FFFFFFF);
             notes[(size_t) sounding] = { key, s.start, s.end, s.turn, s.pass, s.touch };
-            emit (ev, count, { BowEvent::Type::noteOn, key, s.note, s.velocity, s.colour, (float) (s.end - s.start), s.touch.straight(), live.isPlayed() ? s.touch.seat() : 0.0f });
+            emit (ev, count, { BowEvent::Type::noteOn, key, s.note, s.velocity, s.colour, (float) (s.end - s.start), s.touch.straight(), live.isPlayed() ? s.touch.seat() : 0.0f, s.part });
             emit (ev, count, { BowEvent::Type::volume, key, 0, swellGain (notes[(size_t) sounding]) });
             if (s.line) line = sounding;
             lastSpan = spanOf (notes[(size_t) sounding]);
@@ -695,7 +699,7 @@ private:
 
     static void emit (Events& ev, int& count, BowEvent e) noexcept { if (count < kMaxEvents) ev[(size_t) count++] = e; }
 
-    struct Start { int note; float velocity; double start, end; bool line; int colour, turn; long pass; BowTouch touch; };
+    struct Start { int note; float velocity; double start, end; bool line; int colour, turn; long pass; BowTouch touch; int part; };
 
     BowSettings live;
     double lanesAt = 0;

@@ -180,7 +180,7 @@ inline EngineParameters parametersFromValues (const std::map<std::string, float>
     b.length = value ("bowLegato", 0.95f);         b.octave = ivalue ("bowOctave", 0);
     b.hold = value ("bowLatch", 0) > 0.5f ? 1 : 0; b.key = ivalue ("bowKey", 0) - 1;
     b.scale = ivalue ("bowScale", 0);              b.swing = ivalue ("bowSwing", -1);
-    b.loose = value ("bowLoose", 0) > 0.5f ? 1 : 0; b.flair = value ("bowFlair", 0) > 0.5f ? 1 : 0;
+    b.loose = value ("bowLoose", 0) > 0.5f ? 1 : 0; b.parts[0] = value ("bowMelody", 1) > 0.5f; b.parts[1] = value ("bowChords", 1) > 0.5f; b.parts[2] = value ("bowBass", 1) > 0.5f; b.flair = value ("bowFlair", 0) > 0.5f ? 1 : 0;
     b.seed = std::max (1, ivalue ("bowSeed", 1));
     b.automation = ivalue ("bowAuto", 0);
     for (int i = 0; i < kBowLanes; ++i)

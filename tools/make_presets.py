@@ -7,7 +7,7 @@
 
 A preset is one line: its name, what it changes against the sound it is made from, and what it is for. Only what differs from a
 parameter's default is written. New presets go at the end of their group; names never change once they have been released."""
-import json, pathlib, subprocess, sys
+import json, pathlib, re, subprocess, sys
 from xml.sax.saxutils import quoteattr
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TRIMS = ROOT / "tools/preset_trims.json"
@@ -52,6 +52,7 @@ FIRST = dict(piano=8, bayan=6, digital=8)          # the register an instrument 
 def reeds(who, **k): return ALONE | dict(reedWho=WHO[who], reedRegister=FIRST.get(who, 1)) | k
 
 exec((ROOT / "tools/preset_list.py").read_text())
+exec((ROOT / "tools/preset_rows.py").read_text())
 
 # ---- Writing -------------------------------------------------------------------------------------------------------------------
 TARGET = -19.0                   # dB, the loudest 0.2 s of a chord (tools/preset_stats.cpp)

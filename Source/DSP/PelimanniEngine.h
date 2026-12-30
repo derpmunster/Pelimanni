@@ -750,7 +750,7 @@ private:
     {
         auto e = ofPhrase();
         if (ev.colour >= 0) e.colour = ev.colour;
-        e.straight = ev.straight;
+        e.straight = ev.straight; e.hand = ev.part + 1;
         e.pan = ev.pan;
         if (ev.colour >= 0 || targets.reeds.on) e.lasts = ev.beats * 60.0f / std::max (1.0f, bpm);
         return e;

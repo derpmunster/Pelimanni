@@ -243,8 +243,8 @@ public:
         print (g, "Whose work is in it", kFirst, lower, title, Colours::print);
         table (kFirst, lower, 160.0f, {
             { "JUCE 8", "Raw Material Software" },                { "VST3 SDK", "Steinberg" },
-            { "FL Studio SDK", "Image-Line" },                    { "Barlow", "The Barlow Project Authors" },
-            { "Almendra", "Ana Sanfelippo" } });
+            { "FL Studio SDK", "Image-Line" },                    { "Sofia Sans", "The Sofia Sans Project Authors" },
+            { "Familjen Grotesk", "The Familjen Grotesk Project Authors" }, { "Dela Gothic One (the name)", "The Dela Gothic Project Authors" } });
 
         print (g, "More about it", kSecond, lower, title, Colours::print);
         print (g, "A pelimanni is a Finnish folk musician who plays for dancers.", kSecond, line (lower, 0), body, Colours::soft);
@@ -290,8 +290,7 @@ void PelimanniEditor::Canvas::paint (juce::Graphics& g)
         g.fillRect (0, Grid::header - 1, kDesignWidth, 2);
         return;
     }
-    rooms->draw (g, page == play ? (int) Rooms::play : page);
-    if (page == play) { g.setGradientFill ({ juce::Colours::black.withAlpha (0.6f), 0.0f, 0.0f, juce::Colours::black.withAlpha (0.35f), 0.0f, 62.0f, false }); g.fillRect (0, 0, kDesignWidth, 62); }      // (words over the lanterns)
+    rooms->draw (g, page);
     if (getHeight() <= kDesignHeight) return;
     g.setGradientFill ({ Colours::well.darker (0.6f), 0.0f, (float) kDesignHeight, Colours::well, 0.0f, (float) getHeight(), false });     // the keyboard stands on soot
     g.fillRect (0, kDesignHeight, kDesignWidth, getHeight() - kDesignHeight);
@@ -406,7 +405,7 @@ void PelimanniEditor::buildHeader()
     const std::pair<const char*, const char*> words[] = {
         { "Synth",    "The sound: instrument, tone, envelopes and what moves them" },
         { "FX",       "Distortion, phaser, chorus, delay, reverb, equalizer and compressor, in any order" },
-        { "Tunebook", "Phrases in the key you hold, in time with the song" },
+        { "Tunebook", "Tunes in the key you hold, in time with the song" },
         { "Browser",  "Every preset: find one, hear it, load it, and save your own" },
         { "Play",     "The instrument, its sounds and tunes that fit" } };
     int x = 1068;

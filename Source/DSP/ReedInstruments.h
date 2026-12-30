@@ -43,6 +43,7 @@ struct ReedNature
     float opens = 0.5f;          // how much brighter it gets with pressure
     float unrest = 1.0f;         // how much its overtones move while it is held, against an accordion's
     float airs = 0.0f;           // dB: how much more of the air is heard beside it
+    float breath = 0.0f;         // blown, not pumped: the breath stirs every overtone (a harmonica 1), and then the pitch is still
 };
 
 /** The body: dB at twelve frequencies, 120 Hz and up, each half as high again as the one before (see BodyCurve). */

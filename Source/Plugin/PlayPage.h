@@ -57,7 +57,7 @@ private:
     std::array<Register*, dsp::kReedRegisterSlots> registers {};
     std::array<WordButton*, 5> leftRegisters {};
     Choice* left = nullptr; FineSetting* split = nullptr;
-    Knob *musette = nullptr, *hands = nullptr;
+    Knob *musette = nullptr, *hands = nullptr, *pumped = nullptr, *blown = nullptr; juce::Component* ledge = nullptr;
     WordButton *play = nullptr, *like = nullptr;
     juce::Label *soundCount = nullptr, *about = nullptr;
     int who = -1, lastPreset = -2, nearTo = -1;

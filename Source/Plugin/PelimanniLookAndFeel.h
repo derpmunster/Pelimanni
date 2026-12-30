@@ -32,11 +32,10 @@
     of the legend that says how the players play each colour, so that it can be
     read against the piano roll at a glance.
 
-    Letters: Barlow Semi Condensed (SIL Open Font License 1.1, Resources/Fonts/
-    OFL-Barlow.txt), embedded so the window looks the same on every computer, in
-    four sizes and three weights, with figures of equal width. The name is set in
-    Almendra in every look; in the Scene the name of the preset and the titles are too
-    (SIL Open Font License 1.1).
+    Letters: Sofia Sans Semi Condensed, embedded so the window looks the same on
+    every computer, in four sizes and three weights, with figures of equal width.
+    In the Scene the name of the preset and the titles are in Familjen Grotesk (both
+    SIL Open Font License 1.1, Resources/Fonts/OFL-*.txt).
   ==============================================================================
 */
 #pragma once
@@ -68,10 +67,10 @@ struct Palette
 inline constexpr juce::uint32 kPalettes[][27] = {
     // panel      plate       well        stripe      raised      print       soft        off         line        rule        grid        area        bar         gold
     // red        ember       glow        white       knob        pointer     ivory       disc        onIvory     onGold      name        nameFoot    careful
-    { 0xff2d1f18, 0xff713b23, 0xff150e0b, 0xff241812, 0xff7a4a1a, 0xfff8ecdb, 0xffd8bd9e, 0xff9c8873, 0xff94694a, 0xffd79a5a, 0xff33231a, 0xff5a2c14, 0xff8a5330, 0xffffbc42,
-      0xfff0341f, 0xffb8330f, 0xffff7d1f, 0xffffedb5, 0xff8a5a30, 0xff1a0e08, 0xfff8ecdb, 0xff1d130e, 0xff2d1f18, 0xff2d1f18, 0xffffe0a0, 0xffd99a3c, 0xffb3230f },
-    { 0xff1d1714, 0xff2b221d, 0xff100c0a, 0xff181310, 0xff1d574a, 0xfffbf5ec, 0xffdccdbd, 0xffa39383, 0xff93806f, 0xffc08a55, 0xff372d27, 0xff4a2a16, 0xffa36c45, 0xffffb938,
-      0xffe8503a, 0xffc25a1c, 0xffff8c2e, 0xffffe9ad, 0xff40342c, 0xfffbf5ec, 0xfff3ebdf, 0xff0c0908, 0xff1d1714, 0xff1d1714, 0xffffdc96, 0xffe6a84a, 0xff8f1d13 },
+    { 0xff12292f, 0xff5e1f16, 0xff0b1c21, 0xff12282f, 0xffa8382a, 0xfff7f0e0, 0xffd8d6c6, 0xff8fa09d, 0xff5f7f80, 0xffe6e0d2, 0xff1d3a41, 0xff1d4f57, 0xff3c7c83, 0xffffc748,
+      0xffff5a3c, 0xffc4511f, 0xffff9a3c, 0xfffff0c4, 0xff22484f, 0xfff7f0e0, 0xfff7f0e0, 0xff10181a, 0xff12292f, 0xff1c1408, 0xfffff6e2, 0xffffd27a, 0xffa52a1a },
+    { 0xff151d20, 0xff1e2a2e, 0xff0c1214, 0xff121a1c, 0xff8a2f22, 0xfff7f3ea, 0xffd3d6d0, 0xff95a3a4, 0xff74898c, 0xffd99a6a, 0xff27353a, 0xff1c4650, 0xff46808a, 0xffffc748,
+      0xffff6a4e, 0xffc4511f, 0xffff9a3c, 0xfffff0c4, 0xff2b3a3f, 0xfff7f3ea, 0xfff1ece0, 0xff0a0e10, 0xff151d20, 0xff1c1408, 0xfffff6e2, 0xffffd27a, 0xff8f1d13 },
     { 0xfff3eee6, 0xffe4dacb, 0xfffffdf9, 0xffebe3d8, 0xffb9ddd0, 0xff1b1410, 0xff463a31, 0xff6a5d52, 0xff83715f, 0xff8a5524, 0xffdcd2c5, 0xffefcfa9, 0xffa8683a, 0xff9e4300,
       0xffc4201a, 0xffb8691a, 0xffa85200, 0xff7a2c00, 0xfffffdf9, 0xff1b1410, 0xfffffdf9, 0xff2b221c, 0xff1b1410, 0xfffffdf9, 0xff8a4a12, 0xff5e2f0a, 0xffffc2b8 } };
 
@@ -143,24 +142,22 @@ namespace Grid
 }
 
 //==============================================================================
-/** The rooms of the Scene, one for each page, shared while any window is open. Knobs, frames and the hearth are in the picture,
-    at the places the pages give them (tools/look/hall.py). Only what the screen needs is kept: the pictures are twice as large. */
+/** The rooms of the Scene, one for each page, shared while any window is open: a tanssilava behind the Play page, its painted boards
+    behind the others (tools/look/pavilion.py). Only what the screen needs is kept: the pictures are larger. */
 class Rooms
 {
 public:
-    enum Which { synth = 0, fx, runs, presets, bareBoards, blendBoards, windBoards, play, count };       // the boards: behind the other tabs of the players
-    inline static const juce::Rectangle<int> boards { 24, 156, 432, 320 };                           // where they lie on the Synth page
+    enum Which { synth = 0, fx, runs, presets, play, count };        // (the pages, in their order)
 
-    /** Draws one, so that its left upper corner is that of the design, or of the boards. Drawing it is copying, but for the first time at a size. */
+    /** Draws one, so that its left upper corner is that of the design. Drawing it is copying, but for the first time at a size. */
     void draw (juce::Graphics& g, int which)
     {
         const float scale = g.getInternalContext().getPhysicalPixelScaleFactor();
         auto& room = rooms[(size_t) juce::jlimit (0, (int) count - 1, which)];
-        const bool whole = which < bareBoards || which == play;
-        const int w = juce::roundToInt ((whole ? 1840.0f : (float) boards.getWidth()) * scale), h = juce::roundToInt ((whole ? 880.0f : (float) boards.getHeight()) * scale);
+        const int w = juce::roundToInt (1840.0f * scale), h = juce::roundToInt (880.0f * scale);
         if (room.getWidth() != w || room.getHeight() != h) room = unpacked (which).rescaled (w, h, juce::Graphics::highResamplingQuality);
         g.setOpacity (1.0f);
-        g.drawImageTransformed (room, juce::AffineTransform::scale (1.0f / scale).translated (whole ? 0.0f : (float) boards.getX(), whole ? 0.0f : (float) boards.getY()));
+        g.drawImageTransformed (room, juce::AffineTransform::scale (1.0f / scale));
     }
 
 private:
@@ -168,10 +165,8 @@ private:
     {
         if (which == last && ! picture.isNull()) return picture;
         const std::pair<const char*, int> files[count] = {
-            { BinaryData::synth_jpg, BinaryData::synth_jpgSize },           { BinaryData::fx_jpg, BinaryData::fx_jpgSize },
-            { BinaryData::runs_jpg, BinaryData::runs_jpgSize },             { BinaryData::presets_jpg, BinaryData::presets_jpgSize },
-            { BinaryData::panel_bare_jpg, BinaryData::panel_bare_jpgSize }, { BinaryData::panel_blend_jpg, BinaryData::panel_blend_jpgSize },
-            { BinaryData::panel_wind_jpg, BinaryData::panel_wind_jpgSize },  { BinaryData::play_jpg, BinaryData::play_jpgSize } };
+            { BinaryData::synth_jpg, BinaryData::synth_jpgSize }, { BinaryData::fx_jpg, BinaryData::fx_jpgSize }, { BinaryData::runs_jpg, BinaryData::runs_jpgSize },
+            { BinaryData::presets_jpg, BinaryData::presets_jpgSize }, { BinaryData::play_jpg, BinaryData::play_jpgSize } };
         last = which;
         return picture = juce::ImageFileFormat::loadFrom (files[which].first, (size_t) files[which].second);
     }
@@ -218,10 +213,10 @@ struct Typefaces
 {
     static juce::Typeface::Ptr load (const char* data, int size) { return juce::Typeface::createSystemTypefaceFor (data, (size_t) size); }
 
-    std::array<juce::Typeface::Ptr, 3> faces { load (BinaryData::BarlowSemiCondensedRegular_ttf,  BinaryData::BarlowSemiCondensedRegular_ttfSize),
-                                               load (BinaryData::BarlowSemiCondensedMedium_ttf,   BinaryData::BarlowSemiCondensedMedium_ttfSize),
-                                               load (BinaryData::BarlowSemiCondensedSemiBold_ttf, BinaryData::BarlowSemiCondensedSemiBold_ttfSize) };
-    juce::Typeface::Ptr title { load (BinaryData::AlmendraBold_ttf, BinaryData::AlmendraBold_ttfSize) };
+    std::array<juce::Typeface::Ptr, 3> faces { load (BinaryData::SofiaSansSemiCondensedRegular_ttf,  BinaryData::SofiaSansSemiCondensedRegular_ttfSize),
+                                               load (BinaryData::SofiaSansSemiCondensedMedium_ttf,   BinaryData::SofiaSansSemiCondensedMedium_ttfSize),
+                                               load (BinaryData::SofiaSansSemiCondensedSemiBold_ttf, BinaryData::SofiaSansSemiCondensedSemiBold_ttfSize) };
+    juce::Typeface::Ptr title { load (BinaryData::FamiljenGroteskBold_ttf, BinaryData::FamiljenGroteskBold_ttfSize) };
     std::vector<juce::Font> plain, scenic;      // size by size, three weights each
 
     Typefaces()
@@ -331,13 +326,38 @@ inline void drawSign (juce::Graphics& g, juce::Rectangle<float> r, juce::Colour 
     g.fillPath (p);
 }
 
-/** The name, 182 units wide and 39 high at scale 1, standing on its baseline. */
+/** The name, drawn after the letters of Dela Gothic One (SIL Open Font License 1.1), 182 units wide and 39 high at scale 1, standing on its baseline. */
 inline void drawName (juce::Graphics& g, juce::Point<float> baselineLeft, float scale)
 {
     static const juce::Path name = []
     {
-        juce::GlyphArrangement line; line.addLineOfText (nameLetters (40.0f), "Pelimanni", 0.0f, 0.0f);
-        juce::Path p; line.createPath (p);
+        juce::Path p; p.restoreFromString (
+            "a m 494 -725 q 693 -725 771 -654.5 q 849 -584 849 -456 q 849 -368 818 -306.5 q 787 -245 709 -210.5 q 631 -176 494 -176 l 286 -176 l 286 0 l 40 0 q 48 "
+            "-194 48 -363 q 48 -532 40 -726 l 286 -726 l 286 -725 z m 424 -369 q 507 -369 548.5 -375.5 q 590 -382 606.5 -399 q 623 -416 623 -449 q 623 -482 607.5 "
+            "-498.5 q 592 -515 550.5 -521 q 509 -527 424 -527 l 286 -527 l 286 -369 z m 1444 -250 l 1118 -250 q 1126 -206 1157.5 -178.5 q 1189 -151 1247 -151 q "
+            "1289 -151 1326 -167.5 q 1363 -184 1385 -214 q 1452 -181 1563 -143 q 1532 -73 1450.5 -31.5 q 1369 10 1238 10 q 1068 10 986.5 -68.5 q 905 -147 905 -275 "
+            "q 905 -400 986 -478 q 1067 -556 1238 -556 q 1340 -556 1415 -522 q 1490 -488 1530 -427.5 q 1570 -367 1570 -289 q 1570 -263 1568 -250 z m 1125 -334 l "
+            "1361 -334 q 1349 -366 1322 -385.5 q 1295 -405 1252 -405 q 1202 -405 1170 -386 q 1138 -367 1125 -334 z m 1860 -216 q 1860 -67 1862 0 l 1626 0 l 1627 "
+            "-113 q 1629 -299 1629 -400 q 1629 -496 1627 -672 l 1626 -780 l 1862 -780 q 1860 -638 1860 -548 q 1860 -448 1861 -400 q 1860 -340 1860 -216 z m 1938 "
+            "-717 q 1938 -766 1968.5 -798 q 1999 -830 2062 -830 q 2122 -830 2154 -797.5 q 2186 -765 2186 -717 q 2186 -667 2155 -636 q 2124 -605 2062 -605 q 1999 "
+            "-605 1968.5 -636 q 1938 -667 1938 -717 z m 1946 0 q 1953 -161 1953 -266 q 1953 -391 1945 -546 l 2185 -546 q 2177 -397 2177 -266 q 2177 -156 2184 0 z "
+            "m 3037 0 q 3045 -131 3045 -271 q 3045 -316 3022.5 -341.5 q 3000 -367 2963 -367 q 2929 -367 2904.5 -337 q 2880 -307 2880 -250 l 2880 -251 q 2880 -74 "
+            "2885 0 l 2660 0 q 2666 -147 2666 -271 q 2666 -315 2644.5 -341 q 2623 -367 2590 -367 q 2555 -367 2531.5 -337.5 q 2508 -308 2504 -257 q 2502 -181 2502 "
+            "-149 q 2502 -81 2506 0 l 2267 0 q 2275 -144 2275 -272 q 2275 -400 2267 -546 q 2333 -543 2368 -543 q 2405 -543 2469 -546 l 2499 -398 q 2522 -479 2572 "
+            "-517.5 q 2622 -556 2687 -556 q 2765 -556 2814.5 -513 q 2864 -470 2876 -401 q 2899 -472 2953 -514 q 3007 -556 3076 -556 q 3166 -556 3217 -495.5 q 3268 "
+            "-435 3268 -330 l 3268 -164 q 3268 -51 3270 0 z m 3987 -166 q 3987 -132 3995 -118 q 4003 -104 4027 -98 l 4023 -4 q 3991 1 3967.5 3 q 3944 5 3905 5 q "
+            "3819 5 3791 -33.5 q 3763 -72 3763 -132 l 3763 -157 q 3734 -75 3678.5 -35 q 3623 5 3537 5 q 3437 5 3386.5 -35 q 3336 -75 3336 -154 q 3336 -219 3379 "
+            "-256 q 3422 -293 3512 -307 q 3436 -361 3360 -401 q 3420 -477 3497 -516.5 q 3574 -556 3684 -556 q 3838 -556 3912.5 -489.5 q 3987 -423 3987 -285 z m "
+            "3545 -312 q 3605 -319 3695 -319 q 3732 -319 3747 -328 q 3762 -337 3762 -351 q 3762 -363 3747 -371.5 q 3732 -380 3705 -380 q 3654 -380 3615 -363 q "
+            "3576 -346 3545 -312 z m 3763 -236 l 3763 -262 q 3739 -250 3710 -243.5 q 3681 -237 3640 -231 l 3604 -225 q 3548 -214 3548 -187 q 3548 -158 3600 -158 q "
+            "3656 -158 3701 -179.5 q 3746 -201 3763 -236 z m 4463 0 q 4469 -147 4469 -271 q 4469 -315 4447.5 -341 q 4426 -367 4393 -367 q 4360 -367 4337 -337.5 q "
+            "4314 -308 4310 -257 q 4308 -181 4308 -149 q 4308 -81 4312 0 l 4073 0 q 4081 -144 4081 -272 q 4081 -400 4073 -546 q 4139 -543 4174 -543 q 4211 -543 "
+            "4275 -546 l 4304 -399 q 4327 -479 4376 -517.5 q 4425 -556 4490 -556 q 4550 -556 4594 -529.5 q 4638 -503 4660.5 -458 q 4683 -413 4683 -357 l 4683 -213 "
+            "q 4683 -80 4688 0 z m 5144 0 q 5150 -147 5150 -271 q 5150 -315 5128.5 -341 q 5107 -367 5074 -367 q 5041 -367 5018 -337.5 q 4995 -308 4991 -257 q 4989 "
+            "-181 4989 -149 q 4989 -81 4993 0 l 4754 0 q 4762 -144 4762 -272 q 4762 -400 4754 -546 q 4820 -543 4855 -543 q 4892 -543 4956 -546 l 4985 -399 q 5008 "
+            "-479 5057 -517.5 q 5106 -556 5171 -556 q 5231 -556 5275 -529.5 q 5319 -503 5341.5 -458 q 5364 -413 5364 -357 l 5364 -213 q 5364 -80 5369 0 z m 5445 "
+            "-717 q 5445 -766 5475.5 -798 q 5506 -830 5569 -830 q 5629 -830 5661 -797.5 q 5693 -765 5693 -717 q 5693 -667 5662 -636 q 5631 -605 5569 -605 q 5506 "
+            "-605 5475.5 -636 q 5445 -667 5445 -717 z m 5453 0 q 5460 -161 5460 -266 q 5460 -391 5452 -546 l 5692 -546 q 5684 -397 5684 -266 q 5684 -156 5691 0 z ");
         p.applyTransform (juce::AffineTransform::scale (juce::jmin (184.0f / p.getBounds().getWidth(), 38.0f / p.getBounds().getHeight())));
         return p;
     }();

@@ -38,6 +38,7 @@ struct NoteExpression
     float lasts          = 0.0f;   // seconds the note will be held, where the host knows it when the note starts (0: it does not)
     float part           = 1.0f;   // how much of its level the note has as one of a chord that a single key plays (Hits.h)
     bool  straight       = false;  // the players leave out every ornament here (a phrase of Bowshots says so)
+    int   hand           = 0;      // 0: whichever the key falls to. Of a tune: 1 the right one, 2 the left one's chords, 3 its basses
     float swell          = 0.0f;   // dB: how much harder (or softer) the players blow this note at this moment, and ..
     float vibrato        = 1.0f;   // .. how much of their vibrato it has (both from a phrase of Bowshots in parts)
 };

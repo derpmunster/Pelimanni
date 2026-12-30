@@ -86,15 +86,15 @@ if (PELIMANNI_BUILD_PLUGIN)
 
     # The factory presets: one bank, written by tools/make_presets.py
     set (PELIMANNI_PRESET_FILES "${CMAKE_CURRENT_SOURCE_DIR}/Presets/Factory.jbank")
-    # Fonts: Barlow Semi Condensed, Almendra (SIL Open Font License 1.1, Resources/Fonts/OFL-*.txt)
+    # Fonts: Sofia Sans Semi Condensed, Familjen Grotesk (SIL Open Font License 1.1, Resources/Fonts/OFL-*.txt)
     set (PELIMANNI_FONT_FILES
-        "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Fonts/BarlowSemiCondensed-Regular.ttf"
-        "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Fonts/BarlowSemiCondensed-Medium.ttf"
-        "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Fonts/BarlowSemiCondensed-SemiBold.ttf"
-        "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Fonts/Almendra-Bold.ttf")
+        "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Fonts/SofiaSansSemiCondensed-Regular.ttf"
+        "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Fonts/SofiaSansSemiCondensed-Medium.ttf"
+        "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Fonts/SofiaSansSemiCondensed-SemiBold.ttf"
+        "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Fonts/FamiljenGrotesk-Bold.ttf")
     # The rooms of the Scene, one for each page (rendered by tools/look/hall.py)
     set (PELIMANNI_ROOM_FILES)
-    foreach (room synth fx runs presets panel_bare panel_blend panel_wind play inst_piano inst_button inst_square inst_harp inst_chromatic inst_melodica inst_electric)
+    foreach (room synth fx runs presets play inst_piano inst_button inst_square inst_harp inst_chromatic inst_melodica inst_electric)
         list (APPEND PELIMANNI_ROOM_FILES "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Look/${room}.jpg")
     endforeach()
     foreach (who piano button square harp chromatic melodica electric)

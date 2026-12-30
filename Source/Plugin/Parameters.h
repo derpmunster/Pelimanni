@@ -140,6 +140,7 @@ namespace ParamIDs
     inline constexpr auto bowScale     = "bowScale";
     inline constexpr auto bowSwing     = "bowSwing";
     inline constexpr auto bowLoose     = "bowLoose";
+    inline constexpr const char* bowParts[] { "bowMelody", "bowChords", "bowBass" };
     inline constexpr auto bowFlair     = "bowFlair";
     inline constexpr auto bowSeed      = "bowSeed";
     // Flair parts n = 1..4 (Fills, Variations, Repeats, Breaths): "bowF1Every", "bowF1Len", "bowF1Pos", "bowF1Amt"
@@ -218,7 +219,7 @@ private:
     std::atomic<float> *gateOn, *gateDiv, *gateSteps, *gateDepth, *gateLength, *gateSwing, *gateAttack, *gateRelease;
     std::array<std::atomic<float>*, dsp::kGateMaxSteps> gateStep {};
     std::atomic<float> *bowOn, *bowPhrase, *bowRate, *bowSwell, *bowLegato, *bowOctave, *bowLatch,
-                       *bowKey, *bowScale, *bowSwing, *bowLoose, *bowFlair, *bowSeed, *bowAuto;
+                       *bowKey, *bowScale, *bowSwing, *bowLoose, *bowFlair, *bowSeed, *bowAuto, *bowParts[3];
     std::array<std::atomic<float>*, 4> bowFEvery {}, bowFLen {}, bowFPos {}, bowFAmt {}, bowLTo {}, bowLShape {}, bowLOver {}, bowLAmt {};
 
     std::array<std::atomic<float>*, dsp::fx::kNumFxParams> fxValue {};

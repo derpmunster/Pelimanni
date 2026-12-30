@@ -1,8 +1,9 @@
-"""Makes the files of Resources/Look for the Play page from what pavilion.py and instruments.py rendered: python3 tools/look/pack.py <folder with play_f.png and f_*.png>
+"""Makes the files of Resources/Look from what pavilion.py and instruments.py rendered: python3 tools/look/pack.py <folder with play.png and f_*.png>
 An instrument becomes a JPEG for its colors and a small PNG for what is not there."""
 import sys, pathlib, numpy as np; from PIL import Image
 src = pathlib.Path(sys.argv[1]); dst = pathlib.Path(__file__).resolve().parents[2] / 'Resources' / 'Look'
-if (src / 'play_f.png').exists(): Image.open(src / 'play_f.png').convert('RGB').resize((2760, 1320), Image.LANCZOS).save(dst / 'play.jpg', quality=92, subsampling=0)
+for room in ('play', 'synth', 'fx', 'runs', 'presets'):
+    if (src / f'{room}.png').exists(): Image.open(src / f'{room}.png').convert('RGB').resize((2760, 1320), Image.LANCZOS).save(dst / f'{room}.jpg', quality=92, subsampling=0)
 for who in ('piano', 'button', 'square', 'harp', 'chromatic', 'melodica', 'electric'):
     f = src / f'f_{who}.png'
     if not f.exists(): continue

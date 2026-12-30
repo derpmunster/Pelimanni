@@ -125,13 +125,20 @@ public:
         const auto& I = reedInstrumentAt (want.choice);
         const int color = clampi (e.colour, 0, 15); const int lane = clampi (want.lanes[(size_t) color], 0, (int) ReedLane::count - 1);
         letGo (key, true);                                                                    // (the same key again: its old note ends)
-        const bool left = I.leftRegisters > 0 && want.leftHand != (int) LeftHand::off && (note < want.split || lane == (int) ReedLane::left);
-        const bool standard = left && want.leftHand == (int) LeftHand::standard;
+        const bool left = I.leftRegisters > 0 && e.hand != 1 && (e.hand > 1 || lane == (int) ReedLane::left || (want.leftHand != (int) LeftHand::off && note < want.split));
+        const bool written = left && (e.hand > 1 || lane == (int) ReedLane::left);              // (every note is there as it is written: nothing makes a chord of one key)
+        const bool standard = left && ! written && want.leftHand == (int) LeftHand::standard;
         auto& c = colors[(size_t) color]; const float since = (float) (clock - c.last); c.last = clock;
         const Read r = read (I, lane, velocity, e, since);
         if (standard && note >= want.split - 12)
         {
             chordKey (I, key, note, velocity, e, r);
+            return;
+        }
+        if (written && I.left == reeds::bass && (e.hand == 2 || (e.hand == 0 && note >= 50)))       // a note of a chord: on the chord reeds, which lie in one octave
+        {
+            add (I, key, 55 + ((note - 55) % 12 + 12) % 12, velocity, e, r, true, ReedRegister { "", (uint8_t) (rM | rH), 0 }, 0.62f, false);
+            pushAir (1, velocity, r, false);
             return;
         }
         // One mouth, one tongue: on a harmonica a note that begins under another one is slurred to it, the next hole on the same breath.
@@ -222,17 +229,17 @@ private:
     //==============================================================================
     Read read (const ReedInstrument& I, int lane, float velocity, const NoteExpression& e, float since) noexcept
     {
-        Read r; const bool reads = lane == (int) ReedLane::automatic, harp = I.family == ReedFamily::harmonica;
+        Read r; const bool reads = lane == (int) ReedLane::automatic, harp = I.family == ReedFamily::harmonica, slides = want.choice == idChromatic;      // (a chromatic one has a button: half a step and back)
         const float accent = clampf ((velocity - 0.78f) * 5.0f, 0.0f, 1.0f), much = 0.4f + 1.2f * want.frills;
         r.push = clampf (want.bite * (0.35f + 1.1f * velocity) + 0.25f * accent, 0.0f, 1.0f);
         const auto give = [&] (ReedFrill f)
         {
             switch (f)
             {
-                case ReedFrill::grace: r.grace = harp ? -2.0f : -1.0f; break;
-                case ReedFrill::trill: r.trill = 2.0f; break;
+                case ReedFrill::grace: r.grace = harp && ! slides ? -2.0f : -1.0f; break;
+                case ReedFrill::trill: r.trill = slides ? 1.0f : harp ? 3.0f : 2.0f; break;
                 case ReedFrill::shake: r.shake = std::min (1.0f, much); break;
-                case ReedFrill::bend:  r.bendFrom = -0.9f * much * (harp ? 1.3f : 0.5f); r.bendFor = harp ? 0.13f : 0.16f; break;
+                case ReedFrill::bend:  r.bendFrom = harp ? -0.72f * much * (1.0f + 0.25f * rng.nextBipolar()) : -0.45f * much; r.bendFor = harp ? 0.044f * (1.0f + 0.25f * rng.nextBipolar()) : 0.16f; break;
                 case ReedFrill::fall:  r.fall = -1.0f * much; break;
                 case ReedFrill::wah:   r.wah = std::min (1.0f, much); break;
                 case ReedFrill::rough: r.rough = std::min (1.0f, much); break;
@@ -353,7 +360,7 @@ private:
         if (playing) tail = (int) ((want.chamber > 0.0f ? Chamber::kRings : 0.45f) * sr / (float) block); else if (tail > 0) --tail;
         if (! playing && tail == 0) { for (auto& h : hand) { h.kpa = h.hit = 0.0f; h.sound = 0; } return; }
         const auto& I = reedInstrumentAt (want.choice); const bool one = I.oneBreath > 0.5f, harp = I.family == ReedFamily::harmonica;
-        ReedNature nature = I.nature; float curve[kBodyPoints]; std::copy (I.body, I.body + kBodyPoints, curve);
+        ReedNature nature = I.nature; nature.breath = harp ? 1.0f : 0.0f; float curve[kBodyPoints]; std::copy (I.body, I.body + kBodyPoints, curve);
         if (want.other >= 0 && want.other < kReedInstruments && want.morph > 0.0f)
         {
             const auto& O = reedInstrumentAt (want.other); const float m = clampf (want.morph, 0.0f, 1.0f); const auto mix = [m] (float& a, float b) { a += m * (b - a); };
@@ -398,15 +405,16 @@ private:
             // Its pitch: a bend is the finger's, the lips', or the pressure's own.
             float bend = n.bend; if (want.bends == (int) ReedBends::real) bend = realBend (I, n.note, bend);
             float goes = 0.0f;
-            if (n.how.bendFrom != 0.0f) goes += n.how.bendFrom * std::exp (-3.0f * age / n.how.bendFor);
+            if (n.how.bendFrom != 0.0f) goes += n.how.bendFrom * (harp ? std::exp (-std::pow (age / n.how.bendFor, 1.6f)) : std::exp (-3.0f * age / n.how.bendFor));      // (185 slides of recorded harmonicas: .6 of a half step in 50 ms, most of it early)
             if (n.how.fall != 0.0f && n.held && e.lasts > 0.0f) goes += n.how.fall * clampf ((age - e.lasts + 0.22f) / 0.22f, 0.0f, 1.0f);
-            goes += 0.01f * deep * wave * (harp ? 14.0f : 3.0f); n.sways = goes;
+            goes += 0.01f * deep * wave * (harp ? 6.0f : 3.0f); n.sways = goes;
             float step = 0.0f;
             if (n.how.grace != 0.0f && age < 0.045f) step = n.how.grace;
             if (n.how.trill != 0.0f && age > 0.09f) step = std::fmod (age * (6.5f + 2.5f * want.frills), 1.0f) < 0.5f ? n.how.trill : 0.0f;
             if (step != n.offset) { n.offset = step; for (int i = 0; i < n.rows; ++i) n.reed[i].change (0.6f); }
             wah = std::max (wah, n.how.wah); rough = std::max (rough, n.how.rough * (n.held ? 1.0f : 0.0f));
-            const float softer = bend + goes < -0.05f && want.bends == (int) ReedBends::real ? dbToGain (-3.0f * std::min (2.0f, -(bend + goes))) : 1.0f;
+            const float bent = harp ? std::max (0.0f, -(bend + goes) - 0.05f) : 0.0f;                                                         // (a reed drawn down by the mouth is softer and darker)
+            const float softer = harp ? dbToGain (-4.0f * std::min (2.0f, bent)) : bend + goes < -0.05f && want.bends == (int) ReedBends::real ? dbToGain (-3.0f * std::min (2.0f, -(bend + goes))) : 1.0f;
             float own[2][kBlock]; std::fill (own[0], own[0] + block, 0.0f); bool any = false, boxedHere = false; if (n.in != 0) std::fill (own[1], own[1] + block, 0.0f);
             const bool open = n.held; const float ring = 1.0f; (void) ring;
             for (int i = 0; i < n.rows; ++i)
@@ -416,7 +424,7 @@ private:
                 const float sinks = nature.sinks * (0.7f + 0.5f * clampf ((60.0f - key) / 24.0f, -0.8f, 1.6f)) * (kpa - 1.0f);
                 ask.midi = key + n.tuned[i] + bend + goes + n.modBend + want.tune - 0.01f * sinks; ask.kpa = kpa; ask.open = open; ask.unrest = life; if (want.choice == idTransistor || want.choice == idTubeAccordion) ask.tab = electricTab (rowsOf (n));
                 const bool synthRow = want.choice == idSynthAccordion && n.row[i] != rowMiddle; if (synthRow) { ask.tab = 2.0f; ask.midi += 0.01f * sinks; ask.unrest = 0.15f * life; }      // (its module stands in tune whatever the bellows do)
-                ask.bright = n.bright[i] + 2.2f * (want.bright - 0.5f) + 1.2f * (n.timbre - 0.5f) + 0.35f * n.modBright;
+                ask.bright = n.bright[i] + 2.2f * (want.bright - 0.5f) + 1.2f * (n.timbre - 0.5f) + 0.35f * n.modBright - 0.45f * std::min (2.0f, bent);
                 ask.gain = n.level[i] * kGain * n.share * rowGain (n, i);
                 const bool in = ((n.in >> n.row[i]) & 1) != 0; boxedHere = boxedHere || in;
                 #if defined (PELIMANNI_WORKED_OUT_REEDS)
@@ -440,7 +448,7 @@ private:
         // ---- Air and wood ---------------------------------------------------------
         for (int s = 0; s < 2; ++s)
         {
-            auto& h = hand[one ? 0 : s]; const float level = kGain * 0.0048f * dbToGain (40.0f * (want.air - 0.35f) + nature.airs) * (want.air > 0.001f ? 1.0f : 0.0f) * std::sqrt (std::min (6.0f, flowing[s])) * h.kpa * (1.0f + 3.0f * h.hit);
+            auto& h = hand[one ? 0 : s]; const float level = kGain * 0.0048f * dbToGain (40.0f * (want.air - 0.35f) + nature.airs - 17.0f * nature.breath) * (want.air > 0.001f ? 1.0f : 0.0f) * std::sqrt (std::min (6.0f, flowing[s])) * h.kpa * (1.0f + 3.0f * h.hit);
             const float step = (level - airNow[s]) / (float) block, k1 = 1.0f - std::exp (-kTwoPi * (one && nature.airs > 0.0f ? 4200.0f : 1500.0f) / sr), k2 = 1.0f - std::exp (-kTwoPi * (one && nature.airs > 0.0f ? 900.0f : 160.0f) / sr);
             if (level > 1.0e-7f || airNow[s] > 1.0e-7f) for (int i = 0; i < block; ++i) { airNow[s] += step; hiss1[s] += k1 * (rng.nextBipolar() - hiss1[s]); hiss2[s] += k2 * (hiss1[s] - hiss2[s]); const float v = 6.0f * airNow[s] * (hiss1[s] - hiss2[s]); bus[s][0][i] += (s == 1 ? 1.2f : 0.8f) * v; bus[s][1][i] += (s == 1 ? 0.8f : 1.2f) * v; }
             airNow[s] = level;

@@ -397,14 +397,16 @@ void Knob::paint (juce::Graphics& g)
         g.strokePath (arc, juce::PathStrokeType (s.ringWidth));
     }
     const auto tip = middle.getPointOnCircumference (s.pointerOut, angleOf (place())), foot = middle.getPointOnCircumference (s.pointerIn, angleOf (place()));
-    if (Looks::scenic())                                                                                     // the face is in the picture, light or dark: the pointer is pale and lies in a dark groove
+    if (Looks::scenic())                       // bakelite in a thin ring of metal, with a groove of white paint
     {
-        if (active) { g.setColour (Colours::white.withAlpha (0.16f)); g.fillEllipse (juce::Rectangle<float> (s.disc * 2.0f, s.disc * 2.0f).withCentre (middle)); }
-        juce::Path groove; groove.startNewSubPath (foot); groove.lineTo (tip);
-        g.setColour (ink (Colours::pointer));
-        g.strokePath (groove, juce::PathStrokeType (s.pointerWidth + 2.6f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
-        g.setColour (ink (Colours::print));
-        g.strokePath (groove, juce::PathStrokeType (s.pointerWidth - 0.6f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
+        const float R = s.disc; const auto disc = [&] (float radius, float down = 0.0f) { return juce::Rectangle<float> (radius * 2.0f, radius * 2.0f).withCentre (middle.translated (0.0f, down)); };
+        const float strength = ink (Colours::print).getFloatAlpha();
+        g.setColour (juce::Colours::black.withAlpha (0.30f * strength)); g.fillEllipse (disc (R + 1.0f, R * 0.14f));
+        g.setGradientFill ({ Colours::print.withAlpha (0.95f * strength), middle.translated (0.0f, -R), Colours::off.withAlpha (0.9f * strength), middle.translated (0.0f, R), false }); g.fillEllipse (disc (R));
+        juce::ColourGradient face (Colours::knob.brighter (active ? 0.55f : 0.30f), middle.translated (-R * 0.35f, -R * 0.55f), Colours::disc, middle.translated (R * 0.3f, R * 0.95f), true);
+        g.setGradientFill (face); g.fillEllipse (disc (R - juce::jmax (1.5f, R * 0.07f)));
+        g.setColour (ink (Colours::pointer)); juce::Path groove; groove.startNewSubPath (foot); groove.lineTo (tip);
+        g.strokePath (groove, juce::PathStrokeType (s.pointerWidth, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
     }
     else
     {

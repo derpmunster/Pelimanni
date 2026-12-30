@@ -189,8 +189,8 @@ public:
             u[0] += std::sqrt (2.0f * slowly) * 1.732f * rng.nextBipolar() - slowly * u[0]; u[1] += std::sqrt (2.0f * quickly) * 1.732f * rng.nextBipolar() - quickly * u[1];
             u[2] += (u[0] - u[2]) * std::min (1.0f, dt / 0.06f); u[3] += (u[1] - u[3]) * std::min (1.0f, dt / 0.04f);
         }
-        const float cents = ask.unrest * restless * (1.0f + 3.2f * (nature.unrest - 1.0f)) * std::min (1.3f, std::exp2 (-1.3f * (up + 0.1f))) * (0.8f * unrest[0][2] + 1.4f * unrest[0][3]), stirs = ask.unrest * nature.unrest * std::min (1.5f, restless) * (0.17f * unrest[1][2] + 0.09f * unrest[1][3]);
-        const float trembles = 1.0f + (nature.unrest - 1.0f) * ask.unrest * (0.022f * unrest[0][1] + 0.18f * unrest[1][2] + 0.06f * unrest[0][3]);            // (breath is never as even as bellows)
+        const float still = 1.0f - 0.85f * std::min (1.0f, nature.breath), cents = ask.unrest * restless * (1.0f + (3.2f * still) * (nature.unrest - 1.0f)) * std::min (1.3f, std::exp2 (-1.3f * (up + 0.1f))) * ((0.8f + 2.4f * nature.breath) * unrest[0][2] + 1.4f * still * unrest[0][3]), stirs = ask.unrest * nature.unrest * std::min (1.5f, restless) * (0.17f * unrest[1][2] + 0.09f * unrest[1][3]);
+        const float trembles = 1.0f + (nature.unrest - 1.0f) * ask.unrest * (0.022f * still * unrest[0][1] + 0.18f * unrest[1][2] + 0.06f * unrest[0][3]);            // (breath is never as even as bellows)
         const float w = std::min (midiNoteToHz (ask.midi + 0.01f * cents), 0.45f * sr) / sr;
         const float p = std::max (0.0f, ask.kpa), wants = p > kSpeaks ? std::sqrt (std::min (3.0f, (p - kSpeaks) * (1.0f / (1.0f - kSpeaks)))) : 0.0f;
         const float slow = nature.starts * std::exp2 (-0.36f * up), grows = wants > swing ? (0.06f + 0.94f * p) / (0.58f * slow) : 1.0f / (0.6f * slow);
@@ -204,13 +204,15 @@ public:
         else late = goes < late ? goes : late + (goes - late) * (1.0f - std::exp (-dt / (0.008f + 0.030f * clampf (-up + 0.6f, 0.0f, 2.2f))));       // (in a long reed the high overtones take their time)
         const float at = late;
         const int layer = std::min (2, (int) at); const float loud = at - (float) layer;
-        // A reed bent far away becomes the reed that belongs there.
-        const float where = key + (std::abs (ask.midi - key) < 0.75f ? 0.0f : ask.midi - key); const int low = (int) std::floor (where + 0.5f);
+        // A reed bent far away becomes the reed that belongs there (not one that a mouth bends: it stays the same reed).
+        const float where = key + (nature.breath > 0.0f || std::abs (ask.midi - key) < 0.75f ? 0.0f : ask.midi - key); const int low = (int) std::floor (where + 0.5f);
         const float apart = where + 0.5f - (float) low, side = clampf ((apart - 0.7f) * (1.0f / 0.3f), 0.0f, 1.0f);
         const float *a = waves->wave (set, low + shift, layer), *b = waves->wave (set, low + shift, layer + 1);
         const float *c = side > 0.0f ? waves->wave (set, low + 1 + shift, layer) : nullptr, *d = side > 0.0f ? waves->wave (set, low + 1 + shift, layer + 1) : nullptr;
         const float* other = waves->wave (set, low + shift + 2, layer); const float stirred = fresh ? stirs : stir, ds = (stirs - stirred) / (float) n; float z = stirred;
         float g = level, m = fresh ? loud : mix; if (layer != lastLayer) m = fresh ? loud : clampf (mixAt - (float) layer, 0.0f, 1.0f);
+        // The breath through the slot is rough, and makes every overtone rough; the first ones least. (Noise beside the reed is heard as hiss, however well its color fits: docs/REED_NOTES.md.)
+        const bool stirred2 = nature.breath > 0.0f; const float windK = 1.0f - std::exp (-kTwoPi * 160.0f / sr), underK = 1.0f - std::exp (-kTwoPi * std::min (0.2f, 2.5f * w)), windy = stirred2 ? kWind * nature.breath * std::sqrt (ask.unrest) * std::sqrt (sr / 48000.0f) : 0.0f;
         const float dg = (wantsLevel - g) / (float) n, dm = (loud - m) / (float) n;
         for (int i = 0; i < n; ++i)
         {
@@ -221,15 +223,16 @@ public:
             float y = read (a) * (1.0f - m) + read (b) * m;
             if (c != nullptr) y += side * (read (c) * (1.0f - m) + read (d) * m - y);
             y += z * (read (other) - y);
+            if (stirred2) { wind1 += windK * (rng.nextBipolar() - wind1); wind2 += windK * (wind1 - wind2); under += underK * (y - under); y += windy * wind2 * (y - under); }
             out[i] += g * y; phase += w; if (phase >= 1.0f) phase -= 1.0f;
         }
         level = wantsLevel; stir = stirs; mix = loud; mixAt = (float) layer + loud; lastLayer = layer; fresh = false;
     }
 
 private:
-    static constexpr float kSpeaks = 0.12f, kStrong = 0.62f;
+    static constexpr float kSpeaks = 0.12f, kStrong = 0.62f, kWind = 1.6f;
     const ReedWaves* waves = nullptr;
-    float sr = 48000.0f, phase = 0.0f, swing = 0.0f, valve = 0.0f, level = 0.0f, mix = 0.0f, mixAt = 0.0f, stir = 0.0f, restless = 1.0f, push0 = 0.4f, late = 0.0f, unrest[2][4] {}; Random rng; int lastLayer = 0; bool live = false, fresh = true;
+    float sr = 48000.0f, phase = 0.0f, swing = 0.0f, valve = 0.0f, level = 0.0f, mix = 0.0f, mixAt = 0.0f, stir = 0.0f, restless = 1.0f, push0 = 0.4f, late = 0.0f, wind1 = 0.0f, wind2 = 0.0f, under = 0.0f, unrest[2][4] {}; Random rng; int lastLayer = 0; bool live = false, fresh = true;
 };
 
 //==============================================================================

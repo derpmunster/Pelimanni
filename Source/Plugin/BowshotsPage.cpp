@@ -29,7 +29,7 @@ namespace
             if (lane[i].moves())
                 words.add ("the " + juce::String (dsp::kBowMoveNames[lane[i].target]).toLowerCase() + " " + does[lane[i].shape][lane[i].amount < 0.0f ? 1 : 0] + ", over "
                            + (lane[i].over == (int) dsp::BowOver::phrase ? "the " : "") + juce::String (dsp::kBowOverNames[lane[i].over]).toLowerCase());
-        return "This phrase moves " + words.joinIntoString ("; ");
+        return "This tune moves " + words.joinIntoString ("; ");
     }
 }
 
@@ -38,7 +38,7 @@ namespace
 class BowshotsPage::PhraseList : public RowList
 {
 public:
-    explicit PhraseList (APVTS& s) : RowList (28), state (s) { box.setTitle ("Phrases"); }
+    explicit PhraseList (APVTS& s) : RowList (28), state (s) { box.setTitle ("Tunes"); }
 
     void setFilter (int genre, int mood, int role, int automated, const juce::String& search)
     {
@@ -55,7 +55,7 @@ public:
             if (! words.isEmpty())
             {
                 const auto text = (juce::String (info.name) + " " + info.chords + " " + dsp::kBowGenreNames[info.genre] + " " + dsp::kBowMoodNames[info.mood] + " "
-                                   + dsp::kBowRoleNames[info.role] + " " + dsp::kBowScaleNames[info.scale] + " " + juce::String ((int) info.bars) + " bars" + (dsp::bowAutomationOf (i) != nullptr ? " automation" : "")).toLowerCase();
+                                   + dsp::kBowRoleNames[info.role] + " " + dsp::kBowScaleNames[info.scale] + " " + juce::String (info.ownBars()) + " bars " + juce::String ((int) info.bpm) + " bpm" + (dsp::bowAutomationOf (i) != nullptr ? " automation" : "")).toLowerCase();
                 bool all = true;
                 for (auto& w : words) all = all && text.contains (w);
                 if (! all) continue;
@@ -160,12 +160,15 @@ public:
                 g.fillRect (left, std::round (yOf (k) + row), w - left, 1.0f);
                 print (g, "C" + juce::String (k / 12 - 1), 8.0f, yOf (k) + row * 0.5f + 5.0f, small, Colours::soft);
             }
-        for (int b = 0; b < (int) std::ceil (beats); ++b)
+        const auto& info = dsp::kBowPhrases[juce::jlimit (0, dsp::kNumBowPhrases - 1, (int) last.phrase)];
+        const int meter = std::max (1, (int) info.meter), eighths = info.bars * 8, bars = info.ownBars(), every = bars > 24 ? 4 : bars > 14 ? 2 : 1;
+        for (int e = 0; e < eighths; ++e)      // (eighths: a waltz has six of them to a bar)
         {
-            const float x = std::round (xOf (b));
-            g.setColour (b % 4 == 0 ? Colours::line : Colours::grid);
-            g.fillRect (x, b % 4 == 0 ? 0.0f : top, 1.0f, h);
-            if (b % 4 == 0) print (g, juce::String (b / 4 + 1), x + 7.0f, 18.0f, small, Colours::soft);
+            const bool bar = e % meter == 0; if (! bar && (e % meter) % (meter % 2 == 0 ? 2 : 1) != 0) continue;
+            const float x = std::round (xOf (beats * e / eighths));
+            g.setColour (bar ? Colours::line : Colours::grid);
+            g.fillRect (x, bar ? 0.0f : top, 1.0f, h);
+            if (bar && (e / meter) % every == 0) print (g, juce::String (e / meter + 1), x + 7.0f, 18.0f, small, Colours::soft);
         }
 
         for (auto& n : notes)
@@ -239,9 +242,9 @@ BowshotsPage::BowshotsPage (PelimanniProcessor& p) : processor (p), state (p.get
     };
 
     // ---- Phrases ----------------------------------------------------------------------------
-    section (40, 88, 640, "Phrases");
+    section (40, 88, 640, "Tunes");
     shownCount = label ({ 480, 94, 200, 28 }, Size::small, juce::Justification::centredRight);
-    search = &add<TextField> ({ 40, 128, 640, 28 }, "Search a name, a chord (bVI), minor, 8 bars", true);
+    search = &add<TextField> ({ 40, 128, 640, 28 }, "Search a name, a chord (bVI), minor, 8 bars, 120 bpm", true);
     search->onTextChange = [this] { refilter(); };
     const auto filter = [this] (size_t which, int x, const juce::String& all, const char* const* names, int count, const juce::String& tip)
     {
@@ -253,13 +256,13 @@ BowshotsPage::BowshotsPage (PelimanniProcessor& p) : processor (p), state (p.get
         filters[which]->setSelectedId (1, juce::dontSendNotification);
         c.setFirstSoft ([this] { refilter(); });
     };
-    filter (0,  40, "All genres", dsp::kBowGenreNames, dsp::kBowGenres, "The style a phrase was written in");
+    filter (0,  40, "All genres", dsp::kBowGenreNames, dsp::kBowGenres, "The style a tune was written in");
     filter (1, 202, "All moods",  dsp::kBowMoodNames,  dsp::kBowMoods,  "Beautiful, dark, transcendent, groovy or melancholic");
     filter (2, 364, "All roles",  dsp::kBowRoleNames,  dsp::kBowRoles,
             "Swell: long chords that bloom. Progression: chords with a rhythm. Sequence: chords taken apart, note by note. Line: one note at a time, a melody or a bass. "
             "Players: parts for the players, every note with its color, its length and its swell");
     static const char* const automated[] = { "With automation", "Without" };
-    filter (3, 526, "Automation or not", automated, 2, "Automation: the few phrases that move something of the sound while they play, such as the cutoff or the pan. The list says so behind their chords");
+    filter (3, 526, "Automation or not", automated, 2, "Automation: the few tunes that move something of the sound while they play, such as the cutoff or the pan. The list says so behind their chords");
     list = &add<PhraseList> ({ 40, 200, 640, 616 }, state);
     list->onShowAll = [this]
     {
@@ -267,23 +270,26 @@ BowshotsPage::BowshotsPage (PelimanniProcessor& p) : processor (p), state (p.get
         search->clear();
         refilter();
     };
-    button ( 40, 824, 96, "Previous", "The phrase before this one in the list. The arrow keys work in the list too", [this] { list->step (-1); });
-    button (144, 824, 96, "Next",     "The next phrase in the list",                                                [this] { list->step (1); });
-    button (248, 824, 96, "Random",   "Any phrase of the list: a quick way to find something new",                 [this] { list->step (0); });
+    button ( 40, 824, 96, "Previous", "The tune before this one in the list. The arrow keys work in the list too", [this] { list->step (-1); });
+    button (144, 824, 96, "Next",     "The next tune in the list",                                                [this] { list->step (1); });
+    button (248, 824, 96, "Random",   "Any tune of the list: a quick way to find something new",                 [this] { list->step (0); });
 
     // ---- Bowshots -----------------------------------------------------------------------------
     section (720, 88, 1080);
-    lamp (state, 720, 92, bowOn, "Tunebook", "On: a key you hold plays the phrase in that key's chord, and letting go stops it. Off: the keys play the synth", Size::title);
+    lamp (state, 720, 92, bowOn, "Tunebook", "On: a key you hold plays the tune in that key's chord, and letting go stops it. Off: the keys play the instrument", Size::title);
     hold = &add<Page> (kWindow);
-    hold->lamp (state, 856, 93, bowLatch, "Hold", "The phrase plays on after you let go, until the next chord, or Stop");
-    status = label ({ 1160, 94, 640, 28 }, Size::body, juce::Justification::centredRight);
+    hold->lamp (state, 856, 93, bowLatch, "Hold", "The tune plays on after you let go, until the next chord, or Stop");
+    lamp (state,  960, 93, bowParts[0], "Melody", "The melody of the tune");
+    lamp (state, 1060, 93, bowParts[1], "Chords", "The chords of the left hand. Off: play your own under the melody");
+    lamp (state, 1160, 93, bowParts[2], "Bass",   "The bass notes of the left hand");
+    status = label ({ 1260, 94, 540, 28 }, Size::body, juce::Justification::centredRight);
 
     // Play, Pause and Stop try a phrase out without a key, whether Bowshots is on or off.
-    play  = button (720, 128, 72, "Play",  "Tries the phrase out without a key, whether the Tunebook is on or off: in the last chord you played, the chosen key or A, until Stop",
+    play  = button (720, 128, 72, "Play",  "Tries the tune out without a key, whether the Tunebook is on or off: in the last chord you played, the chosen key or A, until Stop",
                     [this] { processor.requestBowshotsDeck (dsp::BowshotsPlayer::kDeckPlay); });
     pause = button (800, 128, 72, "Pause", "Stops the sound and keeps the place: Play goes on from there",
                     [this] { processor.requestBowshotsDeck (dsp::BowshotsPlayer::kDeckPause); });
-    button (880, 128, 72, "Stop", "Stops the phrase and goes back to its start. It also lets go of a chord kept by Hold",
+    button (880, 128, 72, "Stop", "Stops the tune and goes back to its start. It also lets go of a chord kept by Hold",
             [this] { processor.requestBowshotsDeck (dsp::BowshotsPlayer::kDeckStop); });
     phraseName = &add<PhraseName> ({ 976, 128, 440, 28 });
 
@@ -293,10 +299,10 @@ BowshotsPage::BowshotsPage (PelimanniProcessor& p) : processor (p), state (p.get
         music.bytes = currentPhraseAsMidi (processor, music.name);
         return music;
     });
-    drag.setTooltip ("Drag this into your song: the phrase lands there as MIDI, as it plays now (key, scale, swing, speed; with Flair four passes)");
-    button (1560, 128, 116, "Save as MIDI", "Saves the phrase as a MIDI file, as it plays now: key, scale, swing, speed, and with Flair four passes of it", [this] { saveMidi(); });
+    drag.setTooltip ("Drag this into your song: the tune lands there as MIDI, as it plays now (key, scale, swing, speed; with Flair four passes)");
+    button (1560, 128, 116, "Save as MIDI", "Saves the tune as a MIDI file, as it plays now: key, scale, swing, speed, and with Flair four passes of it", [this] { saveMidi(); });
     if (processor.sendToPianoRoll)                             // only where the host takes notes (FL Studio's native plugin)
-        button (1436, 128, 116, "To piano roll", "Puts the phrase into this channel's piano roll, at the start of the pattern, as it plays now (with Flair four passes)", [this]
+        button (1436, 128, 116, "To piano roll", "Puts the tune into this channel's piano roll, at the start of the pattern, as it plays now (with Flair four passes)", [this]
         {
             juce::String name;
             const auto notes = currentPhraseNotes (processor, name);
@@ -306,14 +312,14 @@ BowshotsPage::BowshotsPage (PelimanniProcessor& p) : processor (p), state (p.get
 
     // ---- Automation -----------------------------------------------------------------------------
     section (720, 452, 1080, "Automation");
-    choice (state, 850, 454, 124, bowAuto, "", "As written: a few phrases move something of the sound while they play, most do not. Off: only the notes. Your own: the four lanes below");
+    choice (state, 850, 454, 124, bowAuto, "", "As written: a few tunes move something of the sound while they play, most do not. Off: only the notes. Your own: the four lanes below");
     automation = label ({ 990, 454, 810, 28 }, Size::body, juce::Justification::centredLeft);
     lanes = &add<Page> (kWindow);
     for (int i = 0; i < dsp::kBowLanes; ++i)
     {
         const int x = 720 + 275 * i;
         const juce::String lane = "Automation " + juce::String (i + 1);
-        lanes->choice (state, x, 492, 156, bowLaneTo (i), "", "What moves while the phrase plays, beside its notes. Brightness and Pressure are Mod X and Mod Y in FL Studio, slide and pressure elsewhere");
+        lanes->choice (state, x, 492, 156, bowLaneTo (i), "", "What moves while the tune plays, beside its notes. Brightness and Pressure are Mod X and Mod Y in FL Studio, slide and pressure elsewhere");
         auto& rest = lanes->add<Page> (kWindow);
         rest.fine (state, { x + 164, 492, 91, FineSetting::cellHeight }, bowLaneAmt (i), lane + " amount", "How far it goes. Below zero the other way", Style::cell);
         rest.choice (state, x,       528, 124, bowLaneShape (i), "", "How it goes. Step: one note, or one time, up and the next down. Random: a new place each time, the same whenever the song plays");
@@ -323,18 +329,18 @@ BowshotsPage::BowshotsPage (PelimanniProcessor& p) : processor (p), state (p.get
 
     // ---- Key and feel ---------------------------------------------------------------------------
     section (720, 576, 400, "Key and feel");
-    choice (state,  720, 620, 100, bowKey,   "Key",   "Held key: the phrase plays from the key you hold. Any other: always from that one");
-    choice (state,  834, 620, 148, bowScale, "Scale", "As written: a major or a minor chord turns the phrase its way. Any other: always that scale");
+    choice (state,  720, 620, 100, bowKey,   "Key",   "Held key: the tune plays from the key you hold. Any other: always from that one");
+    choice (state,  834, 620, 148, bowScale, "Scale", "As written: a major or a minor chord turns the tune its way. Any other: always that scale");
     choice (state,  996, 620, 124, bowRate,  "Speed", "Half, normal or double the song's tempo");
-    knob (state,  760, 744, bowOctave, "Octave", "Moves the phrase by up to two octaves");
-    knob (state,  840, 744, bowSwing,  "Swing",  "How far every other note is late. At the far left as the phrase was written");
+    knob (state,  760, 744, bowOctave, "Octave", "Moves the tune by up to two octaves");
+    knob (state,  840, 744, bowSwing,  "Swing",  "How far every other note is late. At the far left as the tune was written");
     knob (state,  920, 744, bowSwell,  "Swell",  "How slowly the notes bloom. At 0 % they start at full level");
     knob (state, 1000, 744, bowLegato, "Length", "How long the notes are held, compared with how they were written");
     lamp (state, 1050, 730, bowLoose, "Loose", "A little human timing and loudness");
 
     // ---- Flair ------------------------------------------------------------------------------------
     section (1160, 576, 640);
-    lamp (state, 1160, 580, bowFlair, "Flair", "Changes each pass of the phrase a little, the same way every time the song plays", Size::title);
+    lamp (state, 1160, 580, bowFlair, "Flair", "Changes each pass of the tune a little, the same way every time the song plays", Size::title);
     flair = &add<Page> (kWindow);
     flair->fine (state, { 1470, 585, 210, FineSetting::rowHeight }, bowSeed, "Seed", "The same seed always plays the same, so a song sounds the same each time", Style::row);
     auto& newSeed = flair->add<WordButton> ({ 1696, 581, 104, 28 }, "New seed");
@@ -396,7 +402,7 @@ void BowshotsPage::saveMidi()
     juce::String name;
     const auto bytes = currentPhraseAsMidi (processor, name);
     const auto start = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory).getChildFile (juce::File::createLegalFileName (name) + ".mid");
-    chooser = std::make_unique<juce::FileChooser> ("Save the phrase as MIDI", start, "*.mid");
+    chooser = std::make_unique<juce::FileChooser> ("Save the tune as MIDI", start, "*.mid");
     chooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles | juce::FileBrowserComponent::warnAboutOverwriting,
                           [bytes] (const juce::FileChooser& fc)
                           {
@@ -418,7 +424,7 @@ juce::String BowshotsPage::statusText() const
     if (deck == dsp::BowshotsPlayer::kDeckPause)              return "Paused in " + place;
     if (deck == dsp::BowshotsPlayer::kDeckPlay && at >= 0.0f) return "Trying out in " + place;
     if (on && at >= 0.0f)                                     return "Playing in " + place;
-    return on ? "Hold a key to play the phrase" : "The keys play the synth";
+    return on ? "Hold a key to play the tune" : "The keys play the instrument";
 }
 
 void BowshotsPage::visibilityChanged()
@@ -439,8 +445,8 @@ void BowshotsPage::timerCallback()
     const bool flairOn = raw (state, ParamIDs::bowFlair) > 0.5f;
     flair->setDimmed (! flairOn);
     const int automated = juce::roundToInt (raw (state, ParamIDs::bowAuto));
-    automation->setText (automated == 0 ? movesOf (phraseIn (state), dsp::bowInParts (dsp::kBowPhrases[phraseIn (state)].role) ? "This phrase has no automation: its held notes swell and give way as they are played"
-                                                                                                   : "This phrase has no automation: only its notes play") : juce::String(), juce::dontSendNotification);
+    automation->setText (automated == 0 ? movesOf (phraseIn (state), dsp::bowInParts (dsp::kBowPhrases[phraseIn (state)].role) ? "This tune has no automation: its held notes swell and give way as they are played"
+                                                                                                   : "This tune has no automation: only its notes play") : juce::String(), juce::dontSendNotification);
     lanes->setDimmed (automated != 2);
     for (int i = 0; i < dsp::kBowLanes; ++i) laneRests[(size_t) i]->setDimmed (automated != 2 || raw (state, ParamIDs::bowLaneTo (i)) < 0.5f);
     for (int i = 0; i < 4; ++i) flairParts[(size_t) i]->setDimmed (! flairOn || raw (state, ParamIDs::bowFlairEvery (i)) < 0.5f);

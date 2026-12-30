@@ -887,10 +887,17 @@ int main (int argc, char** argv)
         std::printf ("\n  by mood:");
         for (int m = 0; m < kBowMoods; ++m) std::printf (" %s %d", kBowMoodNames[m], perMood[m]);
         std::printf ("\n");
-        check (kNumBowPhrases == 1200 + perRole[kRolePlayers] && perRole[kRolePlayers] >= 65 && (int) names.size() == kNumBowPhrases, "1,200 phrases and the ones for players behind them, every one with its own name");
-        int older[kBowGenres] {}; for (int i = 0; i < 1200; ++i) ++older[kBowPhrases[i].genre];
-        check (older[0] == 200 && older[1] == 200 && older[2] == 100 && older[3] == 100 && older[4] == 100 && older[5] == 200 && older[6] == 200 && older[7] == 100,
-               "200 classical, 200 cinematic, 100 jazz, 100 soul, 100 gospel, 200 trance, 200 house, 100 hip-hop among the first 1,200");
+        check (perRole[kRolePlayers] >= 600 && (int) names.size() == kNumBowPhrases, "600 tunes in parts at least, every one with its own name");
+        bool each = true; for (const int g : perGenre) each = each && g >= 25; check (each, "25 or more in each of the 24 styles");
+        // The parts can be left out one by one, and together they are the tune.
+        bool parted = true;
+        for (int i = 8; i < kNumBowPhrases; ++i)
+        {
+            BowSettings s; s.on = 1; s.phrase = i; const int whole = buildBowPass (s, 0, pass, kBowMost); int sum = 0;
+            for (int k = 0; k < 3; ++k) { BowSettings one = s; for (int j = 0; j < 3; ++j) one.parts[j] = j == k; const int n = buildBowPass (one, 0, pass, kBowMost); parted = parted && n > 0; for (int q = 0; q < n; ++q) parted = parted && (int) bowPartOf (pass[q].colour) == k; sum += n; }
+            parted = parted && sum == whole && kBowPhrases[i].bars * 8 % kBowPhrases[i].meter == 0 && kBowPhrases[i].bpm >= 60;
+        }
+        check (parted, "melody, chords and bass play alone, and together they are the whole tune");
         check (bad == 0, "every phrase builds, as written and through four passes of Flair");
         check (lowest >= 21 && highest <= 108, "every note is on the piano in every key (A0 to C8)");
         check (overlapping == 0, "lines play one note at a time");
@@ -918,10 +925,10 @@ int main (int argc, char** argv)
             int count = 0; bool fine = true;
             for (const auto& a : kBowAutomation)
             {
-                ++count; fine = fine && a.phrase >= 1200 && a.phrase < kNumBowPhrases && a.lane[0].moves();
+                ++count; fine = fine && a.phrase >= 4 && a.phrase < kNumBowPhrases && a.lane[0].moves();
                 for (const auto& l : a.lane) fine = fine && l.shape < (int) BowShape::count && l.over < (int) BowOver::count && std::abs (l.amount) <= 1.0f;
             }
-            check (fine && count >= 1 && count <= kNumBowPhrases / 50, std::to_string (count) + " phrases have automation written into them, no older one among them");
+            check (fine && count >= 1 && count <= kNumBowPhrases / 50, std::to_string (count) + " phrases have automation written into them");
         }
 
         std::vector<float> L, R, L2, R2;
@@ -930,7 +937,7 @@ int main (int argc, char** argv)
             auto p = soundNamed ("Pavilion Pad"); p.bowshots.phrase = phraseNamed ("Hold the Chord");
             play (p, 3.0, L, R); p.bowshots.automation = 2; play (p, 3.0, L2, R2);
             const bool changed = L != L2;                       // (its own lane is heard; the swells of its notes are in both)
-            p.bowshots.phrase = 20; play (p, 3.0, L, R); p.bowshots.automation = 1; play (p, 3.0, L2, R2);
+            p.bowshots.phrase = 1; play (p, 3.0, L, R); p.bowshots.automation = 1; play (p, 3.0, L2, R2);
             check (changed && L == L2 && R == R2, "as written it is heard, and switched off or with empty lanes not a sample is different from none");
         }
         // c) What it says: cutoff opens over the phrase, pan goes to and fro, volume falls over each note, and the one for the whole sound (the ensemble) gets there.

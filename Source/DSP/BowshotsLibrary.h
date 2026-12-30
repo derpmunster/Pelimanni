@@ -32,11 +32,10 @@
     still), and its notes may be doubled an octave below, in every variation.
 
     The library is written by tools/make_bowshots.py into BowshotsLibraryData.h
-    (never edited by hand): 1,200 phrases for any sound (200 classical, 200
-    cinematic, 100 jazz, 100 soul, 100 gospel, 200 trance, 200 house and 100
-    hip-hop), and after them the ones for players, which are written
-    by hand in tools/bowshots_parts.py. A song or a preset stores a phrase by its number, so phrases are
-    only ever added at the END of the library.
+    (never edited by hand): four older phrases, four in parts, and the tunes of
+    tools/tunes.py, about 600 in 24 styles, with melody, chords and bass. A song
+    or a preset stores a phrase by its number, so phrases are only ever added at
+    the END of the library.
   ==============================================================================
 */
 #pragma once
@@ -47,7 +46,7 @@ namespace pelimanni::dsp
 {
 
 struct BowWritten { int16_t at, len; int8_t deg, alt; uint8_t vel; uint8_t colour = 0; };     // (the byte was free: the older phrases leave it out)
-constexpr uint8_t kBowColour = 31, kBowLeads = 32, kBowDoubled = 64;     // what is in that byte: 1 + the note's colour (0: none), it belongs to the part that leads, it is doubled an octave below
+constexpr uint8_t kBowColour = 31, kBowLeads = 32, kBowDoubled = 64, kBowBass = 128;     // what is in that byte: 1 + the note's colour (0: none), it belongs to the part that leads, it is doubled an octave below
 
 /** How a note of a phrase in parts is played (kBowTouches; made by tools/bowshots_parts.py). Its start and its end are off the
     grid by so many hundredths of half a beat; `pan` is where its part sits, -100..100. `arm` is the course of its loudness:
@@ -78,10 +77,18 @@ struct BowInfo
     const char* chords;                              // the progression in Roman numerals ("" if the phrase has none)
     uint8_t genre, mood, role, bars, scale, swing;   // scale: index into kBowScaleNames; swing 0..100
     int32_t first, numNotes;                         // its notes in bowdata::kNotes
+    uint8_t meter = 8, bpm = 120;                    // eighths in one of its own bars (6: a waltz), and the tempo it is at home in
+    /** Its length in bars of its own. */
+    int ownBars() const noexcept { return bars * 8 / meter; }
 };
 
-constexpr int kBowGenres = 12, kBowMoods = 5, kBowRoles = 5;
-inline const char* const kBowGenreNames[kBowGenres] = { "Classical", "Cinematic", "Jazz", "Soul", "Gospel", "Trance", "House", "Hip-hop", "Pop", "Folk", "Ambient", "Drum & Bass" };
+/** The parts of a phrase for players: what a color byte belongs to. The left hand has the fifteenth color. */
+enum class BowPart : int { melody = 0, chords, bass };
+constexpr BowPart bowPartOf (uint8_t colour) noexcept { return (colour & kBowColour) != 15 ? BowPart::melody : (colour & kBowBass) != 0 ? BowPart::bass : BowPart::chords; }
+
+constexpr int kBowGenres = 24, kBowMoods = 5, kBowRoles = 5;
+inline const char* const kBowGenreNames[kBowGenres] = { "Humppa", "Jenkka", "Polka", "Waltz", "Finnish Tango", "Argentine Tango", "Musette", "Klezmer", "Balkan", "Cajun", "Norteno", "Sea Songs",
+                                                         "Blues", "Country & Roots", "Jazz", "House", "Trance", "Drum & Bass", "Jungle", "Lo-Fi", "Hip-Hop", "Film", "Ambient", "Classical" };
 inline const char* const kBowMoodNames[kBowMoods] = { "Beautiful", "Dark", "Transcendent", "Groovy", "Melancholic" };
 inline const char* const kBowRoleNames[kBowRoles] = { "Swell", "Progression", "Sequence", "Line", "Players" };
 enum BowRole { kRoleSwell = 0, kRoleProgression = 1, kRoleSequence = 2, kRoleLine = 3, kRolePlayers = 4 };
@@ -91,6 +98,29 @@ constexpr bool bowInParts (int role) noexcept { return role >= kRolePlayers; }
 /** The Phrase parameter has this many places, so the library can grow without moving
     a phrase's place in a host's automation. */
 constexpr int kBowPhraseSlots = 4096;
+
+/** Which styles go with an instrument (ReedInstruments.h), the likeliest first; -1 ends the list. The last row is the synth without reeds. */
+inline constexpr int8_t kBowStylesOf[19][8] = {
+    { 0, 3, 1, 4, 2, 11, 23, -1 },      // piano accordion
+    { 6, 3, 14, 2, 21, -1 },            // musette
+    { 5, 14, 3, 21, 4, -1 },            // bandoneon
+    { 23, 21, 8, 7, 3, 4, -1 },         // bayan
+    { 12, 13, 20, 11, -1 },             // blues harp
+    { 14, 21, 3, 23, 19, -1 },          // chromatic harmonica
+    { 0, 2, 3, 4, 8, -1 },              // transistor accordion
+    { 14, 6, 19, 5, -1 },               // jazz accordion
+    { 9, 10, 11, 2, 13, -1 },           // diatonic
+    { 11, 3, 2, 21, -1 },               // concertina
+    { 7, 2, 3, 8, -1 },                 // garmon
+    { 3, 11, 13, 21, 1, -1 },           // tremolo harmonica
+    { 12, 2, 13, 14, -1 },              // bass harmonica
+    { 13, 12, 2, 3, -1 },               // chord harmonica
+    { 19, 14, 20, 18, 21, -1 },         // melodica
+    { 14, 15, 12, 4, 20, -1 },          // tube accordion
+    { 16, 15, 22, 17, 0, -1 },          // synth accordion
+    { 2, 0, 8, 10, 23, -1 },            // digital accordion
+    { 15, 16, 22, 17, 18, 19, 20, -1 }  // no reeds at all
+};
 
 //==============================================================================
 // Automation: what a phrase moves besides its notes. Up to four lanes, each with a target, a shape, the time one shape takes

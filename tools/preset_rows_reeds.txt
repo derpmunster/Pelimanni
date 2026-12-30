@@ -1,0 +1,236 @@
+# Name | style | settings | what it is for.      Read by tools/preset_rows.py, which explains the letters.
+@ Accordions piano Classic
+Pavilion Master | hu | r1 br.55 ro.35 | All rows out, for a floor full of dancers.
+Summer Pavilion | je | r8 mu.6 ro.45 | A warm night, open doors and a wooden floor.
+Barn Door Dance | po | r7 bi.65 br.6 | Three middle rows, quick off the keys.
+Violin Switch | wa | r6 mu.45 | Two rows a little apart: sweet, but not wide.
+Oboe Switch | cl | r9 br.55 | Middle and high: thin, clear and a little nasal.
+Organ Switch | cl | r10 ro.55 bi.25 | The rows two octaves apart, as in a small church.
+Harmonium Switch | co | r11 ro.4 bi.25 | Low, middle and high in tune: hymns and slow songs.
+Celeste Switch | wa | r12 mu.6 br.6 | Light and silvery on top.
+Bassoon Switch | ft | r2 br.45 | The low row alone, full and grave.
+Piccolo Switch | po | r4 bi.6 ro.4 | One high row for quick runs.
+Two Octaves Down the Lane | ft | r5 be.55 ro.35 | Low and middle without tremolo: dark tangos.
+Old Dance Band | hu | r8 tu.85 mu.7 hu.7 am0 ro.4 | A well-used box that was last tuned long ago.
+Brand New Box | po | r8 tu.1 mu.4 br.6 cl.15 | Fresh from the workshop, every reed in its place.
+Wide Tremolo | je | r7 mu.85 | The rows far apart: loud, proud and old-fashioned.
+Dry Tuning | ja | r8 mu.1 br.5 | The same rows with hardly any beating.
+Close to the Keys | mu | r3 cl.6 ai.55 ro.08 en.35 | One reed right beside you, with fingers and air.
+Quiet Kitchen | wa | r3 be.35 ro.12 ai.5 br.42 | Played softly so as not to wake anybody.
+Across the Lake | wa | r7 ro.9 br.42 +hall | A dance heard over still water.
+Midsummer Bonfire | hu | r1 be.65 bi.6 ro.55 | Everything open, outdoors.
+Hand on Heart | ft | r5 vi.25 bi.25 ro.4 | Slow melodies with a trembling hand.
+Left and Right | po | r8 l1 lr1 | Both hands: bass and chords under middle C.
+Waltz with Both Hands | wa | r6 l1 lr4 ro.4 | A lighter left hand for three in a bar.
+Tango with Both Hands | ft | r5 l1 lr3 br.45 ro.4 | Deep basses under two dark rows.
+Free Bass Study | cl | r3 l2 lr1 | Single notes for both hands, one row each side.
+Little Turns | po | r6 fr2 fa.6 bi.6 | Quick grace notes where a player would put them.
+Trills in the Hall | wa | r12 fr3 fa.5 ro.55 | Long notes that turn into trills.
+Shaken Bellows | hu | r8 fr4 fa.7 bi.7 | Held notes shaken by the bellows arm.
+Church Porch | cl | r10 be.45 +church | An organ that can be carried home.
+Radio Dance Hour | hu | r8 br.6 +radio | Out of a small wooden radio.
+Reeds Through Tape | lo | r3 br.4 tu.75 +tape | One row, a little worn and wobbly.
+Warehouse Accordion | ho | r9 bi.85 en.12 +club | Short and bright for chords off the beat.
+Accordion for the Drop | tr | r1 br.65 bi.7 +hall +echo | Every reed and a large room.
+Chopped Bellows | ho | r8 +gateA +club | Held chords cut into eighths and sixteenths.
+Dusty Loop Box | hi | r5 br.38 tu.8 +dust | Dark and gritty, as if from an old record.
+Cinema in the Rain | fi | r11 be.4 bi.15 +hall +echo | Slow chords for a last scene.
+Ghost of the Pavilion | am | r10 be.35 bi.1 way3 +church | The dance is over and the hall still hums.
+@ Accordions musette Bright
+Rue des Lilas | mu | r1 mu.6 ro.3 | Three rows wide awake, one street from the river.
+Sharp Pair | mu | r2 | Middle and sharp row: narrower and sunnier.
+Flat Pair | wa | r3 br.47 | Middle and flat row: a softer shade.
+One Row in Paris | ja | r4 bi.55 | No tremolo at all, for fast swing.
+Low Row by the River | ja | r6 br.45 ro.35 | The low row alone, smoky.
+Full House Musette | mu | r5 be.6 | The low row under the three middle ones.
+Old Musette | mu | r1 mu.95 tu.85 | As wide as the oldest records had it.
+Modern Musette | ja | r1 mu.28 br.55 | The three rows close together.
+Carousel at Dusk | wa | r5 mu.7 +hall | Painted horses and lamps.
+Sidewalk Table | mu | r1 ro.1 cl.45 ai.5 | Two steps from your chair.
+Grace Notes on Sunday | mu | r2 fr2 fa.7 bi.55 | Small ornaments in the French way.
+Trill and Turn | wa | r1 fr3 fa.6 | Held notes end in a trill.
+Rooftop Waltz | wa | r1 ro.75 br.48 | Heard from the street below.
+Left Bank, Left Hand | mu | r1 l1 lr1 | Waltz bass on the left, musette on the right.
+Java with Both Hands | mu | r2 l1 lr4 bi.6 | A dry left hand and a quick right one.
+Accordion Noir | fi | r6 be.42 +hall | A wet street and a slow walk.
+Film About Paris | fi | r1 mu.55 br.45 +hall | Sweet, and seen through a lens.
+Musette Loop | lo | r3 br.4 +tape | A few bars from a worn record.
+French Filter | ho | r2 bi.7 +club +phaser | Musette for a mirror ball.
+@ Accordions jazz Warm
+Chamber Bassoon | ja | r1 | The low row from inside the tone chamber.
+Chamber Clarinet | ja | r3 br.45 | One middle row, round as a clarinet.
+Two in the Chamber | ja | r2 bi.5 | The sound of swinging accordions.
+Double Middle | ja | r4 mu.35 | One row inside the chamber and one outside.
+Blue Harmonium | bl | r5 bi.35 | Three octaves with rounded edges.
+Late Set | ja | r2 be.4 br.38 ro.35 | The last hour, when nobody claps loudly.
+First Set | ja | r6 br.58 bi.6 | Fresh, bright and in front.
+Velvet Row | lo | r1 be.38 br.32 ro.2 | Low and soft enough to whisper.
+Bop Lines | ja | r3 bi.75 en.2 cl.35 | Quick notes, each with a clear start.
+Walking Left Hand | ja | r2 l1 lr2 | Soft basses to walk on under the right hand.
+Free Hands | ja | r3 l2 lr2 | Single notes left and right, for your own voicings.
+Jazz Master | bl | r7 be.6 | Everything out and still round.
+Chamber Organ | bl | r8 vi.2 bi.45 | Low and high, like a small organ.
+Smoke and Reeds | ja | r2 br.35 +room +chorus | Soft edges and a slow shimmer.
+Rainy Day Chords | lo | r1 br.35 tu.7 +tape | Slow chords, slightly bent.
+Sampled Swing | hi | r2 br.4 +dust | A chord somebody once cut out of a record.
+Night Bus | hi | r3 be.42 br.4 +echo | A lonely line for a slow beat.
+Deep Room | ho | r2 bi.7 en.2 br.45 +club +echo | Warm short chords for deep house.
+@ Accordions diatonic Raw
+Crawfish Stops | ca | r2 bi.75 be.6 | All four stops pulled, loud and in front.
+Two-Row Porch | ca | r1 bi.65 | Two rows with a fair tremolo.
+One Stop Open | ca | r3 bi.7 cl.4 | One row, plain as a plank.
+Low and Middle Stops | co | r4 bi.55 | A thicker voice for slow songs.
+High Stops | se | r5 bi.7 br.58 | Thin and quick, for reels.
+Saturday at the Hall | ca | r2 ro.55 fr2 fa.6 | Ornaments and a wooden room.
+Border Button Box | no | r1 mu.55 bi.75 br.6 | Bright rows for corridos and polkas.
+Border Dance, Both Hands | no | r1 l1 lr1 bi.7 | Bass runs left, thirds right.
+Dusty Plaza | no | r2 ro.6 br.55 | A band in the open air.
+Triplet Fingers | no | r3 fr3 fa.6 bi.8 | One row with rolling fingers.
+Fishing Village | se | r1 mu.7 ro.35 | A squeezebox by the nets.
+Deck Dance | se | r2 bi.7 be.6 | Loud enough for the wind.
+Bourree Box | wa | r1 mu.4 ro.3 | An old dance in three.
+Country Doorstep | co | r3 ro.1 ai.55 cl.5 | Close, dry and honest.
+Bellows on Two and Four | co | r2 bi.8 en.15 | Short chords that push.
+Swamp Stomp | bl | r4 be.7 +grit | A small box into a hot amplifier.
+Bayou Echo | bl | r3 +echo +room | One row and its shadow.
+Zydeco Engine | ca | r2 bi.85 be.65 fr4 fa.5 | Bellows shakes and all stops.
+Folk Song Sampler | hi | r3 br.42 +dust | An old field recording, cut to fit.
+@ Accordions concertina Small
+Bosun's Concertina | se | bi.6 | Small, clear and salty.
+Rope and Tar | se | tu.8 br.55 ro.2 | An old one that has seen weather.
+Below Deck | se | ro.5 br.4 be.42 | Heard through planks.
+Hornpipe Fingers | se | fr2 fa.7 bi.75 | Quick cuts between the notes.
+Quayside Waltz | wa | ro.4 vi.12 | A slow turn on wet stones.
+Garden Party | cl | be.42 bi.35 ro.3 | Polite and light.
+Chapel Concertina | cl | be.45 +church | Two hands of slow chords.
+Reel on the Table | po | bi.8 cl.4 | Dry and very quick.
+Tango in a Small Case | at | bi.6 br.42 | A short cousin of the bandoneon.
+Foghorn and Gull | fi | be.4 +hall +echo | Empty harbor, early.
+Tiny Box, Big Beat | hi | br.45 +dust | Small chords with dirt on them.
+@ Accordions garmon Bright
+Village Wedding | kl | r1 bi.7 be.6 | Two rows and no time to lose.
+Three Rows at the Fair | po | r3 mu.6 | Wider and louder.
+Single Row by the Stove | wa | r2 be.4 ro.15 | Quiet winter playing.
+Mountain Ring | ba | r1 fr2 fa.7 bi.75 | Ornaments for dances in seven.
+Fast Feet | ba | r2 bi.85 en.15 | One row, very quick.
+Snowed-In Song | wa | r1 be.42 ro.4 | Long evenings.
+Market Day | kl | r3 fr3 fa.55 | Trills over the crowd.
+River Barge | se | r1 ro.6 | Slow water, long notes.
+Garmon and Bass | po | r1 l1 lr1 | The left hand joins in.
+@ Bandoneon bandoneon Dark
+Low Reed Alone | at | r2 bi.45 | The deeper row, round and close.
+High Reed Alone | at | r3 bi.5 br.48 | The upper row: thin and lonely.
+Corner Bar | at | r1 bi.6 ro.2 cl.4 | A small room with a wet floor.
+Orchestra Row | at | r1 bi.75 be.6 en.15 | Marked and short, four in a bar.
+Last Tango Hour | at | r1 be.42 bi.35 ro.4 | Soft and slow, few couples left.
+Marcato | at | r1 bi.95 en.1 be.65 | Every beat struck.
+Long Bellows | at | r1 bi.2 en.6 be.45 | One long breath a phrase.
+Sobbing Low Reed | at | r2 vi.3 vd.5 bi.3 | A tremble that comes late.
+Closing Bellows | at | r1 way2 br.44 | As it sounds when the bellows close: more covered.
+Opening Bellows | at | r1 way1 br.54 | As it sounds when they open: clearer.
+Two Hands, Four Reeds | at | r1 l2 lr1 | Both hands with both reeds.
+Left Hand Deep | ft | r1 l2 lr3 | A full left side under the melody.
+Cellar Milonga | at | r2 bi.7 ro.12 | Dry, quick and dark.
+Avenue at Night | at | r1 ro.6 br.45 +hall | Lights on wet asphalt.
+Old Shellac | at | r1 tu.8 +radio | From a record that has been played a lot.
+Knee and Leather | at | r1 ai.7 cl.6 ro.08 | Air, buttons and wood from very near.
+Grace on the Beat | at | r1 fr2 fa.6 bi.6 | Small notes thrown before the large ones.
+Shaken Chord | at | r1 fr4 fa.5 be.6 | The knee shakes the bellows on long notes.
+Nuevo Lines | ja | r1 bi.7 br.55 ro.25 | Sharp and modern.
+Bandoneon Fugue | cl | r1 tu.2 ro.4 bi.55 | Clean lines, one after another.
+Prelude for Bellows | cl | r2 be.42 bi.25 +church | Slow chords in stone.
+Chamber Concert | cl | r1 ro.5 be.5 | A few rows from the front.
+Winter in the South | fi | r1 be.4 bi.2 +hall | A window, rain and someone leaving.
+Thriller Under the Bridge | fi | r2 be.45 br.38 +hall +echo | Low notes and long shadows.
+Letter from Abroad | fi | r3 vi.2 ro.55 +hall | One thin line over nothing.
+Desert Bandoneon | fi | r1 be.42 +echo +hall | Wide, empty, slow.
+Finnish Night Tango | ft | r1 bi.4 ro.4 | The northern way: straighter and sadder.
+Harbor Tango | ft | r2 vi.15 ro.35 | A low voice for a minor song.
+Paper Moon Waltz | wa | r1 bi.4 ro.35 | Three in a bar, half in the dark.
+Waltz of the Empty Chairs | wa | r3 be.42 ro.5 | High, quiet and turning.
+Smoke Ring | ja | r2 br.4 ro.3 +room | Close jazz with rounded edges.
+Blue Bandoneon | bl | r1 bi.6 be.58 bd1 | Bent notes from a box that should not bend.
+Electro Tango Club | ho | r1 bi.8 en.15 +club | Short, dry and on the beat.
+Tango for Machines | ho | r2 bi.75 +gateB +club | Held chords cut to a pattern.
+South Side Dub | ju | r1 bi.55 +dub | Echoes that answer.
+Midnight Loop | lo | r2 br.38 tu.7 +tape | Slow and worn.
+Arrabal Beat | hi | r1 br.42 bi.65 +dust | Tango for a slow drum loop.
+Bandoneon Lift | tr | r1 br.6 bi.55 +hall +echo | A lead for a long breakdown.
+Slow Fog | am | r2 be.35 bi.08 way3 +church | A held breath without an end.
+Glass Reeds | am | r3 be.38 bi.1 +church +chorus | The high row in a wide space.
+Half Speed | db | r2 br.4 +echo +hall | A sad line over fast drums.
+Balcony Song | wa | r1 vi.18 ro.45 | For one listener.
+Dry Box | at | r1 ro.02 cl.35 | No room at all: put it in your own.
+Whispered Tango | at | r2 be.25 ai.6 bi.25 | Hardly more than breath.
+Full Force | at | r1 be.85 bi.8 | All the air there is.
+Wide Orchestra | at | r1 mu.7 ro.5 +ens | A row of bandoneons across the stage.
+Reeds an Octave Up | cl | r3 bi.6 ro.35 | Light and quick, for fast hands.
+Street Corner, Noon | at | r1 br.57 ro.3 bi.65 | Bright light, hat on the ground.
+Rust | fi | r1 tu.95 br.42 ai.65 | Out of tune in the right way.
+Tremble | ft | r1 vi.35 vr5.8 vd.2 | A quick nervous hand.
+Tango Trill | at | r3 fr3 fa.55 bi.6 | Turns on every long note.
+Bass Side Solo | at | r2 l2 lr2 sp96 | Only the left side: darker reeds over the whole keyboard.
+Cinema Tango | fi | r1 l2 lr1 ro.5 +hall | Both hands, wide screen.
+Dockside Sevens | ba | r1 bi.75 | For crooked dances.
+Bandoneon at the Wedding | kl | r3 fr2 fa.6 bi.7 | Laughing and crying at once.
+Pocket Bandoneon | se | r3 br.55 ro.15 | Small, bright and near.
+Evening Hymn | cl | r1 bi.15 be.42 en.6 +church | Four voices and one bellows.
+@ Bayan bayan Noble
+Bayan Tutti | cl | r1 be.55 | Every row, half of them from the chamber.
+Bayan Bassoon | cl | r2 | The low row in the chamber: a dark wind instrument.
+Bayan Clarinet | cl | r3 | The middle row in the chamber: smooth and even.
+Open Clarinet | cl | r4 br.55 | The same pitch from the open side: clearer.
+Bayan Piccolo | cl | r5 bi.6 | A flute for fast passages.
+Two Flutes | cl | r6 bi.35 | Low and middle, both covered.
+Bayan Organ | cl | r7 bi.25 +church | For counterpoint in a large church.
+Open Rows | po | r8 bi.65 br.58 | The two open rows: bright and crisp.
+Bayan Oboe | cl | r9 bi.5 | Middle and high.
+Bayan Harmonium | cl | r10 bi.3 ro.45 | Three octaves, very even.
+Fugue Hands | cl | r3 l2 lr2 tu.15 | Clean single rows on both sides.
+Toccata | cl | r1 l2 lr3 bi.75 +hall | Both hands wide open.
+Prelude in Stone | cl | r7 l2 lr1 +church | Slow voices under a vault.
+Russian Winter | wa | r10 be.5 ro.5 | Broad and patient.
+Troika | po | r8 bi.8 be.6 | Bells, snow and speed.
+Long Road Song | wa | r6 be.45 bi.25 vi.12 | A song with many verses.
+Bellows Shake | ba | r1 fr4 fa.8 bi.75 | Fast shakes on held notes, a specialty of the house.
+Trill Study | cl | r5 fr3 fa.7 | Even trills in one high row.
+Low E | fi | r2 br.42 be.55 ro.45 | The bottom of the instrument, close to a contrabassoon.
+Cathedral Bass | fi | r1 l2 lr3 br.45 +church | Low chords that fill the nave.
+Submarine | fi | r2 br.3 +hall +echo | Low, slow and under water.
+Choir Without Words | am | r6 bi.05 be.38 way3 +church | Soft chords with no seams.
+Northern Lights | am | r10 bi.08 be.36 way3 +church +chorus | A slow shimmer in the cold.
+Snowfield | am | r3 bi.06 be.33 way3 +hall | One row, endless.
+Minimal Pulse | cl | r3 bi.7 en.15 tu.15 | Even repeated notes.
+Film Suspense | fi | r2 be.4 bi.1 fr4 fa.3 +hall | A low note that shivers.
+Chase Across Roofs | fi | r1 bi.9 en.15 be.65 | Short, hard and low.
+Old Country Dance | kl | r8 bi.65 fr2 fa.5 | Open rows with small ornaments.
+Seven Eighths | ba | r8 bi.8 en.2 | Crisp enough for quick steps.
+Wedding Bayan | ba | r9 fr2 fa.75 bi.7 | Rolling ornaments in every bar.
+Bayan Tango | at | r6 bi.6 br.45 | Dark and smooth, with a clear step.
+Tango by the Volga | ft | r10 vi.15 ro.4 | Large and sorrowful.
+Concert Waltz | wa | r9 ro.55 bi.45 | From the tenth row.
+Jazz in the Conservatory | ja | r3 bi.6 ro.25 | Even and quick, a little proper.
+Low Swing | ja | r2 l2 lr2 bi.55 | Walking single notes on the left.
+Bayan Blues | bl | r6 bd1 be.58 | A large instrument with bent notes.
+Practice Room | cl | r9 ro.05 cl.5 ai.5 | Very near, with every key.
+Old Hall Recording | cl | r1 br.42 +radio | A concert on an old record.
+Soft Two Flutes | lo | r6 br.35 be.35 +tape | Slow chords for late hours.
+Frozen Loop | lo | r3 br.38 tu.7 +tape | A small melody, slightly off speed.
+Concrete Bayan | hi | r2 br.42 +dust | A heavy low line for a slow beat.
+Bayan Boom | hi | r1 br.45 bi.7 +dust | Hard short chords.
+Ravine | db | r2 br.38 +echo | A low line under fast drums.
+Bass Hall | ju | r2 be.6 +dub | Low notes and deep echoes.
+Reeds for the Main Floor | ho | r8 bi.85 en.12 +club | Bright off-beat chords.
+Minor Garage | ho | r6 bi.75 en.15 br.45 +club +echo | Darker chords with a tail.
+Sunrise Bayan | tr | r1 br.6 +hall +echo | Large chords for the last hour.
+Cut Glass Bayan | tr | r9 +gateB +hall | Chords in sixteenths.
+Endless Steppe | am | r7 bi.05 be.38 way3 +church | Low and high, with nothing between.
+Breath of the Bear | fi | r2 ai.85 be.4 br.4 +hall | More air than tone.
+Both Hands, Broad | po | r10 l1 lr1 bi.6 | With a standard bass on the left.
+Harbor Orchestra | se | r1 ro.6 be.6 | A whole crew of reeds.
+Lullaby in Low Reeds | wa | r2 be.35 bi.2 ro.35 | Slow, dark and kind.
+Metal Reeds | tr | r4 br.72 bi.7 +hall | The open row, sharp as a synth.
+Marching Bayan | hu | r8 bi.75 be.62 | Straight ahead, left, right.
+Gentle Giant | co | r3 be.38 bi.25 ro.3 | A large instrument played small.
+Chant | cl | r7 bi.2 be.42 en.7 +church | One line in a stone room.
+Bayan at Dawn | fi | r10 be.36 bi.1 ro.6 +hall | The first light on snow.

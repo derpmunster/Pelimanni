@@ -111,7 +111,7 @@ private:
     {
         const auto& t = dsp::kBowPhrases[item];
         print (g, t.name, 12.0f, 19.0f, letters (Size::body, isCurrent ? Weight::semibold : Weight::regular), Colours::print, Align::left, width - 24.0f);
-        print (g, juce::String (dsp::kBowGenreNames[t.genre]) + ", " + juce::String ((int) t.bars) + ((int) t.bars == 1 ? " bar" : " bars"), 12.0f, 37.0f, letters (Size::small), isCurrent ? Colours::print : Colours::soft, Align::left, width - 24.0f);
+        print (g, juce::String (dsp::kBowGenreNames[t.genre]) + ", " + juce::String (t.ownBars()) + (t.ownBars() == 1 ? " bar" : " bars") + ", " + juce::String ((int) t.bpm) + " BPM", 12.0f, 37.0f, letters (Size::small), isCurrent ? Colours::print : Colours::soft, Align::left, width - 24.0f);
         if (isCurrent && played >= 0.0f) { g.setGradientFill (heat ({}, { width * played, 0.0f })); g.fillRect (0.0f, height - 3.0f, width * played, 3.0f); }
     }
     APVTS& state;
@@ -145,6 +145,7 @@ public:
 
     void paint (juce::Graphics& g) override
     {
+        g.addTransform (juce::AffineTransform::scale ((float) getWidth() / 880.0f));          // (all of it is drawn in the units of the pictures)
         const float scale = g.getInternalContext().getPhysicalPixelScaleFactor();
         const int w = juce::roundToInt (880.0f * scale), h = juce::roundToInt (400.0f * scale);
         if (shownModel != model || shown.getWidth() != w) { shown = pictures->get (model).rescaled (w, h, juce::Graphics::highResamplingQuality); shownModel = model; }
@@ -283,12 +284,14 @@ PlayPage::PlayPage (PelimanniProcessor& p) : processor (p), presets (p.getPreset
     all.onClick = [this] { nearTo = -1; search->clear(); style->setSelectedItemIndex (0, juce::dontSendNotification); favorites->setToggleState (false, juce::dontSendNotification); refilter(); };
 
     // ---- The instrument --------------------------------------------------------------------
-    picture = &add<Picture> ({ 480, 130, 880, 400 }, p);
+    picture = &add<Picture> ({ 530, 166, 780, 355 }, p);
     for (int i = 0; i < (int) registers.size(); ++i)
     {
         auto& b = add<Register> ({ 480, 532, 10, 56 }); registers[(size_t) i] = &b; b.setClickingTogglesState (true); b.setRadioGroupId (0x7AD1);
         b.onClick = [this, i] { if (registers[(size_t) i]->getToggleState()) setParameterValue (state, ParamIDs::reedRegister, (float) (i + 1)); };
     }
+    struct Ledge : juce::Component { Ledge() { setInterceptsMouseClicks (false, false); } void paint (juce::Graphics& g) override { if (Looks::scenic()) g.fillAll (Colours::well.withAlpha (0.86f)); } };
+    ledge = &add<Ledge> ({ 606, 589, 638, 36 });      // (the floor behind the left hand's row is light)
     left = &choice (state, 616, 594, 150, reedLeft, {}, "What the keys below the split play. Standard bass: bass notes in the lower octave, chords in the upper one. Free bass: single notes");
     split = &fine (state, { 780, 594, 128, 26 }, reedSplit, "Below", "The left hand has the keys under this one", FineSetting::Style::row);
     for (int i = 0; i < (int) leftRegisters.size(); ++i)
@@ -299,7 +302,8 @@ PlayPage::PlayPage (PelimanniProcessor& p) : processor (p), presets (p.getPreset
 
     // ---- Six knobs -------------------------------------------------------------------------
     const auto at = [this] (int i, const char* id, const char* name, const char* tip) { return &knob (state, kKnobX + kKnobStep * i, kKnobY, id, name, tip, Knob::Rank::main); };
-    at (0, reedBellows, "Bellows", "How hard the air is moved: louder and brighter. The mod wheel moves it too");
+    pumped = at (0, reedBellows, "Bellows", "How hard the air is moved: louder and brighter. The mod wheel moves it too");
+    blown  = at (0, reedBellows, "Breath", "How hard it is blown: louder and brighter. The mod wheel moves it too");
     at (1, reedBite,    "Bite",    "How suddenly a note is there");
     musette = at (2, reedMusette, "Musette", "How far the rows of reeds are apart in pitch");
     hands   = at (2, reedHands,   "Hands",   "Two hands around the harmonica: closed they keep the treble in, open they let it out");
@@ -310,8 +314,11 @@ PlayPage::PlayPage (PelimanniProcessor& p) : processor (p), presets (p.getPreset
 
     // ---- The tunes -------------------------------------------------------------------------
     word (1446, 172, "Tunes that fit", Align::left, letters (Size::title, Weight::semibold), Colours::print);
-    tunes = &add<Tunes> ({ 1442, 184, 356, 616 }, state); tunes->onChosen = [this] { playTune (true); };
-    play = &add<WordButton> ({ 1442, 812, 108, 34 }, "Play"); play->setTooltip ("Plays the tune with no key held, in time with the song. Another click stops it");
+    tunes = &add<Tunes> ({ 1442, 184, 356, 572 }, state); tunes->onChosen = [this] { playTune (true); };
+    lamp (state, 1446, 771, bowParts[0], "Melody", "The melody of the tune");
+    lamp (state, 1572, 771, bowParts[1], "Chords", "The chords of the left hand. Off: play your own under the melody");
+    lamp (state, 1698, 771, bowParts[2], "Bass",   "The bass notes of the left hand");
+    play = &add<WordButton> ({ 1442, 812, 108, 34 }, "Play"); play->setTooltip ("Plays the tune with no key held, in time with the song, or at its own tempo while the song stands still. Another click stops it");
     play->onClick = [this] { playTune (processor.getBowshotsDeck() == 0); };
     auto& another = add<WordButton> ({ 1558, 812, 108, 34 }, "Another"); another.setTooltip ("The next tune of the list"); another.onClick = [this] { tunes->step (+1); };
     lamp (state, 1682, 815, bowOn, "On keys", "A key you hold plays the tune, in that key");
@@ -343,17 +350,16 @@ void PlayPage::refilter()
     sounds->show (std::move (found));
 }
 
-/** The tune a sound brings along comes first, then those of the styles that go with it. */
+/** The tune a sound brings along comes first, then others of its style, then those of the styles that go with its instrument. */
 void PlayPage::fit()
 {
-    const int index = presets.getCurrentIndex(); const auto& all = presets.getPresets(); std::vector<int> found; int own = 0; bool modern = false;
-    if (juce::isPositiveAndBelow (index, all.size())) { const auto& p = all.getReference (index); own = presets.phraseOf (p); modern = p.category == "Synth Blends" || p.category == "Electronic Accordions"; }
-    if (own > 0) found.push_back (own);
-    for (int i = 0; i < dsp::kNumBowPhrases && found.size() < 60; ++i)
-    {
-        const juce::String g (dsp::kBowGenreNames[dsp::kBowPhrases[i].genre]);
-        if (i != own && (modern ? g == "House" || g == "Trance" || g == "Ambient" || g == "Drum & Bass" : g == "Folk" || g == "Jazz")) found.push_back (i);
-    }
+    const int index = presets.getCurrentIndex(); const auto& all = presets.getPresets(); std::vector<int> found; int own = 0; juce::String style;
+    if (juce::isPositiveAndBelow (index, all.size())) { const auto& p = all.getReference (index); own = juce::jlimit (0, dsp::kNumBowPhrases - 1, presets.phraseOf (p)); style = p.genre; }
+    const auto value = [this] (const char* id) { return juce::roundToInt (state.getRawParameterValue (id)->load()); };
+    const auto take = [&] (int genre) { for (int i = 0; i < dsp::kNumBowPhrases; ++i) if (dsp::kBowPhrases[i].genre == genre && std::find (found.begin(), found.end(), i) == found.end()) found.push_back (i); };
+    if (own > 0) { found.push_back (own); take (dsp::kBowPhrases[own].genre); }
+    for (int g = 0; g < dsp::kBowGenres; ++g) if (style == dsp::kBowGenreNames[g]) take (g);
+    for (const int g : dsp::kBowStylesOf[value (ParamIDs::reedOn) > 0 ? juce::jlimit (0, dsp::kReedInstruments - 1, value (ParamIDs::reedWho)) : dsp::kReedInstruments]) { if (g < 0) break; take (g); }
     tunes->show (std::move (found));
 }
 
@@ -380,9 +386,9 @@ void PlayPage::timerCallback()
         who = now;
         const int n = I.registers, wide = juce::jmin (112, 880 / juce::jmax (1, n)); int x = 920 - n * wide / 2;
         for (int i = 0; i < (int) registers.size(); ++i) { auto& b = *registers[(size_t) i]; b.setVisible (i < n && n > 1); if (i < n) { b.set (I.reg[i]); b.setBounds (x, 532, wide, 56); x += wide; } }
-        const bool hasLeft = I.leftRegisters > 0; left->setVisible (hasLeft); split->setVisible (hasLeft); x = 926;
+        const bool hasLeft = I.leftRegisters > 0; left->setVisible (hasLeft); split->setVisible (hasLeft); ledge->setVisible (hasLeft); x = 926;
         for (int i = 0; i < (int) leftRegisters.size(); ++i) { auto& b = *leftRegisters[(size_t) i]; b.setVisible (i < I.leftRegisters); if (i < I.leftRegisters) { b.setButtonText (I.left[i].name); b.setBounds (x, 594, b.bestWidth(), 26); x += b.getWidth() + 2; } }
-        const bool harp = I.family == dsp::ReedFamily::harmonica; hands->setVisible (harp); musette->setVisible (! harp);
+        const bool harp = I.family == dsp::ReedFamily::harmonica; hands->setVisible (harp); musette->setVisible (! harp); const bool mouth = harp || I.family == dsp::ReedFamily::melodica; blown->setVisible (mouth); pumped->setVisible (! mouth);
     }
     for (int i = 0; i < (int) registers.size(); ++i) registers[(size_t) i]->setToggleState (i == juce::jmin (I.registers, value (ParamIDs::reedRegister)) - 1, juce::dontSendNotification);
     const bool isLeft = I.leftRegisters > 0 && value (ParamIDs::reedLeft) > 0; grey (*split, ! isLeft);

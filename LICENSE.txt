@@ -44,13 +44,14 @@ Third-party components
     Copyright (C) 1997-2026 Jordan Russell, portions Copyright (C) 2000-2026
     Martijn Laan. Its setup program is part of the installer, not of
     Pelimanni.
-  * The font Barlow Semi Condensed, embedded in the plugin unchanged under the
-    SIL Open Font License 1.1: Copyright 2017 The Barlow Project Authors
-    (https://github.com/jpt/barlow). The license text is in
-    Resources/Fonts/OFL-Barlow.txt and is reproduced at the end of this file.
-  * The font Almendra (Copyright (c) 2011-2012, Ana Sanfelippo, with Reserved
-    Font Name 'Almendra'), embedded in the plugin unchanged under the same license
-    (its text is at the end of this file; also Resources/Fonts/OFL-Almendra.txt).
+  * The fonts Sofia Sans Semi Condensed (Copyright 2019 The Sofia Sans Project
+    Authors, https://github.com/lettersoup/Sofia-Sans) and Familjen Grotesk
+    (Copyright 2021 The Familjen Grotesk Project Authors,
+    https://github.com/Familjen-Sthlm/Familjen-Grotesk), embedded in the plugin
+    unchanged under the SIL Open Font License 1.1. The name in the header is
+    drawn after the letters of Dela Gothic One (Copyright 2020 The Dela Gothic
+    Project Authors, https://github.com/syakuzen/DelaGothic, same license). The
+    license text is in Resources/Fonts/OFL-*.txt and at the end of this file.
 
 TapparSAW - MIT License
 -----------------------
@@ -74,9 +75,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Barlow font - SIL Open Font License 1.1
----------------------------------------
-Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+The fonts - SIL Open Font License 1.1
+-------------------------------------
+Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)
+Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk)
+Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

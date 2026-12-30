@@ -1,0 +1,253 @@
+@ Harmonicas harp Raw
+Porch Harp | bl | ha.6 vi.25 ro.12 | Open hands, dry air.
+Cupped Harp | bl | ha.12 vi.3 | Hands closed: dark, with a wah when they open.
+Freight Train | bl | ha.55 fr4 fa.6 bi.8 be.6 | Chugging on the low holes.
+Crying Harp | bl | ha.35 vi.45 bd1 vd.25 | Bends as a real one can make them.
+Chicago Corner | bl | ha.12 am.75 vi.35 +room | A hot little amplifier in a small club.
+Amp on Ten | bl | ha.08 am1 be.65 | As dirty as it goes.
+Amp on Three | bl | ha.15 am.3 vi.3 | Just warm.
+Harp Through a Spring | bl | am.45 ha.2 +echo +room | Amplifier, short echo, small room.
+Campfire Harp | co | ha.6 ro.3 vi.2 be.42 | A quiet tune and a crackling fire.
+Cowboy Coffee | co | ha.7 vi.25 ro.5 | Wide open country.
+Dusty Trail | co | ha.55 +hall | The horse knows the way.
+Folk Singer's Rack | co | ha.95 bi.65 ro.15 | No hands at all: they are on the guitar.
+Boom-Chick Harp | co | ha.7 bi.8 en.15 | Short chords for a train beat.
+Two-Hole Shake | bl | fr4 fa.8 ha.3 be.6 | Fast shakes between two holes.
+Fall Off the Note | bl | fr6 fa.7 ha.4 vi.25 | Long notes end with a drop.
+Wah Harp | bl | fr7 fa.8 ha.1 | The hands open on every long note.
+Dirty Reeds | bl | fr8 fa.6 be.7 ha.3 | A throat behind the reeds.
+Lonesome Whistle | fi | ha.4 be.4 vi.35 vd.5 +hall | Far away and slow.
+Standoff at Noon | fi | ha.3 be.5 vi.4 bi.3 +hall +echo | Two people, one street.
+Prison Yard | bl | ha.5 ro.55 tu.8 vi.3 | A cheap harp and high walls.
+High Lonesome | co | ha.8 vi.3 br.6 | The top holes, clear and thin.
+Low Harp | bl | ha.25 br.4 be.55 | Darker reeds for the low end.
+Pocket Reel | se | ha.8 bi.75 vi0 | Straight and quick for dances.
+Sailor's Pocket | se | ha.6 vi.2 ro.25 | A tune to pass the watch.
+Polka in a Pocket | po | ha.8 bi.8 | Small, loud and merry.
+Boom Bap Harp | hi | ha.2 br.42 +dust | Four bars cut from a blues record.
+Lo-Fi Harp | lo | ha.25 br.4 +tape | Tired and warm.
+Swamp Machine | ho | am.6 ha.15 bi.8 +club +echo | Dirty blues for a dance floor.
+Harp in the Hangar | tr | ha.5 +hall +echo | A lead with a long tail.
+Dub Harp | ju | ha.2 +dub | Short words, long echoes.
+@ Harmonicas chromatic Sweet
+Evening Serenade | ja | vi.4 ha.5 ro.4 | Long notes with a warm hand.
+Slide in Octaves | ja | r2 vi.25 ro.3 | Two holes an octave apart.
+City Rain | fi | vi.35 ha.35 ro.45 +hall | Alone under a streetlight.
+Small Hours | ja | vi.35 ha.25 be.4 br.42 | Soft, close and covered.
+Bossa on the Beach | ja | vi.15 ha.55 be.45 ro.2 | Light and nearly straight.
+Quick Slide | ja | fr2 fa.6 bi.7 vi.15 | Grace notes from the slide.
+Children's Program | lo | vi.3 ha.7 ro.3 | Friendly and simple.
+Midnight Taxi | fi | vi.45 ha.3 +echo +hall | A theme for a tired driver.
+Concerto for Slide | cl | vi.25 ha.8 ro.55 tu.2 | Standing in front of an orchestra.
+Classical Breath | cl | vi.12 ha.7 bi.35 ro.4 | Plain and well mannered.
+Waltz for a Friend | wa | vi.3 ha.5 ro.35 | Slow, warm and turning.
+Tango on Reeds | at | vi.2 ha.35 bi.6 | A voice between the bandoneons.
+Silver Octaves | wa | r2 vi.15 ha.7 ro.45 | Bright and wide.
+Velvet Slide | lo | vi.3 ha.2 br.38 +tape | Rounded and slightly warped.
+Rooftop Line | hi | vi.3 ha.3 br.42 +dust | A chorus line without words.
+Deep Slide | ho | vi.2 ha.4 +club +echo | A soft lead for deep chords.
+Blue Hour Slide | bl | vi.35 bd1 ha.3 | Bent as far as this one goes.
+Drifting | am | vi.2 be.35 bi.1 ha.4 +church | Long notes over a pad.
+Jungle Slide | ju | vi.25 +dub ha.4 | Sweet above fast drums.
+@ Harmonicas tremolo Wide
+Sunday Tremolo | wa | r1 mu.5 ro.3 | Two reeds a note, for songs everybody knows.
+Fast Beating | po | r1 mu.8 bi.65 | The two reeds far apart.
+Slow Beating | wa | r1 mu.25 vi.1 | Nearly one reed.
+Single Reed | co | r2 ha.7 | One of the two alone.
+Mountain Hut | co | r1 ro.4 ha.7 | Boots by the door.
+Winter Station | fi | r1 be.42 ha.5 +hall | Waiting for a train.
+Harbor Singalong | se | r1 be.6 ro.35 | Everybody joins in.
+Kitchen Dance | je | r1 bi.7 ha.8 | Push the table to the wall.
+Meadow | wa | r1 ha.9 ro.5 be.45 | Out in the open.
+Faded Photograph | lo | r1 br.4 tu.8 +tape | A tune half remembered.
+Lantern Walk | ft | r1 be.42 vi.15 ro.4 | A slow tango for one player.
+Tremolo Mist | am | r1 be.35 bi.1 +church | Two reeds in a large room.
+Old Country Letter | kl | r1 fr2 fa.5 | Small sighs between the notes.
+@ Harmonicas bassharp Deep
+One Reed Bass | bl | r2 | The low reed without its octave.
+Tuba in a Pocket | hu | r1 bi.75 en.15 | Oom without the pah.
+Soft Bass Harp | ja | r2 be.4 br.42 | For walking quietly.
+Hard Bass Harp | po | r1 bi.9 be.65 | Short and strong.
+Bass Harp and Amp | bl | r1 am.6 | Low reeds through a hot speaker.
+Garage Harp Bass | ho | r2 bi.8 am.3 +club | A bass line made of brass reeds.
+Slow Barge | fi | r1 be.42 ro.45 +hall | Low, long and lonely.
+Half-Time Harp Bass | db | r2 am.5 br.42 | A growl under fast drums.
+Trio, Lowest Chair | cl | r1 bi.6 ro.3 | The bottom of a harmonica trio.
+@ Harmonicas chordharp Full
+Chords on One Breath | co | r1 ha.7 | Wide and full.
+Trio, Middle Chair | po | r1 bi.75 en.15 | Short chords after the beat.
+Soft Chords | wa | r2 be.4 ro.3 | One reed a note, quiet.
+Chord Harp Shuffle | bl | r1 fr4 fa.5 ha.4 | Chords that chug.
+Chord Harp Pad | am | r1 be.35 bi.08 +church +chorus | A cloud of small reeds.
+Harp Stabs | ho | r1 bi.85 en.12 +club | Brass reeds off the beat.
+Old Radio Trio | je | r1 +radio | Chords from another time.
+@ Harmonicas melodica Plain
+Courtyard Melodica | wa | ro.35 vi.1 | A keyboard, a tube and a warm evening.
+Melodica in Dub | ju | vi.2 +dub | The classic pairing, with an echo that stays.
+School Melodica | je | tu.8 bi.65 cl.5 | Thirty of these in one classroom.
+Breathy Melodica | lo | ai.8 be.4 vi.15 | More breath than tone.
+Reggae Lead | ju | vi.25 be.6 +echo | Minor lines over a heavy bass.
+Quiet Cartoon | lo | be.4 br.45 +tape | Small and curious.
+Melodica Jazz | ja | bi.65 vi.12 | Quick and plain.
+Melodica Tango | at | bi.6 vi.2 ro.3 | A poor man's bandoneon, and proud of it.
+Trip-Hop Melodica | hi | br.4 +dust +echo | Dark, slow and dirty.
+Melodica Over the City | fi | vi.2 be.42 +hall +echo | A window on the ninth floor.
+Tiny Rave | tr | bi.8 +hall +echo | A toy that grew up.
+@ Electronic Accordions transistor Electric
+All Tabs Down | po | r1 | Three octaves of transistors.
+Sixteen Foot | ft | r2 br.45 | The low flute alone.
+Eight Foot | ja | r3 | Plain and round.
+Four Foot | po | r4 | High and small.
+Reedy Eight | hu | r5 bi.7 | Two voices a little apart.
+Fuzzy Flutes | ho | r6 +dirt | Low and middle through a warm overload.
+Bright Tabs | je | r7 +chorus | Middle and high with a slow shimmer.
+Beat Group 1966 | co | r7 vi.35 +room | Matching suits and a small stage.
+Garage Organ Box | bl | r1 +grit | A cheap organ that hangs from the shoulders.
+Transistor Dance Band | hu | r5 l1 lr1 | Bass and chords from the same box.
+Rotary Accordion | bl | r6 vi.2 +chorus +room | As through a turning horn.
+Space Age Waltz | wa | r7 +chorus +echo | The future as it looked then.
+Late-Night Quiz | lo | r3 br.42 +tape | Music for a test card.
+House Tabs | ho | r6 bi.9 en.1 +club | Organ chords for a basement.
+@ Electronic Accordions tube Warm
+Tube Flutes | ja | r6 vi.2 | Round, deep and glowing.
+Glowing Glass | wa | r1 vi.25 +room | All stops with a slow tremble.
+Church Social | cl | r7 bi.35 +hall | Hymns and coffee.
+Tube Bass Flute | bl | r2 br.42 | The sixteen-foot stop alone.
+Lounge Lizard | ja | r3 vi.35 +echo +room | A carpet on the walls.
+Roller Rink | po | r1 vi.4 be.6 | Round and round.
+Tube Overload | bl | r6 +grit | Turned up until it sings.
+Soft Valves | lo | r3 br.35 +tape | Warm chords from a warm box.
+Mystery Theater | fi | r2 vi.45 +hall | Something behind the curtain.
+Tube Tango | ft | r6 vi.2 l1 lr3 | An electric tango with both hands.
+Deep Valve House | ho | r2 bi.8 en.12 +club +echo | Hollow bass notes and chords.
+Valve Choir | am | r1 bi.05 be.4 +church +chorus | Slow, wide and warm.
+@ Electronic Accordions synth Electric
+Reeds Only | wa | r2 | The module switched off.
+Module Sixteen | ho | r3 | The low synth stop alone.
+Module Eight | tr | r4 +chorus | A small analog lead.
+Module Four | tr | r5 | The high stop.
+Full Module | tr | r6 +chorus +room | Three synth stops without the reeds.
+Reeds and Sixteen | ho | r7 bi.65 | An accordion with a synth bass under it.
+Reeds and Eight | po | r8 | Real reeds and their double.
+Disco Pavilion | ho | r1 bi.75 +club +phaser | White shoes on a wooden floor.
+Cruise Ship 1979 | wa | r8 +chorus +room | Dinner is served at eight.
+Module and Echo | am | r6 bi.15 +church +echo | Slow notes that multiply.
+Space Humppa | hu | r1 l1 lr1 bi.7 +phaser | A dance on another planet.
+Module Dub | ju | r3 +dub | Deep stabs with long echoes.
+Night Drive Module | tr | r6 +gateB +hall | Chords in sixteenths, headlights on.
+@ Electronic Accordions digital Clean
+Digital Master | po | r1 | Every row, perfectly even.
+Digital Clarinet | cl | r3 | One clean row.
+Digital Bandoneon | at | r5 bi.6 | Low and middle, very exact.
+Digital Musette | mu | r7 mu.55 | Three rows at an exact distance.
+Digital Violin | wa | r6 ro.35 | Two rows, polished.
+Digital Organ | cl | r10 +church | A small pipe organ on two straps.
+Digital Celeste | wa | r12 +chorus | Silver and glass.
+Turbo Folk | ba | r7 bi.85 fr3 fa.6 +room | Fast ornaments and a bright box.
+Turbo Wedding | ba | r1 fr2 fa.8 bi.85 +echo | All night, no pause.
+Digital Norte | no | r8 bi.8 br.6 | Crisp and forward.
+Digital Two Hands | hu | r8 l1 lr1 | The whole band in one case.
+Digital Oboe | kl | r9 fr2 fa.6 | Sharp and quick.
+Sharp Suit | ho | r9 bi.9 en.08 +club | Dry little chords.
+Pixel Polka | po | r4 bi.85 +dirt | A game console goes dancing.
+Stadium Accordion | tr | r1 br.65 +hall +echo | For very large rooms.
+Clean Loop | lo | r5 br.4 +tape | Too clean, so it was put on tape.
+Digital Rain | db | r12 +echo +hall | Bright drops over fast drums.
+@ Synth Blends blend Wide
+Northern Pad | am | bayan r10 co1800 de12 A.8 R2.4 fe.3 en.6 way3 +church parts:chords | Reeds and strings that never turn around.
+Snow Machine | am | bayan r3 w5 co6500 de5 A.6 R2.6 sl.55 way3 +church parts:chords | One row under a sheet of ice.
+Copper Sky | fi | bandoneon r1 co1600 de11 A.5 R1.8 fe.5 en.6 +hall parts:chords | A bandoneon in front of a slow sunset.
+Tidal Bellows | am | jazz r1 w3 co1200 su.4 A.7 R2.2 way3 +church +chorus parts:chords | Low, slow and round.
+Holding the Light | tr | piano r11 co2600 de12 A.4 R1.6 fe.5 +hall parts:chords | Broad chords before the drums come back.
+Reed Choir Pad | fi | bayan r6 w4 co2200 A.4 R1.8 sl.6 en.7 +church parts:chords | Organ and reeds in one long breath.
+Glass Harbor | am | concertina r1 w5 co7500 de4 A.02 D2 S.3 R2 sl.7 +church | A concertina whose notes ring on.
+Frozen Musette | am | musette r1 w5 co6000 A.3 R2.4 sl.6 mu.4 +church | Three rows and a cold shine.
+Warm Machinery | lo | jazz r2 w3 co1500 su.3 A.05 R.8 +tape parts:chords | A soft accordion with a softer synth inside.
+Slow Neon | hi | tube r6 co1700 de9 A.15 R1.2 fe.6 +hall +chorus parts:chords | Wet streets and a sign that flickers.
+Fog Line | fi | harp r1 co1400 de10 A.6 R1.8 ha.4 sl.7 +hall parts:melody | A harmonica and the mist around it.
+Reeds Like Strings | cl | musette r2 co3200 de8 A.18 R.7 en.8 sl.6 +hall parts:chords | Half accordion, half string section.
+Dark Vault | fi | bayan r2 co800 su.5 de9 A.5 R2 +church parts:chords | The lowest row and something beneath it.
+Aurora Drone | am | bayan r7 w5 co4200 A1.2 R3.5 way3 +church +echo parts:chords | Hold one key and wait.
+Distant Choir of Reeds | am | piano r10 w4 co1600 A.7 R2.8 en.8 way3 +church parts:chords | A choir that turns out to be an accordion.
+Seaside Memory | lo | tremolo r1 w3 co1800 A.2 R1.2 +tape +room parts:melody | Two small reeds and a faded tone.
+Velvet Horizon | am | chromatic r1 co1500 de10 A.6 R2 vi.15 sl.7 +church parts:chords | A slide harmonica over a slow pad.
+Deep Lake | am | bandoneon r2 w3 co900 su.6 A.6 R2.2 way3 +church parts:chords | Low reeds over very deep water.
+Moving Lights | tr | bayan r9 co2400 de12 A.3 R1.4 +phaser +hall parts:chords | A pad that turns slowly.
+Cinema Bellows | fi | piano r1 co2000 de10 A.25 R1.4 fe.8 en.6 +hall parts:chords | A whole hall of reeds for a wide shot.
+@ Synth Blends blend Hard
+Festival Reeds | tr | piano r1 co8000 de12 A.004 R.25 se1 fe.8 +hall +echo parts:melody | Hands in the air, straps on the shoulders.
+Accordion Supersaw | tr | musette r5 co9000 de12 A.004 R.3 se1 sl.9 +hall parts:melody | Three rows and a wall of saws.
+Hands-Up Humppa | hu | digital r1 co7000 de11 A.004 R.15 bi.8 +club | Finnish legs, German lasers.
+Bandoneon Rave | tr | bandoneon r1 w1 co5200 A.004 R.2 bi.8 fe1 +hall +echo parts:melody | A tango that lost its way to a warehouse.
+Reed Pluck | tr | piano r9 co3600 D.22 S0 R.2 A.003 fe2 fd.18 fs0 rl.7 +echo +hall parts:melody | Short bright notes for patterns.
+Glass Pluck Musette | tr | musette r2 w5 co9000 D.5 S0 R.5 A.003 rl.6 +echo +hall parts:melody | Plucked glass with a hint of reed.
+Dark Pluck Bandoneon | ho | bandoneon r2 co1800 D.25 S0 R.2 A.003 fe1.8 fd.2 fs0 +echo +club parts:melody | Low, short and round.
+Squeeze Stab | ho | transistor r6 co4200 D.25 S.1 R.12 A.003 fe1.5 fd.15 fs.1 bi.9 +club parts:chords | One chord, very short.
+Garage Squeeze | ho | tube r6 w4 co4800 D.2 S.2 R.08 A.003 bi.9 +club parts:chords | Skipping organ chords.
+Rave Bellows | ju | digital r7 co5600 de12 D.3 S.3 R.15 A.003 bi.85 +club +echo parts:chords | A hoover with buttons.
+Big Room Bayan | tr | bayan r1 co6500 de12 se1 A.004 R.3 +hall +echo parts:chords | The Russian way to fill a stadium.
+Harp Over the Drop | tr | harp r1 co6000 de9 A.006 R.2 ha.6 bi.7 +hall +echo parts:melody | A blues harp in front of the lasers.
+Acid Accordion | ho | module r2 w1 co900 re.6 fe2.6 fd.22 fs.05 D.3 S.4 R.08 A.003 +club +dirt parts:melody | Reeds with a filter that squeals.
+Techno Concertina | ho | concertina r1 w1 co2600 re.35 fe1.4 fd.14 fs0 D.18 S.1 R.08 A.003 +club +echo | Small box, large room.
+Electro Tango Lead | ho | bandoneon r1 w2 co5000 de6 A.005 R.15 bi.75 +club +echo parts:melody | Sharp lines for the second half of the night.
+Synth Polka | po | piano r8 w1 co4200 A.004 R.1 bi.8 sl.6 +room | Straight, bright and slightly ridiculous.
+Laser Jenkka | je | musette r1 co7500 de10 A.004 R.12 bi.8 +club +phaser | Hop, step and strobe.
+Balkan Machine | ba | digital r7 w1 co4800 A.003 R.1 fr2 fa.7 bi.85 +club | Fast ornaments with a motor.
+Turbo Klezmer | kl | garmon r1 co6000 de8 A.004 R.12 fr2 fa.7 +club | A wedding in a nightclub.
+@ Synth Blends blend Deep
+Reed Sub | db | bayan r2 w3 co700 su.9 A.004 R.12 rl.6 parts:bass | A deep bass with a trace of reed.
+Growling Bellows | db | bayan r1 co1100 re.3 de10 su.6 A.004 R.12 fe1 fd.4 +dirt parts:bass | A restless low end.
+Harp Bass Machine | db | bassharp r1 w1 co1000 su.6 A.004 R.1 +dirt parts:bass | Brass reeds and a square wave.
+Rolling Reed Bass | db | jazz r1 co900 su.7 A.004 R.1 fe.9 fd.2 fs.3 bi.7 parts:bass | Quick and round.
+Wobble Box | db | bayan r1 co700 re.35 su.5 A.004 R.12 +wobble +dirt parts:bass | A filter that sways in time.
+Half-Time Drama | db | bandoneon r2 co1300 su.6 A.01 R.3 fe.6 +hall | Low tango over broken drums.
+Liquid Accordion | db | jazz r2 co2400 de8 A.03 R.6 +hall +echo parts:chords | Smooth chords above fast drums.
+Jungle Chords | ju | tube r6 co2000 de7 D.5 S.3 R.3 A.004 fe1 fd.3 +hall +echo parts:chords | Dark chords cut short.
+Rinse the Reeds | ju | digital r5 co1800 re.25 A.004 R.2 fe1.4 fd.25 +dub | Short notes and a storm of echoes.
+Bass Pavilion | ju | bassharp r1 w3 co800 su.8 A.004 R.15 rl.7 parts:bass | Sub and reeds.
+Squeeze the Sub | hi | jazz r1 w3 co600 su1 A.004 D1.4 S.2 R.4 rl.45 parts:bass | A long round thump with breath on it.
+Concrete Tango | hi | bandoneon r1 co1500 su.4 A.006 R.2 fe.7 +dust | Slow, hard and dark.
+Block Party Box | hi | transistor r5 w1 co2400 A.004 R.12 bi.8 +dust | Cheap keys and a loud street.
+Beat Tape Musette | hi | musette r3 w3 co1700 A.01 R.3 mu.6 +dust +tape | Cut, slowed down and looped.
+Low Bellows Bass | ho | bayan r2 w1 co900 su.6 A.004 R.08 fe1.2 fd.16 fs.2 bi.8 +club parts:bass | A round bass for four on the floor.
+Accordion Organ Bass | ho | piano r2 w4 co1400 su.5 A.004 D.3 S.4 R.08 +club parts:bass | A hollow bass line.
+Dub Techno Reeds | ho | jazz r3 co1500 re.2 D.35 S.1 R.4 A.004 fe1.1 fd.3 fs.1 +dub +hall parts:chords | One chord and a long fog behind it.
+@ Synth Blends blend Soft
+Tape Bellows | lo | piano r3 w3 co1900 A.02 R.6 sl.6 +tape | A plain reed and a tired tone.
+Bedroom Concertina | lo | concertina r1 w3 co2200 A.02 R.5 sl.5 +tape +room | Soft, small and close.
+Rain on the Case | lo | jazz r1 w5 co5000 D1.2 S.2 R1 A.01 sl.4 gm.12 +tape | Dark reeds with drops on them.
+Slow Harp Machine | lo | harp r1 w3 co1800 A.03 R.5 ha.25 +tape +echo parts:melody | A harmonica with a warm shadow.
+Melodica Dream | lo | melodica r1 w5 co4500 A.05 R1.2 sl.5 +hall +tape parts:melody | Half asleep.
+Study Hall Chords | lo | tube r3 w3 co1500 de5 A.02 R.7 +tape +chorus parts:chords | Nothing to disturb you.
+Retro Drive Reeds | tr | module r8 co3200 de10 A.02 R.5 +chorus +hall | Sunset, open road, straps on.
+Neon Bandoneon | tr | bandoneon r1 co2800 de9 w2 A.03 R.6 +chorus +hall | A tango in magenta.
+Chrome Musette | tr | musette r1 co4200 de8 A.01 R.4 +chorus +echo parts:melody | Polished and shining.
+Night Bus Lead | hi | chromatic r1 w3 co2600 A.02 R.3 vi.25 +echo +hall parts:melody | A soft voice for a slow beat.
+Whistling Reeds | fi | piano r4 w3 co5000 A.05 R.6 vi.2 sl.7 +hall parts:melody | Somebody walks home whistling.
+Air and Voltage | am | concertina r1 ai.8 co2200 A.2 R1.4 gm.15 +church | Breath, reeds and a thin current.
+Soft Machine Waltz | wa | musette r2 w3 co2200 A.03 R.5 +room +chorus | An old dance and a quiet motor.
+Module Lullaby | wa | module r2 w5 co5200 D1.6 S.25 R1.2 A.01 +hall | Reeds and a music box.
+Pavilion After Hours | ft | jazz r2 w3 co1400 su.3 A.04 R.7 +hall | A tango when the lamps are out.
+Tango on Mars | at | bandoneon r1 w2 co2600 de8 A.02 R.6 +phaser +hall +echo | Low gravity, long steps.
+Electric Porch | bl | diatonic r3 w1 co2400 A.01 R.2 sl.5 +grit +room | A country box plugged into the wall.
+Synth Harp Blues | bl | harp r1 w1 co3000 A.006 R.12 ha.2 sl.45 vi.3 +grit parts:melody | A second harp made of wires.
+Space Shanty | se | concertina r1 co3600 de8 A.02 R.5 +phaser +echo | What shall we do with a drunken astronaut.
+Cajun Circuit | ca | diatonic r2 w1 co4200 A.005 R.12 bi.75 sl.5 +club | Swamp water in the wires.
+Neon Plaza | no | digital r8 w1 co4600 A.005 R.12 bi.8 sl.55 +echo | Border music under a sign.
+Jazz Circuit | ja | jazz r2 w3 co2600 A.008 R.2 sl.6 bi.6 +room parts:melody | A soft lead with reeds at its edge.
+@ Synth Blends blend Moving
+Gate to the Lake | tr | musette r1 co4200 de10 A.02 R.6 +gateA +hall parts:chords | Held chords become a pattern.
+Pulse of the Pavilion | tr | piano r7 co3600 de11 A.02 R.5 +gateB +hall +echo parts:chords | Sixteenths with accents.
+Trance Bandoneon | tr | bandoneon r1 co3000 de10 A.02 R.6 +gateC +hall +echo parts:chords | A dark chord that runs.
+Broken Gate | ju | tube r6 co2600 de8 A.01 R.4 +gateD +echo parts:chords | A crooked pattern for fast drums.
+Galloping Reeds | hu | digital r8 w1 co4400 A.005 R.2 +gateE +club parts:chords | Dum-da-da, dum-da-da.
+Breathing Filter | ho | bayan r6 co900 re.25 A.02 R.5 +wobble +club parts:chords | A slow sweep, in time.
+Grains of Reed | am | musette r4 w5 co6000 A.4 R2.2 gm.45 +church parts:chords | The reeds broken into small pieces.
+Splinters | fi | bandoneon r3 w5 co5000 A.2 R1.8 gm.5 +hall +echo parts:chords | Sharp little grains in the dark.
+Dust in the Light | am | concertina r1 w3 co3000 A.5 R2.2 gm.4 way3 +church parts:chords | Slow and full of small movement.
+Reed Becomes Pad | am | piano r8 co2000 de10 A.02 R2 hs1 ht.7 hb0 +church | An accordion starts and a pad stays.
+Pad Becomes Reed | fi | bayan r6 co1600 de11 A.3 R1.6 hs-1 ht1.4 hb.3 +hall | Strings begin and reeds step forward.
+Harp Out of Nowhere | fi | harp r1 co1500 de10 A.25 R1.4 hs-1 ht1.8 hb.3 vi.3 +hall parts:melody | The fog clears and somebody is playing.
+Organ With Reed Start | ho | transistor r5 w4 co4200 A.004 R.12 hs1 ht.12 hb.3 bi.9 +club parts:chords | A reed for the click, an organ for the rest.
+Musette Morning | tr | musette r1 co2400 de12 A.1 R1.2 hs1 ht.9 hb.2 +hall +echo | Begins in the street, ends in the sky.
+Swaying Glass | lo | melodica r1 w5 co4200 A.02 R1 +phaser +tape parts:melody | A toy piano on a boat.
