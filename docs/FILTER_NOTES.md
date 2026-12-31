@@ -1,6 +1,6 @@
 # Cutoff on everybody, and the filter types
 
-> **Copied from Vaskikas, 28 December 2026.** The idea holds for the reeds: a figure per overtone, rest at home, `cutoffHome`, five types. Not here: brass, organ, `DrawnWind`, `PipeOrgan`, `WindBand`, the pad, render test 20, the figures and preset counts. `filterType` is not the last parameter, and its list is full and can never grow: see [parameters](playbooks/parameters.md). No render test covers the filter types; the last part of the MIDI test covers home.
+> **Copied from Vaskikas, 28 December 2026.** **Not how reeds are filtered here:** they have a real filter for each note, which rests at home and above it ([D18](DECISIONS.md)). What holds: `cutoffHome` and the five types. Not here: the figure per overtone, more brightness above home, brass, organ, `DrawnWind`, `PipeOrgan`, `WindBand`, the pad, render test 20, the figures and preset counts. `filterType` is not the last parameter, and its list is full and can never grow: see [choice-lists](playbooks/choice-lists.md). No render test covers the filter types; the last part of the MIDI test covers home.
 
 `Source/DSP/ToneFilter.h`; render test 20, the last part of the MIDI test. (Jousimies has the same knobs, built differently: its `docs/V13_FILTER_NOTES.md`.)
 

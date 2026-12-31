@@ -7,10 +7,10 @@ side for blends and pads. No samples, no DRM, no activation, no telemetry. It wo
 
 Home: **[eetusalin.fi](https://eetusalin.fi)**
 
-Version 0.1.0. What is in it, and how to install it: [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md).
+Version 0.1.0. It is not released yet ([docs/STATUS.md](docs/STATUS.md)). What will be in it, and how to install it: [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md).
 
-- Eighteen instruments with their registers and a left hand, 504 presets, and a Tunebook of 608 tunes in twenty-four styles.
-- Per-note pitch, pressure, slide, pan and volume in FL Studio and in every MPE host.
+- Eighteen instruments with their registers, most of them with a left hand, 504 presets, and a Tunebook of 608 tunes in twenty-four styles.
+- Per-note pitch, pressure and slide in FL Studio's own version and in every MPE host; per-note pan and volume in FL Studio's own version.
 - FL Studio's own plugin format, VST3, Audio Unit and a standalone app, for Windows and macOS.
 
 Pelimanni grew out of Vaskikas, which plays brass and woodwinds ([docs/ORIGIN.md](docs/ORIGIN.md)). They can be installed side by side.

@@ -9,11 +9,17 @@ The parts, how sound and data flow, and what the parts promise each other. Read 
 ```
 keys -> tune player (Bowshots.h, only when on) -> strikeKey: one note, or a chord on a key (Hits.h)
   -> 32 x PerNoteVoice (synth) -> case (Hybrid.h: SynthBody) -> Ensemble --+
-  -> ReedBand: up to 48 notes, 5 reeds each, one bellows for each hand ----+-> grains (Granular.h)
+  -> ReedBand: up to 48 notes, 5 reeds each, air for each hand ------------+-> grains (Granular.h)
   -> trance gate -> tail of a hit (HitHall) -> 7 effects in the user's order -> saturation -> output -> limiter
 ```
 
-Reeds Level and Synth Level mix the two. In a blend the synth can breathe with the reeds of the same key, sound out of a case, or take over from the reeds.
+Inside `ReedBand::make`, for each block: air of each hand -> reeds of each note -> the note's filter (`ReedBand::filter`) -> **`bus[0]` right hand, `bus[1]` left hand** -> air noise and body of each hand -> one sum, `dry` -> key noise, hands around a harp, amplifier, room.
+
+- The hands are apart only from the notes to `dry`. An effect or a level for one hand belongs there; a separate output would need its own way through all that follows, here and in `PelimanniEngine::render`.
+- Which hand a note is in: `n.left`, decided in `noteOn` by its color, the split and Left Hand. Rows in the tone chamber go through `chest` into `bus[0]`; no left register has such rows today.
+- Air is not always apart: with `oneBreath` 1 (harmonicas, melodica, diatonic, garmon, concertina) both hands use `hand[0]`.
+
+Reeds Level and Synth Level mix reeds and synth. In a blend the synth can breathe with the reeds of the same key, sound out of a case, or take over from the reeds.
 
 ## Where things are
 
@@ -24,7 +30,7 @@ Reeds Level and Synth Level mix the two. In a blend the synth can breathe with t
 | `Source/DSP/ReedBand.h` | The player: bellows, notes, left hand, note colors, bends, hands, amplifier, room |
 | `Source/DSP/Hybrid.h`, `Chamber.h`, `StagePlaces.h` | Reeds and synth as one; ring of the case; places in the room |
 | `Source/DSP/EngineA.h`, `PerNoteVoice.h`, `Envelope.h`, `Modulation.h` | The synth's oscillators, one note, envelopes, LFOs and matrix |
-| `Source/DSP/ToneFilter.h`, `LadderFilter.h` | Cutoff and Type: a filter for the synth, a figure for each overtone for reeds |
+| `Source/DSP/ToneFilter.h`, `LadderFilter.h` | Cutoff and Type for the synth, and where a filter stands. The reeds' own filter is `ReedBand::filter` ([D18](DECISIONS.md)) |
 | `Source/DSP/Hits.h` | Chord on a key, one shot, tail |
 | `Source/DSP/Bowshots.h`, `BowshotsLibrary.h`, `BowshotsMidi.h` | The Tunebook: player, types and styles, MIDI export |
 | `Source/DSP/FxSuite.h`, `FxExtras.h`, `FxParams.h` | TapparSAW's effects (generated); additions to them; the table of their parameters |
@@ -61,7 +67,7 @@ Every note has a `NoteKey`. FL's begin at 0x10000000 and the Tunebook's at 0x400
 ## Saved state
 
 - APVTS XML with the properties `fxOrder`, `cutoffHome`, `presetName`, `version` and `keyboard`. FL wraps it in a header: magic `PLMI`, 1, size.
-- `cutoffHome` is where the preset has Cutoff ([D18](DECISIONS.md)). It is a property, not a parameter; where it is missing, the stored Cutoff counts.
+- `cutoffHome` is where the preset has Cutoff ([D18](DECISIONS.md)). It is a property, not a parameter. Where it is missing or 0, a project takes its stored Cutoff (`setStateInformation`), and a preset the Cutoff it stores. **A preset that stores no Cutoff gets 0,** which the engine reads as "wherever Cutoff is now": a fault, see [STATUS](STATUS.md).
 - User files are in `Documents/Pelimanni/`: `Presets/*.preset`, `Packs/*.jbank`, `Favorites.txt`, `Recent.txt`, `Play on click.txt`, `Look.txt`, `Controllers.txt`.
 
 ## Generated files
@@ -72,7 +78,7 @@ Change the source and run the generator. Never edit the result.
 | --- | --- |
 | `Presets/Factory.jbank`, `tools/preset_trims.json` | `tools/make_presets.py` ([presets](playbooks/presets.md)) |
 | `Source/DSP/BowshotsLibraryData.h` | `tools/make_bowshots.py` ([tunes](playbooks/tunes.md)) |
-| `Source/DSP/ReedTones.h` | `tools/bench/reeds/tables.py`, **then `low_harp.py` once** ([T8](TRAPS.md)). The measurements come from recordings that are not in the repository |
+| `Source/DSP/ReedTones.h` | `tools/bench/reeds/tables.py`, **then `low_harp.py` once** ([reed-tones](playbooks/reed-tones.md)) |
 | `Source/DSP/FxSuite.h` | `tools/port_fx.py`; works with TapparSAW's tag `v1.11.0` only ([T13](TRAPS.md)) |
 | `Resources/Look/*.jpg` and the masks | `tools/look/pavilion.py`, `instruments.py`, `pack.py` (Blender) |
 | `Resources/Brand`, `installer/pictures` | `tools/make_brand.py` from the renders of `tools/look/sign.py` |

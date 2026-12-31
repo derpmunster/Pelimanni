@@ -9,15 +9,17 @@ The owner is GitHub `derpmunster`. Work goes on in `main`. What is released and 
 | Task | Read |
 | --- | --- |
 | Find your way in the code: parts, signal path, threads, saved state, generated files | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| Add or change a parameter, a choice in a list, an effect knob | [docs/playbooks/parameters.md](docs/playbooks/parameters.md) |
+| Add or change a parameter or an effect knob | [docs/playbooks/parameters.md](docs/playbooks/parameters.md) |
+| Add an entry to a menu, or change its order | [docs/playbooks/choice-lists.md](docs/playbooks/choice-lists.md) |
 | Add or change a preset | [docs/playbooks/presets.md](docs/playbooks/presets.md) |
 | Add or change a tune | [docs/playbooks/tunes.md](docs/playbooks/tunes.md) |
 | Add an instrument, a register, an ornament or a way of playing | [docs/playbooks/instruments.md](docs/playbooks/instruments.md) |
+| Measure the tone of reeds again; compare with recordings or with computed reeds | [docs/playbooks/reed-tones.md](docs/playbooks/reed-tones.md) |
 | Change the window, its colors or its texts | [docs/playbooks/window.md](docs/playbooks/window.md) |
 | Prove that sounds are unchanged; measure load or a note | [docs/playbooks/measure.md](docs/playbooks/measure.md) |
 | Release; update guide, website or reel | [docs/playbooks/release.md](docs/playbooks/release.md) |
 | Carry a fix to or from Vaskikas or Jousimies | [docs/playbooks/carry-over.md](docs/playbooks/carry-over.md) |
-| Something is wrong: a list test fails, the left hand hums, a preset ignores a setting, silent notes, a load test, a tool that stops | [docs/TRAPS.md](docs/TRAPS.md), by symptom |
+| Something is wrong: a failing test, a humming left hand, a dead knob or setting, silent notes, a tool that stops | [docs/TRAPS.md](docs/TRAPS.md), by symptom |
 | Why is it like this? Before you undo a choice | [docs/DECISIONS.md](docs/DECISIONS.md) |
 | Measurements and listening rounds behind the sound | [docs/HISTORY.md](docs/HISTORY.md), an index |
 
@@ -34,11 +36,11 @@ The owner is GitHub `derpmunster`. Work goes on in `main`. What is released and 
 5. **`PelimanniMidiTest write-lists` is for additions only.** Run it before a build with an addition goes out. Never edit `Tests/FrozenLists.txt` to make the test pass.
 6. **New presets go to the end of `tools/preset_rows_more.txt`, and `tools/make_presets.py` never runs without `--last N` or `--keep`:** without them it levels the whole bank again, approved sounds too. No test; compare `hash_presets`.
 7. **Identity never changes:** `Peli`, `Plm1`, `fi.pelimanni.synth`, FL magic `PLMI`, file name `Pelimanni_x64`, installer id `Pelimanni`. Hosts, projects and installers know the plugin by them. No test.
-8. **No NaN or infinity into a parameter or the engine.** It would stay in filters and delays until the plugin is reloaded. Text goes through `typedNumber`, and a new way in needs the same guard. Guards: MIDI test 2, render test 6b.
-9. **Every note is addressed by its own `NoteKey`; there is no global pitch-bend path.** Per-note slides are why the native FL version exists. Guards: render tests 2 and 10, MIDI test 1, FL host test 2.
-10. **Audio thread:** no allocation after `prepare()`, no locks, no files. The window talks to it through atomics only. No test finds a breach.
+8. **No NaN or infinity into a parameter or the engine.** It stays in filters and delays; `recover()` is only a net, and a gap in the sound. Text goes through `typedNumber`, and a new way in needs the same guard. Guards: MIDI test 2, render test 6b.
+9. **Every note is addressed by its own `NoteKey`;** the engine has no pitch bend for all. Per-note slides are why the native FL version exists. Guards: render tests 2 and 10, MIDI test 1, FL host test 2.
+10. **Audio thread:** no allocation after `prepare()`, no files, no locks but those of the FL wrapper. The window talks to it through atomics only. No test finds a breach.
 11. **With the synth at nothing, no trace of it is heard,** sample for sample. Guard: render test 10d.
-12. **Nothing in the left hand sounds below what is written:** basses from G2, chords from G3, but for the register Deep (owner, 2026-12-30). Guard: render test 10.
+12. **Bass buttons sound from G2, their chords from G3,** only the register Deep from A1 (owner, 2026-12-30: "way too low"). [D7](docs/DECISIONS.md) has the instruments without such buttons. Guard: render test 10, for a few instruments.
 13. **`Source/DSP/` stays free of JUCE,** so that every wrapper and the headless tests can use it. Guard: the engine-only build.
 14. **Generated files are never edited by hand** (list in [ARCHITECTURE](docs/ARCHITECTURE.md#generated-files)). `Tests/TestPresets.jbank` is left alone, so that voicing never moves a test.
 15. **Licenses:** MIT, BSD or JUCE-compatible code only, fonts SIL OFL, third parties listed in `LICENSE.txt`. The FL SDK headers are fetched, never committed. Recordings are measured, never committed.
@@ -63,7 +65,7 @@ cmake --build build-all                      # 12 minutes or more on two cores
 PELIMANNI_SOAK_MINUTES=1 xvfb-run -a ./build-all/PelimanniFLHostTest build-all/fl/Pelimanni/Pelimanni_x64.so   # seconds; "ALL FL HOST CHECKS PASSED"
 ```
 
-All exit with 0 when everything passes. A section number no test has runs nothing and passes too: look for [PASS] lines. If only render test 15 (load) fails, the machine was busy: run it alone. Every push builds and tests on GitHub (Windows and Mac) unless the message has `[skip ci]`; use that for documentation only.
+All exit with 0 when everything passes. A section number no test has passes too: look for [PASS] lines. If only a load check fails (render tests 7, 15, 19), the machine was busy: run it alone. Every push builds and tests on GitHub (Windows and Mac) unless the message has `[skip ci]`; use that for documentation only.
 
 ## Update with your change, in the same commit
 

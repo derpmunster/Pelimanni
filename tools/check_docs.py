@@ -22,7 +22,7 @@ DECISIONS = "docs/DECISIONS.md"
 STATUS = "docs/STATUS.md"                    # has the table of open questions: a row begins with | Qn |
 NOT_HERE = {                                 # named on purpose, and not in the repository: files users have, other products' files, build output
     "Favorites.txt", "Favourites.txt", "Recent.txt", "Look.txt", "Controllers.txt", "Play on click.txt",
-    "Documents/Pelimanni/", "Presets/*.preset", "Packs/*.jbank",
+    "index.json", "ren.cpp", "Documents/Pelimanni/", "Presets/*.preset", "Packs/*.jbank",
 }
 TESTS = ("Tests/RenderTests.cpp", r'section \("(\w+)"', r"[Rr]ender tests? (\d+\w?)")            # where test numbers are, how one is made, how the docs name it (None: no such check)
 SAME = {                                     # each must be the same in all its places: (file, pattern with one group)

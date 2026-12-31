@@ -17,7 +17,7 @@ Notes from while things were built. Never required reading. They tell why a figu
 
 | Note | Use it for |
 | --- | --- |
-| [FILTER_NOTES](FILTER_NOTES.md) | How Cutoff works as a figure per overtone, and "home" |
+| [FILTER_NOTES](FILTER_NOTES.md) | The idea of "home", and how Vaskikas filters. The reeds here do it differently: [D18](DECISIONS.md) |
 | [BROWSER_NOTES](BROWSER_NOTES.md) | What the Browser takes from TapparSAW and what not |
 | [V11_KEYBOARD_NOTES](V11_KEYBOARD_NOTES.md) | Keyboard in the window, MIDI controllers in the app |
 | [HITS_NOTES](HITS_NOTES.md) | Nothing. It describes an orchestra that Pelimanni does not have |
