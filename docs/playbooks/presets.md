@@ -12,7 +12,8 @@ Users' favorites go by a preset's name, hosts by its number (`getNumPrograms`), 
 
 ## Add a preset
 
-1. **Put its line at the end of `tools/preset_rows_more.txt`,** under an `@` line of its own if the last group is not the right one:
+1. Category: one of the six there are, since the Play page has a button for each (`kKinds` in `Source/Plugin/PlayPage.cpp`) and shows no others. Style: a short name from `STYLES` in `preset_rows.py`.
+2. **Put its line at the end of `tools/preset_rows_more.txt`,** under an `@` line of its own if the last group is not the right one:
 
    ```
    @ Accordions piano Classic
@@ -20,9 +21,9 @@ Users' favorites go by a preset's name, hosts by its number (`getNumPrograms`), 
    ```
 
    Nowhere else. A line at the end of `preset_rows_reeds.txt` or of `preset_list.py` moves the numbers of all presets after it, gives later presets of that style another opening tune (15 and 36 of them, tried with a waltz on 2026-12-31), and `--last` would level the wrong ones. The docstring of `make_presets.py` still says "at the end of their group": that is the old way.
-2. `python3 tools/make_presets.py --last N`, N being how many are new. It levels only those (g++, half a minute, helpers in `/tmp`).
-3. Raise the counts in `README.md`, `docs/RELEASE_NOTES.md`, `docs/website/page-text.md` and the guide.
-4. The owner listens. Only the owner's ears approve a sound.
+3. `python3 tools/make_presets.py --last N`, N being how many are new. It levels only those (g++, half a minute, helpers in `/tmp`).
+4. Raise the counts in `README.md`, `docs/RELEASE_NOTES.md`, `docs/website/page-text.md` and the guide.
+5. The owner listens. Only the owner's ears approve a sound.
 
 What the flags do:
 
@@ -34,7 +35,7 @@ What the flags do:
 | `--only` alone | **Counts as no flag: levels everything** |
 | `--keep` | Writes the bank with the trims as they are. Two seconds |
 
-**Check:** `git diff Presets/Factory.jbank` shows additions only; `./build/PelimanniRenderTests /tmp/r 16` passes (every preset, clean and in level); `hash_presets` is unchanged for the older ones ([measure](measure.md)).
+**Check:** `git diff Presets/Factory.jbank` shows additions only; `./build/PelimanniRenderTests /tmp/r 16` passes (one chord of every preset, with its tune off: clean, in level, a name of its own); `hash_presets` is unchanged for the older ones ([measure](measure.md)).
 
 ## Change one that exists
 
@@ -45,4 +46,12 @@ Change its line, then `--keep`. If its level has to follow: `--last 504 --only "
 - **The opening tune.** `preset_rows.py` deals out each style's tunes in turn, by the order of presets in the bank. To give a new preset a tune of your choice, add a letter to `LETTERS` in `preset_rows.py`, such as `tn="bowPhrase"`, and write `tn100` in its line (tried on 2026-12-31).
 - **Harmonicas** play only the melody of their tune, bass harmonicas the bass, chord harmonicas the chords.
 - **`checked`** stops at an unknown id or a value out of range. Since `cb77e7f` it also catches a digit in the wrong place in an LFO's name; for the matrix, gate steps and colors it still ignores digits ([T3](../TRAPS.md)).
-- In a blend, `en` in a line means the ensemble and not the note ends, and `re`, `gm` are scaled (`settings` in `preset_rows.py`).
+- In a blend, `en` in a line means the ensemble and not the note ends. Everywhere, `re` is halved and `gm` taken times 0.85, both with a ceiling, and `A` is at least 0.005 (`settings` in `preset_rows.py`).
+
+## A complete answer or change also covers
+
+- **Cutoff:** a preset of reeds alone stores none, and a low-pass Cutoff then does nothing on it (a known fault, [STATUS](../STATUS.md)). If it is meant to be turned, store one: `co3500`.
+- Its tune, listened to: test 16 plays none.
+- Soft and hard keys, low and high, one key and a chord; both hands, if it has two; a slide. Load, for a blend with grains and effects.
+- What plays by itself is marked in the Browser from its settings; nothing to write.
+- Older presets unchanged: `git diff` and `hash_presets`, both ways (chord, `phrases`).

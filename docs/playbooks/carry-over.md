@@ -16,4 +16,12 @@ Read this when you mended code that Vaskikas or Jousimies also has, or when they
 5. Run this product's tests and `hash_presets`.
 6. Work in the other repository only if your task includes it. Otherwise name the fix, the commit and the products in your report to the owner.
 
-A fix to the effects belongs into `tools/port_fx.py` of each product, and perhaps into TapparSAW, where they come from.
+A fix to the effects belongs in `tools/port_fx.py` of each product, and perhaps into TapparSAW, where they come from.
+
+## A complete answer or change also covers
+
+- Which sounds move in each product, proven by that product's own hashes. Nothing here is released; the relatives are.
+- All relatives, not only the one it came from: Vaskikas, Jousimies, and TapparSAW for effects and the Browser.
+- What differs on purpose and must stay: reeds have a filter of their own here ([D18](../DECISIONS.md)), so a fix to `OvertoneFilter` changes nothing in Pelimanni.
+- The test that guards the fix goes along. Generated files are made again by their script, not patched.
+- The list of shared files, if two have parted; a trap, if the mistake cost time.

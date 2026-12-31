@@ -23,3 +23,12 @@ xvfb-run -a -s "-screen 0 2000x1100x24" build-all/window look Dark preset "Blues
 Rebuild `build-all` first if a header changed since: with old objects in it the tool crashes at the start. Commands for the mouse, keys and menus are at the top of `tools/bench/window.cpp`; `click 1276 36` opens the Synth page (Browser 1184, FX 1343, Tunebook 1428). Look at all three looks and at a small window (`size 1104`). `PELIMANNI_IN_FL=1` before it shows it as in FL Studio.
 
 Then the MIDI test and the FL host test. The host test puts the window on the Synth page itself, since a new one opens on Play.
+
+## A complete answer or change also covers
+
+- Three looks, small and large sizes, FL Studio's frame, the app with its keyboard.
+- The host's side: right-click menu, automation that moves the control, double-click back to the default, typed values (through `typedNumber`), a controller link in the app.
+- Dimmed when it has no effect; not told by color alone; a tool tip.
+- Instruments with one register, with no left hand, with five left registers: Play and Synth lay their buttons out for each.
+- Tests that click at a place (`Tests/FLHostTest.cpp`), the pictures in `docs/website/pictures`, the guide's pictures and words.
+- The same control in the relatives. The owner sees pictures before it is released.
