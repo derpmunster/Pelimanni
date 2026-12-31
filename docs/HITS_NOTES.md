@@ -1,5 +1,7 @@
 # Cinematic hits, and the full orchestra
 
+> **Retired. This is the history of Vaskikas, not of Pelimanni.** Nothing below exists here (no `Orchestra.h`, `AcousticStrokes.h`, `Bronze.h`, no `orc` parameters, no render test 21, no hits in the bank) except the paragraph "One key strikes, One shot, Tail", which is `Source/DSP/Hits.h`. Do not act on the rest.
+
 `Source/DSP/Hits.h` and `Orchestra.h`; render test 21. The parameters stand at the end of the list and on the tab Hits of the envelopes.
 
 **One key strikes, One shot, Tail** are those of Jousimies: a chord on a key whose notes follow the key, a note that ends after Attack and Decay, and a hall behind the hit. Where one of the first two is on, players and pipes strike together (`WindParams::strikes`): short rises, 5 ms between them.

@@ -1,5 +1,7 @@
 # How the reeds are made
 
+> **History of 30 December 2026, Pelimanni's own.** The figures hold. Two passages are superseded where they stand: basses "from A1" (now G2, [D7](DECISIONS.md)) and "the line leans on each half step" (removed the same day, [D5](DECISIONS.md)). `match.py` was never committed.
+
 ## Two ways, tried side by side (30 December 2026)
 
 **Worked out** (`ReedTongue`): a tongue that swings nearly as a sine in a slot, the air it cuts, the change of that air. Fitted to
@@ -67,7 +69,7 @@ The owner heard a "granular hiss" and slides that "sound off". Measured on 160 h
 - Clips: a slide written as a few points is a staircase. Write it every 4 ms.
 
 ## The bass buttons and the written styles (30 December 2026, after listening round 5)
-- The owner heard it: "does the instrument reach those lows in reality?" It does not. The bass rows were counted down from the written note, so the deepest reeds stood at 14 to 27 Hz. Now every bass row has twelve reeds as in the instrument, the deepest from A1 (`bassReed`); the chord buttons and the right hand are what they were.
+- The owner heard it: "does the instrument reach those lows in reality?" It does not. The bass rows were counted down from the written note, so the deepest reeds stood at 14 to 27 Hz. Now every bass row has twelve reeds as in the instrument, the deepest from A1 (superseded by the next point; `bassReed`); the chord buttons and the right hand are what they were.
 - And again (FL Studio, 22:42): "when i play a not of that color in the piano roll they sound way too low, out of the accordion's natural register". The reed at A1 went with every bass button, whatever was written. Now nothing sounds below what is written: the basses lie from G2 to F#3 (`kBassReeds`), the chords from G3 up (`kChordReeds`), in the tunes, in the piano roll and on the reeds alike, in every key (`bowSeat`). Only the register Deep keeps the row from A1. An instrument without a left hand plays such notes in the octave where its reeds begin.
 - And a third time (FL Studio, 23:28), when every pitch was right: "the issue goes all the way up to the rhythm parts at F5". The rhythm of a tune is touches of about 0.12 s, half as strong as the melody, and a reed under so little air took 0.07 to 0.16 s to speak: what was heard was the button (210 Hz on every key), then the note was over. A note drawn in FL Studio takes its length from the one clicked last, so it hummed too. Now the left hand's reeds speak in 0.03 s (`kLeftSpeaks`, `ReedAsked::quick`), its air is there with the button, the button is quieter, the chords are 2.4 dB louder (`kChordShare`), the treble falls off less. Measure such a note short and soft; a held one, or a hard one, sounds right. The right hand is untouched, sample for sample.
 - Argentine tango, blues and house are put together from bars written by hand (`tools/tunes_licks.py`). Blues is in triplets, a call and its answer; its melody lies 22 to 30 ms behind the beat.
@@ -75,7 +77,7 @@ The owner heard a "granular hiss" and slides that "sound off". Measured on 160 h
 
 ## Slides as an instrument makes them (30 December 2026)
 - The owner, after trying slide notes in FL Studio: "we should aim to model the sliding model of instruments as well, that when we use the mod wheel or slide note to not on legato, it sounds natural". `Bends` has a third choice, Natural, and it is the default (`slideOn` in `ReedBand.h`). Free follows the drawn line as before, Real never leaves the reed.
-- Harps whose reed bends (blues, chromatic): the pitch follows the line on the reed above it, bent; softer and darker the further it is bent. Past what the hole allows, the next one takes over. The line leans on each half step.
+- Harps whose reed bends (blues, chromatic): the pitch follows the line on the reed above it, bent; softer and darker the further it is bent. Past what the hole allows, the next one takes over. The line leans on each half step (superseded, see the next section).
 - Accordions, bandoneon, concertina, melodica, tremolo, octave and chord harps: a reed sags a third of a half step at most, and never rises. Whatever is farther is a run over the keys: every one on buttons, the white ones on a piano keyboard, except the note where it rests.
 - Electronic ones slide as they are told. The mod wheel remains breath and vibrato.
 - A slur of half a step on a blues harp is drawn on one reed. A note in the lane Bend in that is slurred comes from the note before it, up to a whole step (before, it dipped under itself and came back).
