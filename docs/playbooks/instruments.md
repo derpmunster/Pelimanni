@@ -4,7 +4,7 @@ Read this to add an instrument or a way of playing. Lists with spare places: [pa
 
 ## An instrument
 
-There is room for 29 more. Steps 1 to 3 were tried on 2026-12-31 with a stand-in; nobody has added a real one since `d7da534`.
+There is room for 29 more. Steps 1 to 3 were tried on 2026-12-31 with a stand-in, and tests 9, 9b and `lists` took it up by themselves; nobody has added a real one since `d7da534`.
 
 1. `Source/DSP/ReedInstruments.h`: a new name in `ReedId`, last before `kReedInstruments`, and its row at the end of the table in `reedInstruments`: keys of both hands, registers, beats, nature, body. The order of the two must agree. The register it starts with is counted from 0 there.
 2. `kBowStylesOf` in `Source/DSP/BowshotsLibrary.h`: the styles that suit it, **before** the last row, which is the synth without reeds, and a higher first size of the array (19 now). Nothing checks this: without it the synth's row is read past the end.

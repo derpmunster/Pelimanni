@@ -20,6 +20,6 @@ python3 tools/bench/build_window.py build-all/window build-all
 xvfb-run -a -s "-screen 0 2000x1100x24" build-all/window look Dark preset "Blues Harp" on 67 0.8 wait 800 shot play.png 1
 ```
 
-Rebuild `build-all` first if a header changed since: with old objects in it the tool crashes at the start. Commands for the mouse, keys and menus are at the top of `tools/bench/window.cpp`; the header's tabs change the page. Look at all three looks and at a small window (`size 1104`). `PELIMANNI_IN_FL=1` before it shows it as in FL Studio.
+Rebuild `build-all` first if a header changed since: with old objects in it the tool crashes at the start. Commands for the mouse, keys and menus are at the top of `tools/bench/window.cpp`; `click 1276 36` opens the Synth page (Browser 1184, FX 1343, Tunebook 1428). Look at all three looks and at a small window (`size 1104`). `PELIMANNI_IN_FL=1` before it shows it as in FL Studio.
 
 Then the MIDI test and the FL host test. The host test puts the window on the Synth page itself, since a new one opens on Play.

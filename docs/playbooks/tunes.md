@@ -21,15 +21,15 @@ Once, put later phrases after the generated ones:
 - `in_parts` in `tools/make_bowshots.py`: `bowshots_parts.PHRASES[:4] + tunes.tunes({q["name"] for q in FIRST + bowshots_parts.PHRASES[:4]}) + bowshots_parts.PHRASES[4:]`
 - `_older` in `tools/preset_rows.py`: `make_bowshots.FIRST + bowshots_parts.PHRASES[:4]`
 
-Then append `players (...)` to `bowshots_parts.py`. After a style was added to `tunes_styles.py` for a build that went out, phrases by hand must come after that one too, and new styles after those: whichever kind is added next has to be cut out of its list in the same way. `lists` tells you if you got it wrong.
+Then append `players (...)` to `bowshots_parts.py`. Once a phrase by hand has gone out in a build, a new style in `tunes_styles.py` would push it back: from then on add by hand, or cut that style out of the list and put it behind in the same way.
 
-Notation is at the top of `bowshots_parts.py`, but **its list of colors is Vaskikas'** (winds). Here 1 and 16 are auto, 2 plain, 3 soft, 4 staccato, 5 accented, 6 marcato, 7 legato, 8 bellows shake, 9 bend in, 10 fall, 11 trill, 12 grace note, 13 wah, 14 rough, **15 left hand** (`kReedLaneNames`). Every tune needs all three parts: melody, chords and bass, the last two in color 15 (`left_hand` in `tunes.py` shows how).
+Notation is at the top of `bowshots_parts.py`, but **its list of colors is Vaskikas'** (winds). Here 1 and 16 are auto, 2 plain, 3 soft, 4 staccato, 5 accented, 6 marcato, 7 legato, 8 bellows shake, 9 bend in, 10 fall, 11 trill, 12 grace note, 13 wah, 14 rough, **15 left hand** (`kReedLaneNames`). Every tune needs all three parts, or render test 12b fails: melody with `lead ("...", 1)`, chords with `part ("...", 15)`, and bass with `part ("...", 128 + 15)`. The 128 says that it is the bass (`kBowBass`); without it the notes count as chords.
 
 ## Then
 
 1. `python3 tools/make_bowshots.py` (a second), then `python3 tools/make_presets.py --keep`.
 2. Counts in `README.md`, `docs/RELEASE_NOTES.md`, `docs/website/page-text.md` and the guide.
-3. `PelimanniMidiTest write-lists` ([parameters](parameters.md)).
+3. `PelimanniMidiTest lists`, then `write-lists` ([parameters](parameters.md)).
 
 **Rules of the sound:** basses from G2 and chords from G3 ([D7](../DECISIONS.md)). A slide needs a point every 4 ms. One bellows is one pressure: a soft chord struck under a loud melody note comes out loud.
 

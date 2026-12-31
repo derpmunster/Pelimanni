@@ -1,6 +1,6 @@
 # How the reeds are made
 
-> **History of 30 December 2026, Pelimanni's own.** The figures hold. Two passages are superseded where they stand: basses "from A1" (now G2, [D7](DECISIONS.md)) and "the line leans on each half step" (removed the same day, [D5](DECISIONS.md)). `match.py` was never committed. In the title of a section, "stage" and "listening round" are of that day.
+> **History of 30 December 2026, Pelimanni's own.** The figures hold. Two passages are superseded where they stand: basses "from A1" (now G2, [D7](DECISIONS.md)) and "the line leans on each half step" (removed the same day, [D5](DECISIONS.md)). `match.py` was never committed.
 
 ## Two ways, tried side by side (30 December 2026)
 

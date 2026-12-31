@@ -1,45 +1,89 @@
 # Pelimanni
 
-Freeware accordions, bandoneon, bayan and harmonicas, with a synth side for blends and pads: native FL Studio plugin, VST3, Audio Unit and standalone app for Windows and Mac. JUCE 8.0.10, CMake, C++20. 100% synthesis, no samples. No DRM, activation, network access or telemetry, ever. It began as a copy of Vaskikas (`docs/ORIGIN.md`): they share no files, and a fix to code that both have is carried over by hand.
+Freeware accordions, bandoneon, bayan and harmonicas, with a synth side for blends and pads. Native FL Studio plugin (Windows), VST3, Audio Unit (Mac) and standalone app. JUCE 8.0.10, C++20, CMake. Every sound is synthesized: no samples, no activation, no network access, no telemetry.
 
-## Where things are
-- `Source/DSP/` the engine, plain C++20 with no JUCE, so any wrapper can use it. Every note is addressed by its own `NoteKey`; there is no global pitch-bend path (a hard requirement). `EngineA.h` is the synth, `PerNoteVoice.h` one note, `PelimanniEngine.h` all of it.
-- The reeds: `ReedInstruments.h` (eighteen instruments, their rows and registers), `ReedTones.h` (measured overtones, written by `tools/bench/reeds/tables.py`), `ReedVoice.h` (one tongue, one case), `ReedBand.h` (bellows, notes, left hand, note colors, hands, amplifier, room), `Hybrid.h` reeds and synth as one. Measuring scripts: `tools/bench/reeds/`. Notes, figures and how each one slides (Bends: Natural): `docs/REED_NOTES.md`.
-- `Source/DSP/Hits.h` a chord on a key, one shot, tail. Tab Hits in `EnvelopeEditor`.
-- `Source/DSP/ToneFilter.h` Cutoff and Type: for the synth a filter, for the reeds a figure per overtone. At home (where the preset has Cutoff, `cutoffHome`) it rests, and every sample stays what it was. Notes: `docs/FILTER_NOTES.md`.
-- `Source/DSP/Chamber.h` the ring of a case (`reedChamber`).
-- `Source/Plugin/` the JUCE processor, parameters, presets and the five-page window (Play / Browser / Synth / FX / Tunebook). `PelimanniLookAndFeel.h` is the sheet of rules it is drawn by, `Widgets` the controls every page is made of, `KeyboardView` the keyboard under the pages, then one file per page. Every place is given in units of the 1840 x 880 design.
-- The Browser (`PresetsPage`, page 3 in the code though its tab stands first) follows TapparSAW's (its `Panel.cpp` and `engine/Browse.h`); the three keep the same words and pictures. What a preset does by itself (`Plays` in `PresetManager.h`: gate, filter pattern, phrase) is read from its settings by `playsOf`, never written by hand, so the user's own presets are marked too. A click plays the sound through `tryKeys`, whose notes end by themselves, at Stop and at Panic, and never start while the song plays. A new window opens on Play (`PlayPage`, page 4 in the code: the instrument with its registers, sounds and tunes in one view), one opened again where it was left (`getWindowPage`). Notes: `docs/BROWSER_NOTES.md`.
-- `Source/FL/Pelimanni_FL.cpp` the native FL Studio wrapper (Image-Line FL SDK): FL voices -> engine NoteKeys, FL's FinalLevels -> per-note bend, pan, volume, Mod X (brightness), Mod Y (pressure).
-- `Source/Standalone/StandaloneApp.cpp` the standalone app; `Source/Plugin/ControllerMap` links the knobs of a MIDI controller to controls there. Notes: `docs/V11_KEYBOARD_NOTES.md`.
-- **Tunebook** (the phrases) is what Jousimies calls Bowshots. Everything a user can read says Tunebook; files, classes and parameter ids keep the old name, so that a fix can be carried over.
-- `Source/DSP/FxSuite.h`, `Bowshots*.h` contain code from TapparSAW (MIT, notice in LICENSE.txt). `tools/port_fx.py` regenerates FxSuite.h: never edit it by hand, additions go in `FxExtras.h`.
-- `Tests/RenderTests.cpp` headless DSP tests (`PelimanniRenderTests <dir> 12 16` runs only those sections, so several can run at once); `Tests/FLHostTest.cpp` a stand-in FL host with a ten-minute soak at its end (`PELIMANNI_SOAK_MINUTES=1` shortens it); `Tests/MidiTest.cpp` plays MIDI into the processor and gives it what can go wrong there.
-- `Tests/TestPresets.jbank` the presets the tests measure on. Leave it alone, so voicing never moves a test. `Presets/Factory.jbank` is written by `tools/make_presets.py` from the lines in `tools/preset_list.py` and the one-line presets in `tools/preset_rows_*.txt` (their letters are explained in `tools/preset_rows.py`): never edit it by hand.
-- `tools/make_bowshots.py` writes `Source/DSP/BowshotsLibraryData.h`; the tunes are composed by `tools/tunes.py` from the styles in `tools/tunes_styles.py` (tango, blues and house from whole bars in `tools/tunes_licks.py`), a few by hand in `tools/bowshots_parts.py`. A tune has a melody, chords and a bass (`bowParts`), its own meter and its own tempo; note color 15 is the left hand, 2 the second voice. Phrases are stored by number: once a build is out, only append.
-- `tools/bench/` measures the engine without a host and takes pictures of the window; its README lists the traps. Measure load only with denormal numbers off (`Tests/DenormalsOff.h`), as the plugin runs.
-- `tools/make_reel.py` + `tools/render_reel.cpp` make the demo reel (its music is written there), `tools/make_reel_video.py` + `tools/bench/film.cpp` the video of it: the plugin's own window, filmed frame by frame. `SHOTS` says what the camera shows, in places of the 1840 x 880 design: look at them again when a control has moved. The owner approves a reel before it is used anywhere: `Reel/` holds the approved one (MP3, timings, video), and `tools/release.sh` puts it on every release.
-- `docs/website/` what the owner's site takes for the page of Pelimanni: text, facts, pictures. Bring it up to date with every release; the site's daily update reads it from main.
-- `installer/` the Windows installer (Inno Setup) and `installer/mac/` the Mac one, each with a test that runs on GitHub's machines.
+The owner is GitHub `derpmunster`. Work goes on in `main`. What is released and what is open: [docs/STATUS.md](docs/STATUS.md).
+
+## Read this for that task
+
+| Task | Read |
+| --- | --- |
+| Find your way in the code: parts, signal path, threads, saved state, generated files | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Add or change a parameter, a choice in a list, an effect knob | [docs/playbooks/parameters.md](docs/playbooks/parameters.md) |
+| Add or change a preset | [docs/playbooks/presets.md](docs/playbooks/presets.md) |
+| Add or change a tune | [docs/playbooks/tunes.md](docs/playbooks/tunes.md) |
+| Add an instrument, a register, an ornament or a way of playing | [docs/playbooks/instruments.md](docs/playbooks/instruments.md) |
+| Change the window, its colors or its texts | [docs/playbooks/window.md](docs/playbooks/window.md) |
+| Prove that sounds are unchanged; measure load or a note | [docs/playbooks/measure.md](docs/playbooks/measure.md) |
+| Release; update guide, website or reel | [docs/playbooks/release.md](docs/playbooks/release.md) |
+| Carry a fix to or from Vaskikas or Jousimies | [docs/playbooks/carry-over.md](docs/playbooks/carry-over.md) |
+| Something is wrong: a list test fails, the left hand hums, a preset ignores a setting, silent notes, a load test, a tool that stops | [docs/TRAPS.md](docs/TRAPS.md), by symptom |
+| Why is it like this? Before you undo a choice | [docs/DECISIONS.md](docs/DECISIONS.md) |
+| Measurements and listening rounds behind the sound | [docs/HISTORY.md](docs/HISTORY.md), an index |
+
+**Much here was copied from Vaskikas and Jousimies.** Comments and old notes that speak of winds, brass, an organ, an orchestra, singers, an XY pad or a hearth are not about this product. The code decides.
 
 ## Rules that must hold
-- **The order of parameters and lists is frozen** (the owner, 2026-12-31): FL Studio stores automation by position, and a value as a share of the list. New parameters go at the end of `createParameterLayout()`, also those of the effects: a new entry at the end of `FxParam` needs an `addFx` of its own there, since the loop over them stands in the middle. A list with spare places ("-") takes a new entry in the first free one; a list without them never gets longer, so what is new needs a parameter of its own. Registers of an instrument and tunes are added after the last one. `Tests/FrozenLists.txt` holds the order and the MIDI test compares it; `PelimanniMidiTest write-lists` freezes what was added, before a build with it goes out.
-- A value that is no number (NaN, infinity) must never get into a parameter or the engine. Text becomes a value only through `typedNumber` (`Parameters.cpp`) and the two loaders, and `ParameterReader::read` puts back what a host sends past them (MIDI test 2). A new way in needs the same guard.
-- With the synth side at nothing, the acoustic sound has no trace of it.
-- The FL SDK headers are Image-Line's: fetched by `cmake/FetchFLSDK.cmake`, never committed.
-- Only MIT / BSD / JUCE-licence-compatible code (fonts: SIL OFL). Keep LICENSE.txt's third-party list current.
-- Look (`docs/FORGE_LOOK_NOTES.md`): three of them, picked in the header: Scene (rendered rooms in `Resources/Look`, a Finnish dance pavilion, a tanssilava: `tools/look/pavilion.py` renders all five, `ROOM=synth` and so on, `instruments.py` the instruments, `pack.py` packs them), Dark and Light (flat, checked by `tools/bench/contrast.py`). No color or letter size outside `PelimanniLookAndFeel.h`. Knobs are drawn by the window, the white frames around the parts of a page are in its picture: move a part, and change `PANELS` in `pavilion.py` too. No medieval or fantasy letters or ornaments: folk music and Finnish iskelmä is the owner's wish, with contemporary typefaces.
-- Text that anybody reads is in US English.
-- The home of the plugin is the owner's site, eetusalin.fi: anything made for it (guide, page, reel, texts) that says where to find it names the site, and never points to GitHub alone. An address inside a reel is always the site's. Where the files themselves are kept does not matter, nor what is linked beside a reel.
-- The repository is public: no secrets or personal details. Recordings are measured, never committed.
-- Every build the owner gets has Windows, Mac and the standalone app, and an installer for both systems. Nothing is released without the owner's yes.
-- A new version number goes into `CMakeLists.txt`, `kVersionString` (`PluginProcessor.h`), `docs/INSTALL.txt`, `docs/INSTALL-MAC.txt`, `docs/RELEASE_NOTES.md` and `README.md`.
 
-## Quick checks (Linux)
+"No test" means that only you can catch the mistake.
+
+1. **The order of parameters is frozen** (owner, 2026-12-31): append at the very end of `createParameterLayout()`, never rename, reorder or remove. FL Studio stores automation by position, projects by id. Guard: the MIDI test, with `Tests/FrozenLists.txt`.
+2. **Do not just append to the `FxParam` enum:** its loop stands in the middle of the parameter list. The [parameter playbook](docs/playbooks/parameters.md) has the safe way. Guard: the same test.
+3. **Choice lists keep their length.** A new entry takes the first spare place ("-"). A list without one never grows: use a parameter of its own at the end. Hosts store a value as a share of the list. Whether some lists get spare places once, before 0.1.0, is OPEN (Q1). Guard: the same test.
+4. **Tunes and registers keep their number.** Do not append to `PHRASES` in `tools/bowshots_parts.py`, though comments say so: 600 tunes stand behind it ([tunes](docs/playbooks/tunes.md)). Guard: the same test.
+5. **`PelimanniMidiTest write-lists` is for additions only.** Run it before a build with an addition goes out. Never edit `Tests/FrozenLists.txt` to make the test pass.
+6. **New presets go to the end of `tools/preset_rows_more.txt`, and `tools/make_presets.py` never runs without `--last N` or `--keep`:** without them it levels the whole bank again, approved sounds too. No test; compare `hash_presets`.
+7. **Identity never changes:** `Peli`, `Plm1`, `fi.pelimanni.synth`, FL magic `PLMI`, file name `Pelimanni_x64`, installer id `Pelimanni`. Hosts, projects and installers know the plugin by them. No test.
+8. **No NaN or infinity into a parameter or the engine.** It would stay in filters and delays until the plugin is reloaded. Text goes through `typedNumber`, and a new way in needs the same guard. Guards: MIDI test 2, render test 6b.
+9. **Every note is addressed by its own `NoteKey`; there is no global pitch-bend path.** Per-note slides are why the native FL version exists. Guards: render tests 2 and 10, MIDI test 1, FL host test 2.
+10. **Audio thread:** no allocation after `prepare()`, no locks, no files. The window talks to it through atomics only. No test finds a breach.
+11. **With the synth at nothing, no trace of it is heard,** sample for sample. Guard: render test 10d.
+12. **Nothing in the left hand sounds below what is written:** basses from G2, chords from G3, but for the register Deep (owner, 2026-12-30). Guard: render test 10.
+13. **`Source/DSP/` stays free of JUCE,** so that every wrapper and the headless tests can use it. Guard: the engine-only build.
+14. **Generated files are never edited by hand** (list in [ARCHITECTURE](docs/ARCHITECTURE.md#generated-files)). `Tests/TestPresets.jbank` is left alone, so that voicing never moves a test.
+15. **Licenses:** MIT, BSD or JUCE-compatible code only, fonts SIL OFL, third parties listed in `LICENSE.txt`. The FL SDK headers are fetched, never committed. Recordings are measured, never committed.
+16. **The repository is public:** no secrets, private links or personal details.
+17. **Users read US English, and are sent to eetusalin.fi, not to GitHub** (owner, 2026-12-26 and 12-29). Direct download links are fine. An address in a reel is always the site's.
+18. **Nothing is released without the owner's yes, and only the owner's ears approve a sound.** A pushed `v` tag publishes at once.
+
+## Build and test (Linux)
+
+```sh
+# Engine and its tests: no JUCE, no SDK
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPELIMANNI_BUILD_PLUGIN=OFF
+cmake --build build                          # under a minute
+./build/PelimanniRenderTests /tmp/renders    # 5 to 10 minutes; ends with "ALL TESTS PASSED (0 failures)"
+./build/PelimanniRenderTests /tmp/renders 10 12b    # only these sections
+
+# Everything, in a folder of its own (JUCE 8.0.10 is downloaded unless you give -DJUCE_DIR=...)
+cmake -S . -B build-all -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build-all                      # 12 minutes or more on two cores
+./build-all/PelimanniMidiTest                # seconds; "ALL MIDI CHECKS PASSED"
+./build-all/PelimanniMidiTest lists          # only what is frozen: run it after any change to parameters, lists or tunes
+PELIMANNI_SOAK_MINUTES=1 xvfb-run -a ./build-all/PelimanniFLHostTest build-all/fl/Pelimanni/Pelimanni_x64.so   # seconds; "ALL FL HOST CHECKS PASSED"
 ```
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR=/path/to/JUCE
-cmake --build build
-./build/PelimanniRenderTests /tmp/renders
-./build/PelimanniMidiTest
-xvfb-run ./build/PelimanniFLHostTest build/fl/Pelimanni/Pelimanni_x64.so
-```
+
+All exit with 0 when everything passes. A section number no test has runs nothing and passes too: look for [PASS] lines. If only render test 15 (load) fails, the machine was busy: run it alone. Every push builds and tests on GitHub (Windows and Mac) unless the message has `[skip ci]`; use that for documentation only.
+
+## Update with your change, in the same commit
+
+| Change | Document |
+| --- | --- |
+| Anything a user notices | `docs/RELEASE_NOTES.md`, and the user's guide ([how](docs/playbooks/release.md#the-users-guide)) |
+| A parameter, list entry, register or tune | `Tests/FrozenLists.txt`, by `write-lists` |
+| A part or generated file | `docs/ARCHITECTURE.md`; its playbook if the steps changed |
+| Something decided, by the owner or by measurement | `docs/DECISIONS.md` |
+| A mistake that cost time | `docs/TRAPS.md` |
+| Released, merged, or a question answered | `docs/STATUS.md` |
+
+Then run `python3 tools/check_docs.py`: it finds dead paths, missing symbols, versions and counts that disagree, and files over their limit, in a second.
+
+## Relatives
+
+Code is shared by copying. A fix to shared code is carried over by hand, in both directions (owner, 2026-12-31). What you fix here, name in your report to the owner with the products it may concern.
+
+- **Vaskikas** (brass and winds): Pelimanni began as a copy of it, and Vaskikas as a copy of **Jousimies** (strings and choirs). Synth, effects, tune player, Browser, FL wrapper and tools have counterparts there.
+- **TapparSAW**: the effects (`Source/DSP/FxSuite.h`) and the design of the Browser.
+- Tunes are the *Tunebook* in everything a user reads, *Forgeruns* in Vaskikas, and *Bowshots* or `bow*` in code, so that fixes can be carried over.
+
+Which files are still the same: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#shared-code).

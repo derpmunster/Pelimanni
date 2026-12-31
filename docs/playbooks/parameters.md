@@ -41,7 +41,7 @@ Run `write-lists` before a build with the addition goes to anybody, and commit t
 4. Use the value in `Source/DSP/FxExtras.h`. `FxSuite.h` is generated.
 5. Steps 6 to 8 above.
 
-**Check:** `lists`. Tried both ways on 2026-12-31: RESULTFX
+**Check:** `lists`. Tried both ways on 2026-12-31: the plain append fails (place 281 was `ampCurveA` and is the new one, and so on for 33 places), this one passes and lists the new one as added at 314.
 
 ## Add a choice to a list
 
