@@ -79,7 +79,7 @@ Change the source and run the generator. Never edit the result.
 | `Presets/Factory.jbank`, `tools/preset_trims.json` | `tools/make_presets.py` ([presets](playbooks/presets.md)) |
 | `Source/DSP/BowshotsLibraryData.h` | `tools/make_bowshots.py` ([tunes](playbooks/tunes.md)) |
 | `Source/DSP/ReedTones.h` | `tools/bench/reeds/tables.py`, **then `low_harp.py` once** ([reed-tones](playbooks/reed-tones.md)) |
-| `Source/DSP/FxSuite.h` | `tools/port_fx.py`; works with TapparSAW's tag `v1.11.0` only ([T13](TRAPS.md)) |
+| `Source/DSP/FxSuite.h` | `tools/port_fx.py`; fits TapparSAW's tag `v1.11.0`, not `v1.12.0` or later ([T13](TRAPS.md)) |
 | `Resources/Look/*.jpg` and the masks | `tools/look/pavilion.py`, `instruments.py`, `pack.py` (Blender) |
 | `Resources/Brand`, `installer/pictures` | `tools/make_brand.py` from the renders of `tools/look/sign.py` |
 | `Tests/FrozenLists.txt` | `PelimanniMidiTest write-lists` ([parameters](playbooks/parameters.md)) |

@@ -89,10 +89,10 @@ Then run `python3 tools/check_docs.py`, a second.
 
 ## Relatives
 
-Code is shared by copying. A fix to shared code is carried over by hand, in both directions (owner, 2026-12-31). Name each such fix in your report, with the products it may concern.
+Code is shared by copying, and fixes are carried over by hand, in both directions (owner, 2026-12-31). Name each in your report, with the products it may concern.
 
 - **Vaskikas** (brass and winds): Pelimanni began as a copy of it, and Vaskikas as a copy of **Jousimies** (strings and choirs). Most files but the reeds have counterparts there.
-- **TapparSAW**: the effects (`Source/DSP/FxSuite.h`) and the design of the Browser.
+- **TapparSAW**: the effects (`FxSuite.h`), the phrase player, the design of the Browser.
 - Tunes are the *Tunebook* in everything a user reads, *Forgeruns* in Vaskikas, and *Bowshots* or `bow*` in code, so that fixes can be carried over.
 
 Which files are the same: [ARCHITECTURE](docs/ARCHITECTURE.md#shared-code). Which fix is where: [carry-over](docs/playbooks/carry-over.md#who-has-what).

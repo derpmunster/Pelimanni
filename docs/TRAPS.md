@@ -42,7 +42,7 @@ What went wrong before, or would, how it shows, and what to do instead. Search i
 
 ## Tools, tests and builds
 
-**T13. `tools/port_fx.py` stops with an AssertionError.** TapparSAW's effects have moved on. With its tag `v1.11.0` the result is exactly today's `FxSuite.h` (tried on 2026-12-31). Carry a fix over by hand into the script's replacements, and compare all presets.
+**T13. `tools/port_fx.py` stops with an AssertionError.** TapparSAW's effects have moved on. With its tags `v1.10.2` to `v1.11.1` the result is exactly today's `FxSuite.h`, with `v1.12.0` to `v1.15.0` it differs, from `v1.16.0` on it stops (tried on 2026-12-31). Carry a fix over by hand into the script's replacements, and compare all presets.
 
 **T14. Render test 15 (or 7, or 19) fails on load and nothing changed.** The machine was slow. GitHub's Mac read 22 to 24 % against a limit of 20 with a commit that had just passed with 12.5 %. Run the job again.
 
