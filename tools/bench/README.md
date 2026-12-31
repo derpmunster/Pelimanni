@@ -1,5 +1,7 @@
 # The test bench
 
+> **Copied from Vaskikas.** The programs, the hash recipe and the advice on measuring hold. Not in this repository: `evenness.py`, `weakest.py`, `likeness.py`, `cost.py`, singers, bows, `ChantFloor` and render test 33 (it is 19 here). `benchlib.py` needs a preset named by you, and its `DRY` does not switch the reeds. `players/tell.py` is a leftover; the judge is `reeds/tell.py`. In short: [docs/playbooks/measure.md](../../docs/playbooks/measure.md).
+
 Small programs that play the engine without a host and measure what comes out. They answer the
 questions a pass or fail in `Tests/` cannot: is this change audible, where does a hiss sit, which
 two presets sound alike, what does a note cost. Nothing here ships with the plugin.

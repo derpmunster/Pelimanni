@@ -1,5 +1,7 @@
 # The Browser
 
+> **Copied from Vaskikas, 28 December 2026.** The behavior holds. Different here: the first tab, and the page a new window opens on, is Play; the Browser comes second; the phrases are the Tunebook; counts and character words are Vaskikas'. The owner asked for it for Jousimies and Vaskikas: Pelimanni did not exist yet.
+
 Asked for by the owner on 28 December 2026, for Jousimies and Pelimanni: "let's align the browser to TapparSAW, rename it
 "Browser" and have similar distinctions for sequenced presets".
 

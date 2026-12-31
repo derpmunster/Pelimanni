@@ -1,5 +1,7 @@
 # The look of the window: a brassworks at night, and two plain looks
 
+> **Mostly copied from Vaskikas.** The block below, from 30 December 2026, is Pelimanni's. After it, "The rules" on places, ranks, states and words, the contrast limits and the traps hold. Not here: brassworks, hearth and fire, `hall.py`, `Rooms::boards`, the horn, Barlow, Uncial and Almendra, knobs and frames in the picture (only frames are), "four pages" (there are five).
+
 **Since 30 December 2026 Pelimanni has its own look, and where this file differs, these lines hold.** The owner: "Let's lose the fantasy theme here and go more for a folk music/Finnish iskelmä vibe", "The setting could be a traditional Finnish "Tanssilava" dance venue", "Make the fonts more contemporary as well, and stray away from GenAI often used fonts".
 - **Scene** is a tanssilava by a lake in the white night: boards in red ochre and white, a honey-colored floor, dark trusses, colored bulbs, birches; petrol boards at the front of the stage. All five rooms come from `tools/look/pavilion.py` (`PANELS` has the frames of the four other pages, which stand between the parts, clear of their words).
 - **Knobs** are drawn by the window (`Knob::paint`), dark with a thin metal ring and a pale pointer. The rooms have none.
