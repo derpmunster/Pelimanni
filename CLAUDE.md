@@ -23,7 +23,7 @@ Freeware accordions, bandoneon, bayan and harmonicas, with a synth side for blen
 - `installer/` the Windows installer (Inno Setup) and `installer/mac/` the Mac one, each with a test that runs on GitHub's machines.
 
 ## Rules that must hold
-- Until the first test build is out, parameters and choice lists may still move. After it: new entries at the end only, since FL Studio stores automation by position.
+- **The order of parameters and lists is frozen** (the owner, 2026-12-31): FL Studio stores automation by position, and a value as a share of the list. New parameters go at the end of `createParameterLayout()`, also those of the effects: a new entry at the end of `FxParam` needs an `addFx` of its own there, since the loop over them stands in the middle. A list with spare places ("-") takes a new entry in the first free one; a list without them never gets longer, so what is new needs a parameter of its own. Registers of an instrument and tunes are added after the last one. `Tests/FrozenLists.txt` holds the order and the MIDI test compares it; `PelimanniMidiTest write-lists` freezes what was added, before a build with it goes out.
 - A value that is no number (NaN, infinity) must never get into a parameter or the engine. Text becomes a value only through `typedNumber` (`Parameters.cpp`) and the two loaders, and `ParameterReader::read` puts back what a host sends past them (MIDI test 2). A new way in needs the same guard.
 - With the synth side at nothing, the acoustic sound has no trace of it.
 - The FL SDK headers are Image-Line's: fetched by `cmake/FetchFLSDK.cmake`, never committed.

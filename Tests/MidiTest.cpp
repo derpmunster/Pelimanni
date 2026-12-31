@@ -6,15 +6,19 @@
     standalone app does, and checks which note hears what: a bend of one MPE
     note reaches that note alone.
     And what a host can do wrong: a damaged project or sound file, a value or a
-    place in the song that is no number.
+    place in the song that is no number. First of all it checks that no
+    parameter and no entry of a list has moved (FrozenLists.h).
 
       PelimanniMidiTest
+      PelimanniMidiTest lists          (only the parameters and lists)
+      PelimanniMidiTest write-lists    (freezes what was added to them)
 
     Exit code 0 = every check passed.
   ==============================================================================
 */
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "../Source/Plugin/PluginProcessor.h"
+#include "FrozenLists.h"
 
 #include <algorithm>
 #include <cmath>
@@ -114,10 +118,19 @@ juce::MidiMessage bend (int channel, float ofRange) { return juce::MidiMessage::
 juce::MidiMessage controller (int channel, int number, int value) { return juce::MidiMessage::controllerEvent (channel, number, value); }
 } // namespace
 
-int main()
+int main (int argc, char** argv)
 {
     std::setvbuf (stdout, nullptr, _IONBF, 0);
     juce::ScopedJuceInitialiser_GUI juce;
+
+    // 0) What songs find by its place: parameters, lists, effects, registers and tunes
+    {
+        const juce::String only (argc > 1 ? argv[1] : "");
+        std::unique_ptr<juce::AudioProcessor> processor { createPluginFilter() };
+        check (frozen::comparisonWorks (frozen::listsNow (*processor)), "the check of the frozen lists sees what is moved, and lets pass what is added at the end");
+        check (frozen::check (*processor, only == "write-lists"), "every parameter and every entry of a list is where it was");
+        if (only == "lists" || only == "write-lists") return bad == 0 ? 0 : 1;
+    }
 
     // 1) MPE, as it is when the plugin opens: every note has a channel of its own, and a bend reaches that one
     {

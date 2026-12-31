@@ -1,0 +1,3301 @@
+# The order that songs rely on. Written by "PelimanniMidiTest write-lists", explained in Tests/FrozenLists.h.
+# Never sort, remove or insert a line. "-" is a spare place.
+
+[parameters]
+sawLevel
+synthWave
+subLevel
+detune
+drift
+cutoff
+resonance
+keyTrack
+filterEnvAmt
+fAttack
+fDecay
+fSustain
+fRelease
+ampAttack
+ampDecay
+ampSustain
+ampRelease
+velSens
+ensMix
+ensRate
+ensDepth
+mpeEnabled
+bendRange
+masterBend
+atCutoff
+atVibrato
+timbreCutoff
+vibratoRate
+granMix
+grainSize
+granPitch
+granDensity
+granSpread
+reedOn
+reedWho
+reedRegister
+reedLeft
+reedLeftRegister
+reedSplit
+reedOther
+toneMorph
+toneLfoRate
+toneLfoDepth
+toneEnvSrc
+toneEnvAmt
+reedLane1
+reedLane2
+reedLane3
+reedLane4
+reedLane5
+reedLane6
+reedLane7
+reedLane8
+reedLane9
+reedLane10
+reedLane11
+reedLane12
+reedLane13
+reedLane14
+reedLane15
+reedLane16
+reedFrill
+reedFrills
+reedBellows
+reedBite
+reedMusette
+reedAir
+reedClicks
+reedDynamics
+reedBright
+reedVibrato
+reedVibDelay
+reedVibRate
+reedHands
+reedAmp
+reedTuning
+reedHuman
+reedEnds
+reedEndsThin
+reedRoom
+reedChamber
+reedBends
+reedWay
+reedShake
+reedOverlap
+reedEnsemble
+reedLevel
+synthLevel
+hybBreath
+hybBody
+hybWhose
+hybEdge
+hybStart
+hybStartTime
+granFrom
+lfo1Shape
+lfo1Rate
+lfo1Sync
+lfo1Div
+lfo2Shape
+lfo2Rate
+lfo2Sync
+lfo2Div
+modEnvA
+modEnvD
+modEnvS
+modEnvR
+mod1Src
+mod1Dst
+mod1Amt
+mod2Src
+mod2Dst
+mod2Amt
+mod3Src
+mod3Dst
+mod3Amt
+mod4Src
+mod4Dst
+mod4Amt
+mod5Src
+mod5Dst
+mod5Amt
+mod6Src
+mod6Dst
+mod6Amt
+mod7Src
+mod7Dst
+mod7Amt
+mod8Src
+mod8Dst
+mod8Amt
+gateOn
+gateDiv
+gateSteps
+gateDepth
+gateLength
+gateSwing
+gateAttack
+gateRelease
+gateStep1
+gateStep2
+gateStep3
+gateStep4
+gateStep5
+gateStep6
+gateStep7
+gateStep8
+gateStep9
+gateStep10
+gateStep11
+gateStep12
+gateStep13
+gateStep14
+gateStep15
+gateStep16
+bowOn
+bowPhrase
+bowRate
+bowSwell
+bowLegato
+bowOctave
+bowLatch
+bowKey
+bowScale
+bowSwing
+bowMelody
+bowChords
+bowBass
+bowLoose
+bowFlair
+bowSeed
+bowF1Every
+bowF1Len
+bowF1Pos
+bowF1Amt
+bowF2Every
+bowF2Len
+bowF2Pos
+bowF2Amt
+bowF3Every
+bowF3Len
+bowF3Pos
+bowF3Amt
+bowF4Every
+bowF4Len
+bowF4Pos
+bowF4Amt
+fxDistOn
+fxPhOn
+fxChOn
+fxDlOn
+fxRvOn
+fxCompOn
+fxDistType
+fxDistDrive
+fxDistTone
+fxDistMix
+fxPhRate
+fxPhDepth
+fxPhFeed
+fxPhPan
+fxPhMix
+fxChType
+fxChRate
+fxChDepth
+fxChMix
+fxDlTime
+fxDlFree
+fxDlFeed
+fxDlTone
+fxDlRoute
+fxDlFilter
+fxDlCut
+fxDlRes
+fxDlMix
+fxRvSize
+fxRvDecay
+fxRvDamp
+fxRvAir
+fxRvMix
+fxCPush
+fxCMix
+fxCLow
+fxCHigh
+fxCKnee
+fxCOut
+fxC1Thr
+fxC1Ratio
+fxC1Att
+fxC1Rel
+fxC1Up
+fxC1Gain
+fxC2Thr
+fxC2Ratio
+fxC2Att
+fxC2Rel
+fxC2Up
+fxC2Gain
+fxC3Thr
+fxC3Ratio
+fxC3Att
+fxC3Rel
+fxC3Up
+fxC3Gain
+fxEOn
+fxELoCut
+fxELoF
+fxELoG
+fxE1F
+fxE1G
+fxE1Q
+fxE2F
+fxE2G
+fxE2Q
+fxEHiF
+fxEHiG
+fxEHiCut
+spread
+saturation
+outputGain
+fxDistGain
+fxChNoise
+fxChGate
+fxE1On
+fxE2On
+fxE3On
+fxE3F
+fxE3G
+fxE3Q
+fxE4On
+fxE4F
+fxE4G
+fxE4Q
+fxE5On
+fxE5F
+fxE5G
+fxE5Q
+fxE6On
+fxE6F
+fxE6G
+fxE6Q
+ampCurveA
+ampCurveD
+ampCurveR
+fCurveA
+fCurveD
+fCurveR
+modCurveA
+modCurveD
+modCurveR
+synSection
+synBreath
+synVibrato
+bowAuto
+bowL1To
+bowL1Shape
+bowL1Over
+bowL1Amt
+bowL2To
+bowL2Shape
+bowL2Over
+bowL2Amt
+bowL3To
+bowL3Shape
+bowL3Over
+bowL3Amt
+bowL4To
+bowL4Shape
+bowL4Over
+bowL4Amt
+filterType
+hitChord
+hitOneShot
+hitTail
+
+[kind sawLevel]
+knob
+
+[choice synthWave]
+Saw
+Square
+Thin Pulse
+Triangle
+Organ
+Glass
+-
+-
+-
+-
+-
+-
+
+[kind subLevel]
+knob
+
+[kind detune]
+knob
+
+[kind drift]
+knob
+
+[kind cutoff]
+knob
+
+[kind resonance]
+knob
+
+[kind keyTrack]
+knob
+
+[kind filterEnvAmt]
+knob
+
+[kind fAttack]
+knob
+
+[kind fDecay]
+knob
+
+[kind fSustain]
+knob
+
+[kind fRelease]
+knob
+
+[kind ampAttack]
+knob
+
+[kind ampDecay]
+knob
+
+[kind ampSustain]
+knob
+
+[kind ampRelease]
+knob
+
+[kind velSens]
+knob
+
+[kind ensMix]
+knob
+
+[kind ensRate]
+knob
+
+[kind ensDepth]
+knob
+
+[kind mpeEnabled]
+switch
+
+[kind bendRange]
+whole numbers 1 to 48
+
+[kind masterBend]
+whole numbers 0 to 24
+
+[kind atCutoff]
+knob
+
+[kind atVibrato]
+knob
+
+[kind timbreCutoff]
+knob
+
+[kind vibratoRate]
+knob
+
+[kind granMix]
+knob
+
+[kind grainSize]
+knob
+
+[kind granPitch]
+knob
+
+[kind granDensity]
+knob
+
+[kind granSpread]
+knob
+
+[kind reedOn]
+switch
+
+[choice reedWho]
+Piano Accordion
+French Musette
+Bandoneon
+Concert Bayan
+Blues Harp
+Chromatic Harmonica
+Transistor Accordion
+Jazz Accordion
+Diatonic Accordion
+Concertina
+Garmon
+Tremolo Harmonica
+Bass Harmonica
+Chord Harmonica
+Melodica
+Tube Accordion
+Synth Module Accordion
+Digital Accordion
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[kind reedRegister]
+whole numbers 1 to 16
+
+[choice reedLeft]
+Off
+Standard bass
+Free bass
+-
+-
+-
+-
+-
+
+[kind reedLeftRegister]
+whole numbers 1 to 16
+
+[kind reedSplit]
+whole numbers 24 to 96
+
+[choice reedOther]
+None
+Piano Accordion
+French Musette
+Bandoneon
+Concert Bayan
+Blues Harp
+Chromatic Harmonica
+Transistor Accordion
+Jazz Accordion
+Diatonic Accordion
+Concertina
+Garmon
+Tremolo Harmonica
+Bass Harmonica
+Chord Harmonica
+Melodica
+Tube Accordion
+Synth Module Accordion
+Digital Accordion
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[kind toneMorph]
+knob
+
+[kind toneLfoRate]
+knob
+
+[kind toneLfoDepth]
+knob
+
+[choice toneEnvSrc]
+Off
+Filter Env
+Volume Env
+Mod Env
+
+[kind toneEnvAmt]
+knob
+
+[choice reedLane1]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane2]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane3]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane4]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane5]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane6]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane7]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane8]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane9]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane10]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane11]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane12]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane13]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane14]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane15]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedLane16]
+Auto
+Plain
+Soft
+Staccato
+Accented
+Marcato
+Legato
+Bellows shake
+Bend in
+Fall
+Trill
+Grace note
+Wah
+Rough
+Left hand
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[choice reedFrill]
+None
+By feel
+Grace note
+Trill
+Bellows shake
+Bend in
+Fall
+Wah
+Rough
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[kind reedFrills]
+knob
+
+[kind reedBellows]
+knob
+
+[kind reedBite]
+knob
+
+[kind reedMusette]
+knob
+
+[kind reedAir]
+knob
+
+[kind reedClicks]
+knob
+
+[kind reedDynamics]
+knob
+
+[kind reedBright]
+knob
+
+[kind reedVibrato]
+knob
+
+[kind reedVibDelay]
+knob
+
+[kind reedVibRate]
+knob
+
+[kind reedHands]
+knob
+
+[kind reedAmp]
+knob
+
+[kind reedTuning]
+knob
+
+[kind reedHuman]
+knob
+
+[kind reedEnds]
+knob
+
+[kind reedEndsThin]
+knob
+
+[kind reedRoom]
+knob
+
+[kind reedChamber]
+knob
+
+[choice reedBends]
+Free
+Real
+Natural
+-
+
+[choice reedWay]
+Turning
+Opening
+Closing
+Endless
+
+[choice reedShake]
+1/8
+1/8 T
+1/16
+1/16 T
+1/32
+-
+-
+-
+-
+-
+-
+-
+
+[kind reedOverlap]
+switch
+
+[kind reedEnsemble]
+switch
+
+[kind reedLevel]
+knob
+
+[kind synthLevel]
+knob
+
+[kind hybBreath]
+knob
+
+[kind hybBody]
+knob
+
+[choice hybWhose]
+As Played
+Piano Accordion
+French Musette
+Bandoneon
+Concert Bayan
+Blues Harp
+Chromatic Harmonica
+Transistor Accordion
+Jazz Accordion
+Diatonic Accordion
+Concertina
+Garmon
+Tremolo Harmonica
+Bass Harmonica
+Chord Harmonica
+Melodica
+Tube Accordion
+Synth Module Accordion
+Digital Accordion
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+[kind hybEdge]
+knob
+
+[kind hybStart]
+knob
+
+[kind hybStartTime]
+knob
+
+[choice granFrom]
+Everything
+Synth
+Reeds
+
+[choice lfo1Shape]
+Sine
+Triangle
+Saw Up
+Saw Down
+Square
+S&H
+Smooth Rnd
+
+[kind lfo1Rate]
+knob
+
+[kind lfo1Sync]
+switch
+
+[choice lfo1Div]
+8 bars
+4 bars
+2 bars
+1 bar
+1/2
+1/4
+1/8
+1/16
+1/2 D
+1/4 D
+1/8 D
+1/2 T
+1/4 T
+1/8 T
+
+[choice lfo2Shape]
+Sine
+Triangle
+Saw Up
+Saw Down
+Square
+S&H
+Smooth Rnd
+
+[kind lfo2Rate]
+knob
+
+[kind lfo2Sync]
+switch
+
+[choice lfo2Div]
+8 bars
+4 bars
+2 bars
+1 bar
+1/2
+1/4
+1/8
+1/16
+1/2 D
+1/4 D
+1/8 D
+1/2 T
+1/4 T
+1/8 T
+
+[kind modEnvA]
+knob
+
+[kind modEnvD]
+knob
+
+[kind modEnvS]
+knob
+
+[kind modEnvR]
+knob
+
+[choice mod1Src]
+None
+LFO 1
+LFO 2
+Mod Env
+Velocity
+Pressure
+Slide (Timbre)
+Mod Wheel
+Key Track
+Random
+Filter Env
+Amp Env
+Reeds' Loudness
+
+[choice mod1Dst]
+None
+Cutoff
+Resonance
+Pitch
+Pan
+Volume
+Drift
+Tone Morph
+Gran Position
+Granular Mix
+Ensemble Mix
+Synth Level
+Reeds Level
+Hands
+Bellows
+
+[kind mod1Amt]
+knob
+
+[choice mod2Src]
+None
+LFO 1
+LFO 2
+Mod Env
+Velocity
+Pressure
+Slide (Timbre)
+Mod Wheel
+Key Track
+Random
+Filter Env
+Amp Env
+Reeds' Loudness
+
+[choice mod2Dst]
+None
+Cutoff
+Resonance
+Pitch
+Pan
+Volume
+Drift
+Tone Morph
+Gran Position
+Granular Mix
+Ensemble Mix
+Synth Level
+Reeds Level
+Hands
+Bellows
+
+[kind mod2Amt]
+knob
+
+[choice mod3Src]
+None
+LFO 1
+LFO 2
+Mod Env
+Velocity
+Pressure
+Slide (Timbre)
+Mod Wheel
+Key Track
+Random
+Filter Env
+Amp Env
+Reeds' Loudness
+
+[choice mod3Dst]
+None
+Cutoff
+Resonance
+Pitch
+Pan
+Volume
+Drift
+Tone Morph
+Gran Position
+Granular Mix
+Ensemble Mix
+Synth Level
+Reeds Level
+Hands
+Bellows
+
+[kind mod3Amt]
+knob
+
+[choice mod4Src]
+None
+LFO 1
+LFO 2
+Mod Env
+Velocity
+Pressure
+Slide (Timbre)
+Mod Wheel
+Key Track
+Random
+Filter Env
+Amp Env
+Reeds' Loudness
+
+[choice mod4Dst]
+None
+Cutoff
+Resonance
+Pitch
+Pan
+Volume
+Drift
+Tone Morph
+Gran Position
+Granular Mix
+Ensemble Mix
+Synth Level
+Reeds Level
+Hands
+Bellows
+
+[kind mod4Amt]
+knob
+
+[choice mod5Src]
+None
+LFO 1
+LFO 2
+Mod Env
+Velocity
+Pressure
+Slide (Timbre)
+Mod Wheel
+Key Track
+Random
+Filter Env
+Amp Env
+Reeds' Loudness
+
+[choice mod5Dst]
+None
+Cutoff
+Resonance
+Pitch
+Pan
+Volume
+Drift
+Tone Morph
+Gran Position
+Granular Mix
+Ensemble Mix
+Synth Level
+Reeds Level
+Hands
+Bellows
+
+[kind mod5Amt]
+knob
+
+[choice mod6Src]
+None
+LFO 1
+LFO 2
+Mod Env
+Velocity
+Pressure
+Slide (Timbre)
+Mod Wheel
+Key Track
+Random
+Filter Env
+Amp Env
+Reeds' Loudness
+
+[choice mod6Dst]
+None
+Cutoff
+Resonance
+Pitch
+Pan
+Volume
+Drift
+Tone Morph
+Gran Position
+Granular Mix
+Ensemble Mix
+Synth Level
+Reeds Level
+Hands
+Bellows
+
+[kind mod6Amt]
+knob
+
+[choice mod7Src]
+None
+LFO 1
+LFO 2
+Mod Env
+Velocity
+Pressure
+Slide (Timbre)
+Mod Wheel
+Key Track
+Random
+Filter Env
+Amp Env
+Reeds' Loudness
+
+[choice mod7Dst]
+None
+Cutoff
+Resonance
+Pitch
+Pan
+Volume
+Drift
+Tone Morph
+Gran Position
+Granular Mix
+Ensemble Mix
+Synth Level
+Reeds Level
+Hands
+Bellows
+
+[kind mod7Amt]
+knob
+
+[choice mod8Src]
+None
+LFO 1
+LFO 2
+Mod Env
+Velocity
+Pressure
+Slide (Timbre)
+Mod Wheel
+Key Track
+Random
+Filter Env
+Amp Env
+Reeds' Loudness
+
+[choice mod8Dst]
+None
+Cutoff
+Resonance
+Pitch
+Pan
+Volume
+Drift
+Tone Morph
+Gran Position
+Granular Mix
+Ensemble Mix
+Synth Level
+Reeds Level
+Hands
+Bellows
+
+[kind mod8Amt]
+knob
+
+[kind gateOn]
+switch
+
+[choice gateDiv]
+1/4
+1/8
+1/16
+1/32
+1/8 T
+1/16 T
+1/8 D
+1/16 D
+
+[kind gateSteps]
+whole numbers 1 to 16
+
+[kind gateDepth]
+knob
+
+[kind gateLength]
+knob
+
+[kind gateSwing]
+knob
+
+[kind gateAttack]
+knob
+
+[kind gateRelease]
+knob
+
+[kind gateStep1]
+knob
+
+[kind gateStep2]
+knob
+
+[kind gateStep3]
+knob
+
+[kind gateStep4]
+knob
+
+[kind gateStep5]
+knob
+
+[kind gateStep6]
+knob
+
+[kind gateStep7]
+knob
+
+[kind gateStep8]
+knob
+
+[kind gateStep9]
+knob
+
+[kind gateStep10]
+knob
+
+[kind gateStep11]
+knob
+
+[kind gateStep12]
+knob
+
+[kind gateStep13]
+knob
+
+[kind gateStep14]
+knob
+
+[kind gateStep15]
+knob
+
+[kind gateStep16]
+knob
+
+[kind bowOn]
+switch
+
+[kind bowPhrase]
+whole numbers 0 to 4095
+
+[choice bowRate]
+Half
+Normal
+Double
+
+[kind bowSwell]
+knob
+
+[kind bowLegato]
+knob
+
+[kind bowOctave]
+whole numbers -2 to 2
+
+[kind bowLatch]
+switch
+
+[choice bowKey]
+Held key
+C
+C#
+D
+D#
+E
+F
+F#
+G
+G#
+A
+A#
+B
+
+[choice bowScale]
+As written
+Minor
+Major
+Dorian
+Phrygian
+Mixolydian
+Lydian
+Harmonic minor
+Melodic minor
+
+[kind bowSwing]
+whole numbers -1 to 100
+
+[kind bowMelody]
+switch
+
+[kind bowChords]
+switch
+
+[kind bowBass]
+switch
+
+[kind bowLoose]
+switch
+
+[kind bowFlair]
+switch
+
+[kind bowSeed]
+whole numbers 1 to 9999
+
+[kind bowF1Every]
+whole numbers 0 to 8
+
+[kind bowF1Len]
+whole numbers 1 to 16
+
+[choice bowF1Pos]
+Start
+Middle
+End
+
+[kind bowF1Amt]
+whole numbers 0 to 100
+
+[kind bowF2Every]
+whole numbers 0 to 8
+
+[kind bowF2Len]
+whole numbers 1 to 16
+
+[choice bowF2Pos]
+Start
+Middle
+End
+
+[kind bowF2Amt]
+whole numbers 0 to 100
+
+[kind bowF3Every]
+whole numbers 0 to 8
+
+[kind bowF3Len]
+whole numbers 1 to 16
+
+[choice bowF3Pos]
+Start
+Middle
+End
+
+[kind bowF3Amt]
+whole numbers 0 to 100
+
+[kind bowF4Every]
+whole numbers 0 to 8
+
+[kind bowF4Len]
+whole numbers 1 to 16
+
+[choice bowF4Pos]
+Start
+Middle
+End
+
+[kind bowF4Amt]
+whole numbers 0 to 100
+
+[kind fxDistOn]
+switch
+
+[kind fxPhOn]
+switch
+
+[kind fxChOn]
+switch
+
+[kind fxDlOn]
+switch
+
+[kind fxRvOn]
+switch
+
+[kind fxCompOn]
+switch
+
+[choice fxDistType]
+Warm
+Hard
+Fold
+Tube
+Tape
+Diode
+Overdrive
+Fuzz
+Octave
+Zigzag
+Bitcrush
+Lo-fi
+Console
+Transformer
+Exciter
+Rectify
+Bias
+Squash
+
+[kind fxDistDrive]
+knob
+
+[kind fxDistTone]
+knob
+
+[kind fxDistMix]
+knob
+
+[kind fxPhRate]
+knob
+
+[kind fxPhDepth]
+knob
+
+[kind fxPhFeed]
+knob
+
+[kind fxPhPan]
+knob
+
+[kind fxPhMix]
+knob
+
+[choice fxChType]
+Wide
+June I
+June II
+June I+II
+Jove 4
+Solana
+Polyhex
+C-sharp 80
+Space D
+Smoke
+
+[kind fxChRate]
+knob
+
+[kind fxChDepth]
+knob
+
+[kind fxChMix]
+knob
+
+[choice fxDlTime]
+1/16
+1/8 T
+1/8
+1/8 D
+1/4 T
+1/4
+1/4 D
+1/2
+Free
+
+[kind fxDlFree]
+knob
+
+[kind fxDlFeed]
+knob
+
+[kind fxDlTone]
+knob
+
+[choice fxDlRoute]
+Ping-pong
+Stereo
+Mono
+
+[choice fxDlFilter]
+Soft
+LP 12
+LP 24
+HP 12
+HP 24
+Band
+Notch
+
+[kind fxDlCut]
+knob
+
+[kind fxDlRes]
+knob
+
+[kind fxDlMix]
+knob
+
+[kind fxRvSize]
+knob
+
+[kind fxRvDecay]
+knob
+
+[kind fxRvDamp]
+knob
+
+[kind fxRvAir]
+knob
+
+[kind fxRvMix]
+knob
+
+[kind fxCPush]
+knob
+
+[kind fxCMix]
+knob
+
+[kind fxCLow]
+knob
+
+[kind fxCHigh]
+knob
+
+[kind fxCKnee]
+knob
+
+[kind fxCOut]
+knob
+
+[kind fxC1Thr]
+knob
+
+[kind fxC1Ratio]
+knob
+
+[kind fxC1Att]
+knob
+
+[kind fxC1Rel]
+knob
+
+[kind fxC1Up]
+knob
+
+[kind fxC1Gain]
+knob
+
+[kind fxC2Thr]
+knob
+
+[kind fxC2Ratio]
+knob
+
+[kind fxC2Att]
+knob
+
+[kind fxC2Rel]
+knob
+
+[kind fxC2Up]
+knob
+
+[kind fxC2Gain]
+knob
+
+[kind fxC3Thr]
+knob
+
+[kind fxC3Ratio]
+knob
+
+[kind fxC3Att]
+knob
+
+[kind fxC3Rel]
+knob
+
+[kind fxC3Up]
+knob
+
+[kind fxC3Gain]
+knob
+
+[kind fxEOn]
+switch
+
+[kind fxELoCut]
+knob
+
+[kind fxELoF]
+knob
+
+[kind fxELoG]
+knob
+
+[kind fxE1F]
+knob
+
+[kind fxE1G]
+knob
+
+[kind fxE1Q]
+knob
+
+[kind fxE2F]
+knob
+
+[kind fxE2G]
+knob
+
+[kind fxE2Q]
+knob
+
+[kind fxEHiF]
+knob
+
+[kind fxEHiG]
+knob
+
+[kind fxEHiCut]
+knob
+
+[kind spread]
+knob
+
+[kind saturation]
+knob
+
+[kind outputGain]
+knob
+
+[kind fxDistGain]
+knob
+
+[kind fxChNoise]
+knob
+
+[kind fxChGate]
+switch
+
+[kind fxE1On]
+switch
+
+[kind fxE2On]
+switch
+
+[kind fxE3On]
+switch
+
+[kind fxE3F]
+knob
+
+[kind fxE3G]
+knob
+
+[kind fxE3Q]
+knob
+
+[kind fxE4On]
+switch
+
+[kind fxE4F]
+knob
+
+[kind fxE4G]
+knob
+
+[kind fxE4Q]
+knob
+
+[kind fxE5On]
+switch
+
+[kind fxE5F]
+knob
+
+[kind fxE5G]
+knob
+
+[kind fxE5Q]
+knob
+
+[kind fxE6On]
+switch
+
+[kind fxE6F]
+knob
+
+[kind fxE6G]
+knob
+
+[kind fxE6Q]
+knob
+
+[kind ampCurveA]
+knob
+
+[kind ampCurveD]
+knob
+
+[kind ampCurveR]
+knob
+
+[kind fCurveA]
+knob
+
+[kind fCurveD]
+knob
+
+[kind fCurveR]
+knob
+
+[kind modCurveA]
+knob
+
+[kind modCurveD]
+knob
+
+[kind modCurveR]
+knob
+
+[kind synSection]
+knob
+
+[kind synBreath]
+knob
+
+[kind synVibrato]
+knob
+
+[choice bowAuto]
+As written
+Off
+Your own
+
+[choice bowL1To]
+Nothing
+Cutoff
+Resonance
+Pan
+Volume
+Bellows
+Hands opening
+Tone morph
+Granular mix
+Ensemble mix
+Brightness (Mod X)
+Pressure (Mod Y)
+
+[choice bowL1Shape]
+Rise
+Fall
+Swell
+Wave
+Step
+Random
+
+[choice bowL1Over]
+Each note
+1 beat
+1 bar
+2 bars
+4 bars
+Whole phrase
+
+[kind bowL1Amt]
+knob
+
+[choice bowL2To]
+Nothing
+Cutoff
+Resonance
+Pan
+Volume
+Bellows
+Hands opening
+Tone morph
+Granular mix
+Ensemble mix
+Brightness (Mod X)
+Pressure (Mod Y)
+
+[choice bowL2Shape]
+Rise
+Fall
+Swell
+Wave
+Step
+Random
+
+[choice bowL2Over]
+Each note
+1 beat
+1 bar
+2 bars
+4 bars
+Whole phrase
+
+[kind bowL2Amt]
+knob
+
+[choice bowL3To]
+Nothing
+Cutoff
+Resonance
+Pan
+Volume
+Bellows
+Hands opening
+Tone morph
+Granular mix
+Ensemble mix
+Brightness (Mod X)
+Pressure (Mod Y)
+
+[choice bowL3Shape]
+Rise
+Fall
+Swell
+Wave
+Step
+Random
+
+[choice bowL3Over]
+Each note
+1 beat
+1 bar
+2 bars
+4 bars
+Whole phrase
+
+[kind bowL3Amt]
+knob
+
+[choice bowL4To]
+Nothing
+Cutoff
+Resonance
+Pan
+Volume
+Bellows
+Hands opening
+Tone morph
+Granular mix
+Ensemble mix
+Brightness (Mod X)
+Pressure (Mod Y)
+
+[choice bowL4Shape]
+Rise
+Fall
+Swell
+Wave
+Step
+Random
+
+[choice bowL4Over]
+Each note
+1 beat
+1 bar
+2 bars
+4 bars
+Whole phrase
+
+[kind bowL4Amt]
+knob
+
+[choice filterType]
+Low-pass 24 dB
+Low-pass 12 dB
+Band-pass
+High-pass
+Notch
+
+[choice hitChord]
+One note
+Octaves
+Open fifth
+Minor
+Major
+Cluster
+
+[kind hitOneShot]
+switch
+
+[kind hitTail]
+knob
+
+[fx parameters]
+fxDistType
+fxDistDrive
+fxDistTone
+fxDistMix
+fxPhRate
+fxPhDepth
+fxPhFeed
+fxPhPan
+fxPhMix
+fxChType
+fxChRate
+fxChDepth
+fxChMix
+fxDlTime
+fxDlFree
+fxDlFeed
+fxDlTone
+fxDlRoute
+fxDlFilter
+fxDlCut
+fxDlRes
+fxDlMix
+fxRvSize
+fxRvDecay
+fxRvDamp
+fxRvAir
+fxRvMix
+fxCPush
+fxCMix
+fxCLow
+fxCHigh
+fxCKnee
+fxCOut
+fxC1Thr
+fxC1Ratio
+fxC1Att
+fxC1Rel
+fxC1Up
+fxC1Gain
+fxC2Thr
+fxC2Ratio
+fxC2Att
+fxC2Rel
+fxC2Up
+fxC2Gain
+fxC3Thr
+fxC3Ratio
+fxC3Att
+fxC3Rel
+fxC3Up
+fxC3Gain
+fxEOn
+fxELoCut
+fxELoF
+fxELoG
+fxE1F
+fxE1G
+fxE1Q
+fxE2F
+fxE2G
+fxE2Q
+fxEHiF
+fxEHiG
+fxEHiCut
+fxDistGain
+fxChNoise
+fxChGate
+fxE1On
+fxE2On
+fxE3On
+fxE3F
+fxE3G
+fxE3Q
+fxE4On
+fxE4F
+fxE4G
+fxE4Q
+fxE5On
+fxE5F
+fxE5G
+fxE5Q
+fxE6On
+fxE6F
+fxE6G
+fxE6Q
+
+[effects]
+Distortion
+Phaser
+Chorus
+Delay
+Reverb
+Compressor
+EQ
+
+[registers piano]
+Master
+Bassoon
+Clarinet
+Piccolo
+Bandoneon
+Violin
+Musette
+Accordion
+Oboe
+Organ
+Harmonium
+Celeste
+
+[left registers piano]
+Full
+Soft
+Deep
+Tenor
+One reed
+
+[registers musette]
+Musette
+Sharp pair
+Flat pair
+Single
+Full
+Low
+
+[left registers musette]
+Full
+Soft
+Deep
+Tenor
+One reed
+
+[registers bandoneon]
+Both reeds
+Low reed
+High reed
+
+[left registers bandoneon]
+Both reeds
+Low reed
+High reed
+
+[registers bayan]
+Tutti
+Bassoon
+Clarinet
+Open clarinet
+Piccolo
+Two flutes
+Organ
+Open
+Oboe
+Harmonium
+
+[left registers bayan]
+Two reeds
+One reed
+Full
+
+[registers harp]
+Reed
+
+[left registers harp]
+
+[registers chromatic]
+Reed
+Octaves
+
+[left registers chromatic]
+
+[registers transistor]
+All stops
+Flute 16
+Flute 8
+Flute 4
+Reedy 8
+Full 16
+Bright
+
+[left registers transistor]
+Full
+Soft
+Deep
+Tenor
+One reed
+
+[registers jazz]
+Bassoon
+Bandoneon
+Clarinet
+Double
+Harmonium
+Accordion
+Master
+Organ
+
+[left registers jazz]
+Full
+Soft
+Deep
+Tenor
+One reed
+
+[registers diatonic]
+Two rows
+All stops
+One row
+Low and middle
+Middle and high
+
+[left registers diatonic]
+Full
+Soft
+Deep
+Tenor
+One reed
+
+[registers concertina]
+Reed
+
+[left registers concertina]
+
+[registers garmon]
+Two rows
+One row
+Three rows
+
+[left registers garmon]
+Full
+Soft
+Deep
+Tenor
+One reed
+
+[registers tremolo]
+Both reeds
+One reed
+
+[left registers tremolo]
+
+[registers bassharp]
+Both reeds
+One reed
+
+[left registers bassharp]
+
+[registers chordharp]
+Both reeds
+One reed
+
+[left registers chordharp]
+
+[registers melodica]
+Reed
+
+[left registers melodica]
+
+[registers tube]
+All stops
+Flute 16
+Flute 8
+Flute 4
+Reedy 8
+Full 16
+Bright
+
+[left registers tube]
+Full
+Soft
+Deep
+Tenor
+One reed
+
+[registers module]
+Reeds and synth
+Reeds
+Synth 16
+Synth 8
+Synth 4
+Synth full
+Reeds and 16
+Reeds and 8
+
+[left registers module]
+Full
+Soft
+Deep
+Tenor
+One reed
+
+[registers digital]
+Master
+Bassoon
+Clarinet
+Piccolo
+Bandoneon
+Violin
+Musette
+Accordion
+Oboe
+Organ
+Harmonium
+Celeste
+
+[left registers digital]
+Full
+Soft
+Deep
+Tenor
+One reed
+
+[tunes]
+Melancholy
+Rising Harmonics
+Dark Pulse
+Lament
+Forest Chorale
+Hold the Chord
+Long Way Home
+Slide Rule
+Coffee Stomp
+Lakeside Humppa
+Barn Hurry
+Rubber Boot Gallop
+Potato Shuffle Step
+Tractor Stomp
+Gravel Road Humppa
+Midsummer Hurry
+Night Train Gallop
+Sauna Shuffle Step
+Raincoat Stomp
+Mosquito Hurry
+Ferry Humppa
+Coffee Gallop
+Ferry Shuffle Step
+Sauna Humppa
+Midsummer Gallop
+Potato Stomp
+Night Train Hurry
+Raincoat Shuffle Step
+Gravel Road Gallop
+Tractor Humppa
+Lakeside Shuffle Step
+Mosquito Stomp
+Rubber Boot Hurry
+Broomstick Step Dance
+Rooster Jenkka
+Wooden Floor Schottische
+Grandmother's Hop
+Village Hall Step Dance
+Blueberry Jenkka
+Cuckoo Hop
+Schoolhouse Schottische
+Barefoot Step Dance
+Two Left Feet Jenkka
+Rooster Hop
+Village Hall Schottische
+Two Left Feet Step Dance
+Blueberry Hop
+Barefoot Jenkka
+Cuckoo Schottische
+Grandmother's Step Dance
+Schoolhouse Hop
+Wooden Floor Jenkka
+Broomstick Schottische
+Blueberry Step Dance
+Two Left Feet Hop
+Rooster Schottische
+Schoolhouse Jenkka
+Cuckoo Step Dance
+Saturday Polkette
+Beer Garden Polka
+Silver Button Whirl
+Quicksilver Hop-Step
+Red Bicycle Polkette
+Postman's Whirl
+Brass Band Hop-Step
+Thimble Polka
+Goose Polkette
+Kitchen Hop-Step
+Runaway Polka
+Goose Whirl
+Postman's Hop-Step
+Quicksilver Polkette
+Red Bicycle Polka
+Beer Garden Whirl
+Saturday Polka
+Kitchen Whirl
+Brass Band Polkette
+Thimble Hop-Step
+Silver Button Polkette
+Runaway Hop-Step
+Red Bicycle Whirl
+Goose Polka
+Beer Garden Hop-Step
+First Snow Valse
+Old Pier Lullaby in Three
+White Night Farewell
+Harbor Light Waltz
+Long Shadow Valse
+Birch Leaf Waltz
+Evening Bell Farewell
+Swallow Lullaby in Three
+Rowing Boat Valse
+Letter Home Farewell
+Archipelago Waltz
+First Snow Lullaby in Three
+White Night Valse
+Long Shadow Farewell
+Harbor Light Lullaby in Three
+Old Pier Waltz
+Evening Bell Valse
+Rowing Boat Waltz
+Birch Leaf Farewell
+Letter Home Lullaby in Three
+Archipelago Valse
+Swallow Waltz
+Old Pier Farewell
+Long Shadow Lullaby in Three
+White Night Waltz
+Fallen Rose Goodbye
+Lonely Road Tango
+Autumn Rain Longing
+September Promise
+Far Shore Tango
+Dark Water Goodbye
+Last Bus Longing
+Window Light Promise
+Northern Longing
+Pine Forest Goodbye
+Last Bus Tango
+Fallen Rose Promise
+September Longing
+Far Shore Goodbye
+Autumn Rain Tango
+Northern Promise
+Lonely Road Longing
+Dark Water Tango
+Window Light Goodbye
+Pine Forest Promise
+Dark Water Longing
+September Tango
+Last Bus Promise
+Northern Goodbye
+Fallen Rose Longing
+Rain on the Arrabal
+Midnight on the Staircase
+Shadow of the Velvet
+Smoke and Quay
+Last Table at the Bandoneon
+Corner of the Barrio
+Knife and Mirror
+South Side Arrabal
+Rain on the Barrio
+Shadow of the Mirror
+Last Table at the Quay
+Knife and Bandoneon
+Smoke and Velvet
+South Side Staircase
+Corner of the Arrabal
+Midnight on the Barrio
+Shadow of the Staircase
+Rain on the Velvet
+Knife and Quay
+Smoke and Bandoneon
+Corner of the Mirror
+Last Table at the Barrio
+Midnight on the Arrabal
+South Side Bandoneon
+Corner of the Quay
+Chestnut Java
+Paris Musette
+Metro Rendezvous
+Blue Awning Valse
+Canal Musette
+Rooftop Java
+Sunday on the Marne Valse
+Zinc Bar Rendezvous
+Little Cafe Java
+Lamplight Musette
+Carousel Rendezvous
+Rooftop Valse
+Chestnut Rendezvous
+Sunday on the Marne Musette
+Carousel Valse
+Metro Java
+Zinc Bar Musette
+Canal Rendezvous
+Little Cafe Valse
+Blue Awning Java
+Lamplight Valse
+Paris Rendezvous
+Sunday on the Marne Java
+Rooftop Musette
+Chestnut Musette
+Borrowed Hat Bulgar
+Old Street Joke
+Baker's Dance
+Uncle Max's Blessing
+Tailor's Freylekhs
+Candle Joke
+Wedding Dance
+Rooftop Bulgar
+Broken Clock Freylekhs
+Seventh Glass Blessing
+Old Street Freylekhs
+Borrowed Hat Blessing
+Baker's Joke
+Broken Clock Bulgar
+Candle Dance
+Wedding Joke
+Rooftop Blessing
+Seventh Glass Dance
+Uncle Max's Bulgar
+Baker's Freylekhs
+Tailor's Blessing
+Uncle Max's Joke
+Borrowed Hat Dance
+Seventh Glass Bulgar
+Wedding Freylekhs
+Crooked Ring Dance
+Fast Horse Seven
+Market Day Horo
+Black Sea Ring Dance
+Seven Bridges Dance in Seven
+Copper Horo
+Mountain Dance in Seven
+Plum Horo
+Fast Horse Ring Dance
+Crooked Horo
+Plum Dance in Seven
+Seven Bridges Ring Dance
+Copper Dance in Seven
+Market Day Ring Dance
+Mountain Horo
+Black Sea Seven
+Fast Horse Horo
+Gold Tooth Procession
+Brass Kettle Cocek
+Full Moon Party
+Long Table Procession
+Paprika Party
+Dusty Cocek
+Full Moon Procession
+Gold Tooth Cocek
+Screen Door Special
+Crawfish Two-Step
+Cypress Breakdown
+Swamp Two-Step
+Catfish Breakdown
+Porch Special
+Bayou Two-Step
+Swamp Breakdown
+Cypress Special
+Screen Door Two-Step
+Porch Breakdown
+Bayou Special
+Crawfish Breakdown
+Catfish Two-Step
+Swamp Special
+Sugar Cane Waltz
+Lonesome Sorrow
+Moss Evening Waltz
+High Water Sorrow
+Lonesome Evening Waltz
+Sugar Cane Sorrow
+High Water Waltz
+Moss Sorrow
+Moss Waltz
+Lonesome Waltz
+Sunday Plaza Rose
+Cactus Polka
+Rio Parade
+Boots and Serenade
+Border Ranchera
+Silver Spur Parade
+Two Trucks and a Rose
+Desert Polka
+White Hat Serenade
+Sunday Plaza Ranchera
+Desert Parade
+Border Polka
+Silver Spur Rose
+Cactus Ranchera
+Two Trucks and a Serenade
+Rio Rose
+Boots and Ranchera
+White Hat Polka
+Sunday Plaza Serenade
+Border Parade
+Desert Serenade
+Cactus Parade
+Silver Spur Polka
+White Hat Rose
+Rio Ranchera
+Salt Reel in Nine
+Gull Jig
+Herring Slip Jig
+Anchor Reel in Nine
+North Wind Jig
+Gull Reel in Nine
+Herring Jig
+North Wind Reel in Nine
+Anchor Slip Jig
+Herring Reel in Nine
+Salt Jig
+Gull Slip Jig
+North Wind Slip Jig
+Tar and Shanty
+Lighthouse Hornpipe
+Seven Weeks Tide
+Capstan Rope
+Whaler's Hornpipe
+Homeward Shanty
+Lighthouse Rope
+Tar and Tide
+Seven Weeks Shanty
+Capstan Hornpipe
+Whaler's Tide
+Homeward Rope
+Empty Glass Shuffle
+Muddy Boot Boogie
+Broken Window Blues
+Tin Roof Moan
+Crossroad Shuffle
+Freight Yard Boogie
+Second Shift Moan
+Red Clay Blues
+Late Rent Boogie
+Back Porch Shuffle
+Empty Glass Moan
+Freight Yard Blues
+Muddy Boot Shuffle
+Broken Window Boogie
+Crossroad Moan
+Late Rent Blues
+Tin Roof Shuffle
+Back Porch Moan
+Second Shift Boogie
+Empty Glass Blues
+Red Clay Shuffle
+Freight Yard Moan
+Crossroad Boogie
+Muddy Boot Blues
+Broken Window Moan
+Dusty Road Ride
+Prairie Ramble
+Open Gate Lullaby
+Old Fence Goodnight
+Coal Train Song
+Wild Horse Ramble
+Wheat Field Lullaby
+Campfire Goodnight
+Morning Mule Song
+Coal Train Ride
+Prairie Goodnight
+Dusty Road Ramble
+Wild Horse Lullaby
+Open Gate Song
+Wheat Field Ride
+Campfire Ramble
+Morning Mule Goodnight
+Old Fence Lullaby
+Campfire Song
+Open Gate Ride
+Coal Train Goodnight
+Old Fence Ramble
+Wheat Field Song
+Prairie Lullaby
+Wild Horse Ride
+Taxi Swing
+Corner Booth Bounce
+Elevator Ballad
+Second Set Stroll
+Olive Bounce
+Velvet Rope Swing
+Slow Smile Ballad
+Raindrop Stroll
+Half Past Two Swing
+Blue Lamp Ballad
+Velvet Rope Bounce
+Taxi Stroll
+Half Past Two Bounce
+Corner Booth Swing
+Blue Lamp Stroll
+Olive Ballad
+Elevator Swing
+Second Set Bounce
+Slow Smile Stroll
+Raindrop Ballad
+Taxi Ballad
+Corner Booth Stroll
+Olive Swing
+Raindrop Bounce
+Velvet Rope Ballad
+Basement Groove
+Poolside Shuffle
+Loft Squeeze
+Warehouse Keys
+After Hours Loop
+Rooftop Shuffle
+Neon Loop
+Sunrise Squeeze
+Terrace Keys
+Loft Groove
+Poolside Loop
+Warehouse Groove
+Neon Shuffle
+After Hours Squeeze
+Sunrise Keys
+Basement Loop
+Rooftop Groove
+Terrace Squeeze
+Basement Shuffle
+Loft Keys
+Poolside Groove
+Warehouse Shuffle
+Sunrise Loop
+Neon Squeeze
+After Hours Keys
+Satellite Arrival
+Skyline Lift
+First Light Anthem
+Tidal Ascent
+Aurora Signal
+Comet Anthem
+Horizon Lift
+Glacier Arrival
+Open Air Signal
+Satellite Ascent
+Aurora Lift
+Skyline Arrival
+Comet Ascent
+Horizon Anthem
+Tidal Signal
+First Light Arrival
+Open Air Lift
+Glacier Ascent
+Satellite Signal
+Skyline Anthem
+Horizon Arrival
+Tidal Lift
+Comet Signal
+Aurora Anthem
+Open Air Ascent
+Midnight Oil Half-Time
+Tunnel Drift
+Cold Chrome Roller
+Concrete Motion
+Undertow Line
+Fog Lamp Motion
+Pressure Roller
+Orbit Half-Time
+Liquid Line
+Pressure Drift
+Midnight Oil Roller
+Undertow Half-Time
+Concrete Line
+Fog Lamp Drift
+Orbit Motion
+Cold Chrome Half-Time
+Tunnel Roller
+Liquid Drift
+Orbit Line
+Tunnel Motion
+Concrete Half-Time
+Midnight Oil Drift
+Fog Lamp Line
+Pressure Motion
+Undertow Roller
+Sound System Break
+Panther Stepper
+Rewind Pressure
+Monsoon Version
+Night Bus Dub
+Pirate Radio Break
+Vine Stepper
+Tower Block Version
+Pirate Radio Pressure
+Rewind Dub
+Panther Version
+Monsoon Break
+Vine Pressure
+Tower Block Stepper
+Sound System Dub
+Night Bus Pressure
+Rewind Break
+Pirate Radio Stepper
+Sound System Version
+Panther Dub
+Night Bus Break
+Monsoon Stepper
+Vine Version
+Tower Block Pressure
+Monsoon Dub
+Blanket Loop
+Desk Lamp Sketch
+Window Seat Homework
+Library Notes
+Cold Tea Nap
+Old Sweater Homework
+Cassette Nap
+Rainy Bus Loop
+Sleepy Cat Notes
+Window Seat Sketch
+Library Loop
+Blanket Nap
+Rainy Bus Homework
+Old Sweater Notes
+Cold Tea Sketch
+Desk Lamp Nap
+Cassette Loop
+Sleepy Cat Homework
+Blanket Notes
+Old Sweater Sketch
+Library Homework
+Window Seat Nap
+Cold Tea Loop
+Rainy Bus Notes
+Cassette Sketch
+Subway Cypher
+Gold Chain Sample
+Chalk Line Bounce
+Corner Store Flip
+Block Story
+Vinyl Sample
+Boom Box Cypher
+Low Rider Flip
+Gold Chain Bounce
+Subway Story
+Block Cypher
+Vinyl Flip
+Boom Box Story
+Chalk Line Sample
+Corner Store Bounce
+Low Rider Cypher
+Gold Chain Flip
+Block Bounce
+Chalk Line Story
+Low Rider Sample
+Subway Bounce
+Vinyl Cypher
+Boom Box Flip
+Corner Store Sample
+Vinyl Story
+Harvest Journey
+Paper Boat Memory
+Long Goodbye Theme
+Quiet House Scene
+Distant City Titles
+Slow River Scene
+Winter Orchard Theme
+Last Reel Journey
+Empty Station Memory
+Last Reel Titles
+Distant City Journey
+Harvest Memory
+Long Goodbye Scene
+Slow River Titles
+Paper Boat Theme
+Empty Station Journey
+Quiet House Titles
+Winter Orchard Scene
+Distant City Theme
+Slow River Memory
+Paper Boat Journey
+Harvest Scene
+Long Goodbye Titles
+Quiet House Memory
+Last Reel Theme
+Glass Stillness
+Pale Moon Layers
+Slow Tide Breath
+Drifting Hours
+Moss Light
+Deep Field Stillness
+Mirror Lake Layers
+Still Air Breath
+Northern Haze Hours
+Drifting Light
+Slow Tide Hours
+Northern Haze Layers
+Still Air Stillness
+Pale Moon Breath
+Glass Light
+Mirror Lake Stillness
+Deep Field Breath
+Moss Layers
+Pale Moon Hours
+Still Air Light
+Drifting Breath
+Moss Stillness
+Glass Hours
+Deep Field Layers
+Northern Haze Light
+Clockwork Intermezzo
+Candlelit Minuet
+Palace Etude
+Little Serenade
+Marble Menuetto
+Music Box Intermezzo
+Garden Serenade
+Autumnal Minuet
+Courtly Etude
+Clockwork Menuetto
+Little Minuet
+Autumnal Intermezzo
+Music Box Serenade
+Garden Menuetto
+Candlelit Etude
+Marble Minuet
+Palace Serenade
+Courtly Intermezzo
+Music Box Etude
+Little Menuetto
+Clockwork Serenade
+Marble Intermezzo
+Garden Minuet
+Candlelit Menuetto
+Autumnal Etude

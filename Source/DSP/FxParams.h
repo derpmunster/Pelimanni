@@ -39,8 +39,9 @@ enum FxParam
     C3Thr, C3Ratio, C3Att, C3Rel, C3Up, C3Gain,
     EOn, ELoCut, ELoF, ELoG, E1F, E1G, E1Q, E2F, E2G, E2Q, EHiF, EHiG, EHiCut,
 
-    // Added in 0.4.0 (Pelimanni' own, see FxExtras.h). New entries only ever go at the end: the
-    // plug-in adds them after every other parameter, because hosts know parameters by position.
+    // Added in 0.4.0 (Pelimanni' own, see FxExtras.h). New entries only ever go at the end,
+    // and the plug-in has to add them after every other parameter (createParameterLayout), because hosts know
+    // parameters by position: the loop that adds these stands in the middle and must not grow.
     DistGain, ChNoise, ChGate,
     E1On, E2On,                       // the EQ's bells can be removed ...
     E3On, E3F, E3G, E3Q,              // ... and four more added: On, frequency, gain, width
