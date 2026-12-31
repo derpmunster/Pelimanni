@@ -67,7 +67,7 @@ Every note has a `NoteKey`. FL's begin at 0x10000000 and the Tunebook's at 0x400
 ## Saved state
 
 - APVTS XML with the properties `fxOrder`, `cutoffHome`, `presetName`, `version` and `keyboard`. FL wraps it in a header: magic `PLMI`, 1, size.
-- `cutoffHome` is where the preset has Cutoff ([D18](DECISIONS.md)). It is a property, not a parameter. Where it is missing or 0, a project takes its stored Cutoff (`setStateInformation`), and a preset the Cutoff it stores. **A preset that stores no Cutoff gets 0,** which the engine reads as "wherever Cutoff is now": a fault, see [STATUS](STATUS.md).
+- `cutoffHome` is where the preset has Cutoff ([D18](DECISIONS.md)). It is a property, not a parameter. Where it is missing or 0, a project takes its stored Cutoff (`setStateInformation`), and a preset the Cutoff it stores, or its default.
 - User files are in `Documents/Pelimanni/`: `Presets/*.preset`, `Packs/*.jbank`, `Favorites.txt`, `Recent.txt`, `Play on click.txt`, `Look.txt`, `Controllers.txt`.
 
 ## Generated files

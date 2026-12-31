@@ -25,7 +25,7 @@ The Mac version is built and tested automatically, but nobody has tried it by ha
 - **The Tunebook:** 608 tunes in twenty-four styles, from humppa, jenkka and Finnish tango to blues, house and film. Melody, chords and bass can be switched off one by one. Save or drag them as MIDI, or send them to the piano roll of FL Studio.
 - **Harmonicas that bend** as their reeds do, with hands around them and a small tube amplifier.
 - **Synth blends:** the synth breathes with the bellows, sounds out of the case, or goes on where the reeds leave off.
-- **Every note for itself:** pitch, pressure, slide, pan and volume per note, in FL Studio and in every MPE host. The color of a note says how it is played.
+- **Every note for itself:** pitch, pan, volume, Mod X and Mod Y per note in FL Studio's native version; pitch, pressure and slide in every MPE host. The color of a note says how it is played.
 - **Slides that suit the instrument:** draw one slide, and a harp bends its reed while an accordion runs over the keys. Or have it exactly as drawn.
 - **Seven effects** in any order, and a filter with five types for reeds and synth alike.
 - **Three looks:** a tanssilava, a Finnish dance pavilion by a lake, and a plain Dark and a plain Light one.

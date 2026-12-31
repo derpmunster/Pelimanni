@@ -18,7 +18,7 @@
 - **Electronic accordions**, as they were built from the 1960s on.
 - **Synth blends:** a synth on the same bellows, sounding out of the same case.
 - **Three looks:** a tanssilava, a Finnish dance pavilion by a lake, and a plain Dark and a plain Light one.
-- **Every note for itself:** pitch, pressure, slide, pan and volume per note, in FL Studio and in every MPE host.
+- **Every note for itself:** pitch, pan, volume, Mod X and Mod Y per note in FL Studio's native version; pitch, pressure and slide in every MPE host.
 - **Slides that suit the instrument:** draw one slide, and a harp bends its reed while an accordion runs over the keys. Or have it exactly as drawn.
 
 ## Formats

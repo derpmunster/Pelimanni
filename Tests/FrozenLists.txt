@@ -563,6 +563,10 @@ Off
 Filter Env
 Volume Env
 Mod Env
+-
+-
+-
+-
 
 [kind toneEnvAmt]
 knob
@@ -1199,12 +1203,20 @@ Free
 Real
 Natural
 -
+-
+-
+-
+-
 
 [choice reedWay]
 Turning
 Opening
 Closing
 Endless
+-
+-
+-
+-
 
 [choice reedShake]
 1/8
@@ -1301,6 +1313,11 @@ knob
 Everything
 Synth
 Reeds
+-
+-
+-
+-
+-
 
 [choice lfo1Shape]
 Sine
@@ -1310,6 +1327,15 @@ Saw Down
 Square
 S&H
 Smooth Rnd
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind lfo1Rate]
 knob
@@ -1332,6 +1358,16 @@ switch
 1/2 T
 1/4 T
 1/8 T
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice lfo2Shape]
 Sine
@@ -1341,6 +1377,15 @@ Saw Down
 Square
 S&H
 Smooth Rnd
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind lfo2Rate]
 knob
@@ -1363,6 +1408,16 @@ switch
 1/2 T
 1/4 T
 1/8 T
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind modEnvA]
 knob
@@ -1390,6 +1445,25 @@ Random
 Filter Env
 Amp Env
 Reeds' Loudness
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice mod1Dst]
 None
@@ -1407,6 +1481,23 @@ Synth Level
 Reeds Level
 Hands
 Bellows
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind mod1Amt]
 knob
@@ -1425,6 +1516,25 @@ Random
 Filter Env
 Amp Env
 Reeds' Loudness
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice mod2Dst]
 None
@@ -1442,6 +1552,23 @@ Synth Level
 Reeds Level
 Hands
 Bellows
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind mod2Amt]
 knob
@@ -1460,6 +1587,25 @@ Random
 Filter Env
 Amp Env
 Reeds' Loudness
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice mod3Dst]
 None
@@ -1477,6 +1623,23 @@ Synth Level
 Reeds Level
 Hands
 Bellows
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind mod3Amt]
 knob
@@ -1495,6 +1658,25 @@ Random
 Filter Env
 Amp Env
 Reeds' Loudness
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice mod4Dst]
 None
@@ -1512,6 +1694,23 @@ Synth Level
 Reeds Level
 Hands
 Bellows
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind mod4Amt]
 knob
@@ -1530,6 +1729,25 @@ Random
 Filter Env
 Amp Env
 Reeds' Loudness
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice mod5Dst]
 None
@@ -1547,6 +1765,23 @@ Synth Level
 Reeds Level
 Hands
 Bellows
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind mod5Amt]
 knob
@@ -1565,6 +1800,25 @@ Random
 Filter Env
 Amp Env
 Reeds' Loudness
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice mod6Dst]
 None
@@ -1582,6 +1836,23 @@ Synth Level
 Reeds Level
 Hands
 Bellows
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind mod6Amt]
 knob
@@ -1600,6 +1871,25 @@ Random
 Filter Env
 Amp Env
 Reeds' Loudness
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice mod7Dst]
 None
@@ -1617,6 +1907,23 @@ Synth Level
 Reeds Level
 Hands
 Bellows
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind mod7Amt]
 knob
@@ -1635,6 +1942,25 @@ Random
 Filter Env
 Amp Env
 Reeds' Loudness
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice mod8Dst]
 None
@@ -1652,6 +1978,23 @@ Synth Level
 Reeds Level
 Hands
 Bellows
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind mod8Amt]
 knob
@@ -1668,6 +2011,14 @@ switch
 1/16 T
 1/8 D
 1/16 D
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind gateSteps]
 whole numbers 1 to 16
@@ -1745,6 +2096,11 @@ whole numbers 0 to 4095
 Half
 Normal
 Double
+-
+-
+-
+-
+-
 
 [kind bowSwell]
 knob
@@ -1783,6 +2139,21 @@ Mixolydian
 Lydian
 Harmonic minor
 Melodic minor
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind bowSwing]
 whole numbers -1 to 100
@@ -1815,6 +2186,11 @@ whole numbers 1 to 16
 Start
 Middle
 End
+-
+-
+-
+-
+-
 
 [kind bowF1Amt]
 whole numbers 0 to 100
@@ -1829,6 +2205,11 @@ whole numbers 1 to 16
 Start
 Middle
 End
+-
+-
+-
+-
+-
 
 [kind bowF2Amt]
 whole numbers 0 to 100
@@ -1843,6 +2224,11 @@ whole numbers 1 to 16
 Start
 Middle
 End
+-
+-
+-
+-
+-
 
 [kind bowF3Amt]
 whole numbers 0 to 100
@@ -1857,6 +2243,11 @@ whole numbers 1 to 16
 Start
 Middle
 End
+-
+-
+-
+-
+-
 
 [kind bowF4Amt]
 whole numbers 0 to 100
@@ -1898,6 +2289,20 @@ Exciter
 Rectify
 Bias
 Squash
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind fxDistDrive]
 knob
@@ -1934,6 +2339,20 @@ Polyhex
 C-sharp 80
 Space D
 Smoke
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind fxChRate]
 knob
@@ -1954,6 +2373,13 @@ knob
 1/4 D
 1/2
 Free
+-
+-
+-
+-
+-
+-
+-
 
 [kind fxDlFree]
 knob
@@ -1968,6 +2394,11 @@ knob
 Ping-pong
 Stereo
 Mono
+-
+-
+-
+-
+-
 
 [choice fxDlFilter]
 Soft
@@ -1977,6 +2408,15 @@ HP 12
 HP 24
 Band
 Notch
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind fxDlCut]
 knob
@@ -2225,6 +2665,11 @@ knob
 As written
 Off
 Your own
+-
+-
+-
+-
+-
 
 [choice bowL1To]
 Nothing
@@ -2239,6 +2684,26 @@ Granular mix
 Ensemble mix
 Brightness (Mod X)
 Pressure (Mod Y)
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice bowL1Shape]
 Rise
@@ -2247,6 +2712,16 @@ Swell
 Wave
 Step
 Random
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice bowL1Over]
 Each note
@@ -2255,6 +2730,16 @@ Each note
 2 bars
 4 bars
 Whole phrase
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind bowL1Amt]
 knob
@@ -2272,6 +2757,26 @@ Granular mix
 Ensemble mix
 Brightness (Mod X)
 Pressure (Mod Y)
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice bowL2Shape]
 Rise
@@ -2280,6 +2785,16 @@ Swell
 Wave
 Step
 Random
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice bowL2Over]
 Each note
@@ -2288,6 +2803,16 @@ Each note
 2 bars
 4 bars
 Whole phrase
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind bowL2Amt]
 knob
@@ -2305,6 +2830,26 @@ Granular mix
 Ensemble mix
 Brightness (Mod X)
 Pressure (Mod Y)
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice bowL3Shape]
 Rise
@@ -2313,6 +2858,16 @@ Swell
 Wave
 Step
 Random
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice bowL3Over]
 Each note
@@ -2321,6 +2876,16 @@ Each note
 2 bars
 4 bars
 Whole phrase
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind bowL3Amt]
 knob
@@ -2338,6 +2903,26 @@ Granular mix
 Ensemble mix
 Brightness (Mod X)
 Pressure (Mod Y)
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice bowL4Shape]
 Rise
@@ -2346,6 +2931,16 @@ Swell
 Wave
 Step
 Random
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice bowL4Over]
 Each note
@@ -2354,6 +2949,16 @@ Each note
 2 bars
 4 bars
 Whole phrase
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind bowL4Amt]
 knob
@@ -2364,6 +2969,17 @@ Low-pass 12 dB
 Band-pass
 High-pass
 Notch
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [choice hitChord]
 One note
@@ -2372,6 +2988,16 @@ Open fifth
 Minor
 Major
 Cluster
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 [kind hitOneShot]
 switch

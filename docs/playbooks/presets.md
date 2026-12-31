@@ -56,7 +56,7 @@ Change its line, then `--keep`. If its level has to follow: `--last 504 --only "
 
 ## A complete answer or change also covers
 
-- **Cutoff:** a preset of reeds alone stores none, and a low-pass Cutoff then does nothing on it (a known fault, [STATUS](../STATUS.md)). If it is meant to be turned, store one: `co3500`.
+- **Cutoff:** a preset of reeds alone stores none, and its home is then the default, 3500 Hz.
 - Its tune, listened to: test 16 plays none.
 - Soft and hard keys, low and high, one key and a chord; both hands, if it has two; a slide. Load, for a blend with grains and effects.
 - What plays by itself is marked in the Browser from its settings; nothing to write.

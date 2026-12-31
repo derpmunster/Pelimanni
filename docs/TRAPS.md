@@ -30,7 +30,7 @@ What went wrong before, or would, how it shows, and what to do instead. Search i
 
 **T9. The plugin falls silent, or the sound has a gap.** A value that is no number got into a filter or delay. The engine's `recover()` catches it and counts it: `getRecoveryCount()` must be 0 in a healthy run. Look for the way in that lacks a guard. Guards: MIDI test 2, render test 6b.
 
-**T20. Cutoff turned down does nothing.** The preset stores no Cutoff, so its home follows the knob ([STATUS](STATUS.md), Q3). All presets of reeds alone are like that. Reproduce in the engine: `bench` with `cutoff=300` gives the same file as without; with `cutoffHome=3500 cutoff=300` it does not. **Turned up, it does nothing to reeds by design** ([D18](DECISIONS.md)).
+**T20. Cutoff turned down does nothing.** The sound has no home, so its home follows the knob. Mended on 31 December for the 394 presets that store no Cutoff (`loadPresetFromXml`; the MIDI test guards it), so look for another way in that sets no home. Reproduce in the engine: `bench` with `cutoff=300` gives the same file as without; with `cutoffHome=3500 cutoff=300` it does not. **Turned up, it does nothing to reeds by design** ([D18](DECISIONS.md)).
 
 ## FL Studio
 

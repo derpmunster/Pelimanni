@@ -6,20 +6,18 @@ As of 2026-12-31.
 
 - **Nothing is released yet.** `gh api repos/derpmunster/Pelimanni/releases --jq length` says how many releases there are.
 - **Version in the code:** `project (Pelimanni VERSION ...)` in `CMakeLists.txt`.
-- **Work goes on in `main`.** Pull request 1 (`test/frozen-lists`) has the test that guards the frozen order; these docs describe it as merged: `gh api repos/derpmunster/Pelimanni/pulls/1 --jq .merged`.
+- **Work goes on in `main`.** The MIDI test guards the frozen order.
 - **Builds:** packages of green runs are kept for 90 days: `gh api 'repos/derpmunster/Pelimanni/actions/runs?status=success' --jq '.workflow_runs[0].html_url'`.
 
 ## Waits for the owner
 
 | | Question | Recommendation | Blocks |
 | --- | --- | --- | --- |
-| Q1 | Many lists have no spare places and can never grow (Filter Type, modulation and more). May they get some once, as an exception to the freeze? | Yes, before 0.1.0: nothing is released, so only automation made with test builds shifts | New entries there |
 | Q2 | Are the last fixes right by ear: harp slides, the low harmonica, house stabs (`1d9651a`), the left hand (`3a03685`), Wobble Box and Breathing Filter (`cb77e7f`)? May 0.1.0 be released, with a reel or without? | Listen to the newest build | The release |
-| Q3 | Mend the dead Cutoff (first fault below)? | Yes, before 0.1.0: `loadPresetFromXml` takes the default where a preset stores no Cutoff. Loaded sounds stay as they are | Nothing |
 
 ## Before 0.1.0
 
-1. Answers to Q1 to Q3. If Q1 is yes, change the lists first. `write-lists` refuses changed lengths: empty `Tests/FrozenLists.txt`, run it, and look in `git diff` that only the lists you meant have changed. Record it in [DECISIONS](DECISIONS.md).
+1. The answer to Q2. Q1 and Q3 were answered on 2026-12-31: the lists have spare places ([D13](DECISIONS.md)), and Cutoff has a home in every preset.
 2. The reel: there is none, and its scripts still hold Vaskikas' music ([release](playbooks/release.md#the-reel)).
 3. The [release steps](playbooks/release.md).
 
@@ -33,8 +31,7 @@ As of 2026-12-31.
 
 ## Known faults, not fixed
 
-- **Cutoff turned down does nothing on 394 of the 504 presets,** all those of reeds alone. They store none, `loadPresetFromXml` leaves the home at 0, and the engine reads that as "where Cutoff is now", so a low-pass rests. Other filter types work. Tried in the engine only. No test.
-- **Texts promise per-note pan and volume in every MPE host:** `docs/RELEASE_NOTES.md`, `docs/website/page-text.md` and the guide. `MidiExpressionRouter` passes on pitch, pressure and slide only. The guide also says that Cutoff makes reeds brighter to the right; it does not ([D18](DECISIONS.md)).
+- **The guide promises per-note pan and volume in every MPE host** (Expression); only FL Studio's own version has them. It also says that Cutoff makes reeds brighter to the right; it does not ([D18](DECISIONS.md)). Its source is with the owner.
 - Harmless leftovers: `PelimanniProcessor()` looks for "Analog Night Pad", which is not in this bank, and opens on the first preset; `PresetManager::valuesOf` sorts styles and characters by lists of Vaskikas.
 - **After a song is opened again the window names the first preset:** `presetName` is written and never read. The relatives too.
 - "licence" in `installer/mac/Pelimanni.xml` is British; the relatives too.

@@ -12,11 +12,19 @@ Never insert, reorder or remove: projects hold the number of the entry. Never ma
 | Synth Wave (`synthWave`) | 12 | 6 |
 | Shake Rate (`reedShake`) | 12 | 7 |
 | Left Hand (`reedLeft`) | 8 | 5 |
-| Bends (`reedBends`) | 4 | 1 |
+| Bends (`reedBends`), Bellows Way, Tone Envelope, Grains From | 8 | 5, 4, 4, 5 |
+| Filter Type, Chord on a Key (`hitChord`) | 16 | 11, 10 |
+| LFO Shape, LFO Division | 16, 24 | 9, 10 |
+| Matrix Source, Matrix Destination | 32 | 19, 17 |
+| Gate Rate | 16 | 8 |
+| Distortion Type, Chorus Type | 32, 24 | 14, 14 |
+| Delay Time, Delay Filter, Delay Routing | 16, 16, 8 | 7, 9, 5 |
+| Tunebook Speed, Scale, Automation, Flair Position | 8, 24, 8, 8 | 5, 15, 5, 5 |
+| Tunebook lanes: what, Shape, Over | 32, 16, 16 | 20, 10, 10 |
 
-No choice list outside this table has a spare place: Filter Type, Chord on a Key (`hitChord`), Bellows Way, LFO shapes and divisions, matrix sources and destinations, gate rates, distortion and chorus types, delay times, routes and filters, and the Tunebook's speed, key, scale and automation lanes. They can never grow. What is new there needs **a parameter of its own at the end** ([parameters](parameters.md)), off by default.
+The lower ten rows got their places on 2026-12-31, once, as an exception to the freeze (owner, before 0.1.0). Only Tunebook Key has none: its twelve keys are all there. The lengths stand in `createParameterLayout` (`withRoom`), and no list ever gets longer again.
 
-**OPEN (Q1):** whether some of these get spare places once, before 0.1.0, as an exception to the freeze. Recommended, since nothing is released yet; the owner has not answered. Until then do not lengthen any list.
+**A spare place can be reached by automation:** `ParameterReader::read` clamps, so that it plays as the last entry. A new entry raises that limit: by itself where the limit is a `count` or the size of the names, by hand for Tone Envelope, Grains From, Tunebook Speed, Automation and Flair Position, and for effects by `hi` in `kFxParams`.
 
 Two kinds of numbers grow at the end instead: registers of an instrument (the parameter has room for 16; the window shows 5 left ones at most) and tunes ([tunes](tunes.md)).
 

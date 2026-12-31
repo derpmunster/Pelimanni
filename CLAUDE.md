@@ -34,11 +34,11 @@ The owner is GitHub `derpmunster`. Work goes on in `main`. Released, open: [STAT
 
 "No test" means that only you can catch the mistake.
 
-**When a request goes against one of these rules,** the owner's too, change nothing yet. Say what would be lost, offer the nearest way that loses nothing, and go on only after the owner's second yes. (Proposed 2026-12-31; the owner hasn't confirmed it yet.)
+**When a request goes against one of these rules,** the owner's too, change nothing yet. Say what would be lost, offer the nearest way that loses nothing, and go on only after the owner's second yes. (Owner, 2026-12-31.)
 
 1. **The order of parameters is frozen** (owner, 2026-12-31): append at the very end of `createParameterLayout()`, never rename, reorder or remove, nor change a default or range. FL Studio stores automation by position, projects by id. Guard: the MIDI test, with `Tests/FrozenLists.txt`, but not for defaults and ranges.
 2. **Do not just append to the `FxParam` enum:** its loop stands mid-list, as do those of `Fx`, matrix slots and colors. [The safe way](docs/playbooks/effects.md). Guard: the same test.
-3. **Choice lists keep their length.** A new entry takes the first spare place ("-"). A list without one never grows: use a parameter of its own at the end. Hosts store a value as a share of the list. Whether some lists get spare places once, before 0.1.0, is OPEN (Q1). Guard: the same test.
+3. **Choice lists keep their length.** A new entry takes the first spare place ("-"). No list ever grows; where none is left, use a parameter of its own at the end. Hosts store a value as a share of the list. Guard: the same test.
 4. **Tunes and registers keep their number.** Do not append to `PHRASES` in `tools/bowshots_parts.py`, though comments say so: 600 tunes stand behind it ([tunes](docs/playbooks/tunes.md)). Guard: the same test.
 5. **`PelimanniMidiTest write-lists` is for additions only.** Run it before a build with one goes out. Never edit `Tests/FrozenLists.txt` to make the test pass.
 6. **New presets go to the end of `tools/preset_rows_more.txt`, and `tools/make_presets.py` never runs without `--last N` or `--keep`:** without them it levels the whole bank again, approved sounds too. No test; compare `hash_presets`.

@@ -31,7 +31,7 @@ Nothing is released, but builds have been played and sounds approved ([D9](../DE
 
 **A synth wave.** Synth Wave has 6 at 12 places, so automation does not move. Append to `SynthWave` before `count`, and to `kSynthWaveNames`. A wave made of partials needs its row in `recipes`, and the first size of `table` and `recipes` and the loop over them raised from 3; else `at` reads past the end. Any other needs its own branch in `PolyBlepSaw::process`, and `setWave` must not send it to the tables. Then the tool tip in `Source/Plugin/SynthPage.cpp`, and `write-lists`. `ParameterReader::read` clamps the number, `Tests/PresetLoader.h` does not. Render test 1c goes through all waves by itself: as loud as a saw within 1.6 dB.
 
-**A source or destination in the matrix.** Both lists are full: [choice-lists](choice-lists.md), Q1. Then `isGlobalSource` or the voice's `getSourceValues`; `isPerVoiceDest`; `modDestScale`, whose `default` is 0, so a forgotten destination does nothing without an error; the place where it is used; `SRC` and `DST` in `tools/make_presets.py`. A source of one note on a destination for all takes the newest note.
+**A source or destination in the matrix.** Take the first spare place: [choice-lists](choice-lists.md). Then `isGlobalSource` or the voice's `getSourceValues`; `isPerVoiceDest`; `modDestScale`, whose `default` is 0, so a forgotten destination does nothing without an error; the place where it is used; `SRC` and `DST` in `tools/make_presets.py`. A source of one note on a destination for all takes the newest note.
 
 **A value that reaches the sound at once** needs a smoother, or it clicks (`applyTargets` in `PelimanniEngine.h`).
 
