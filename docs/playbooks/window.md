@@ -10,6 +10,12 @@ Read this to change controls, layout, colors or texts. The rules of the look are
 - **The Browser** follows TapparSAW's words and pictures. What plays by itself is read from a preset's settings by `playsOf` in `Source/Plugin/PresetManager.cpp`, never written by hand.
 - The sixteen note colors in `Colours::note` are a likeness of FL Studio's. They are swatches beside a number, never a state.
 
+- **Fonts and pictures** are built in: [build](build.md#cmake). The keyboard, the letters and the app: [input](input.md).
+
+## Another look
+
+Read in the code; nobody has added one. Append to `Look`, `kLookNames` (`Look.txt` keeps the name) and `kPalettes` (27 colors) in `PelimanniLookAndFeel.h`. **The number 3 is written out in three places:** the constructor of `Looks`, the menu of looks in `PluginEditor.cpp` with its texts, and `look` in `tools/bench/window.cpp`. `contrast.py` has the names in a `zip`, so a further row is skipped without a word. `scenic()` asks for the Scene only, so a new look is a plain one.
+
 ## Check
 
 ```sh

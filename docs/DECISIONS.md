@@ -24,6 +24,7 @@ A new decision gets the next number at the end and a line in the index. A replac
 | D16 | Agents make the reel by script, the owner approves it | Holds |
 | D17 | The guide's source is a private document of the owner's | Holds |
 | D18 | Cutoff on reeds is a filter for each note, at rest from home upward | Holds; a fault with it is OPEN (Q3) |
+| D19 | Floating point stays strict | Holds |
 
 ### D1. A repository of its own, sharing code by copies
 30 December. Pelimanni began as a copy of Vaskikas `a543392` ([ORIGIN](ORIGIN.md)) with an identity of its own, so that both can be installed side by side. Brass, woodwinds, organ, the orchestra of the hits, the XY pad and all presets were taken out (`d7da534`).
@@ -102,3 +103,7 @@ Status: holds.
 
 Taken from Vaskikas: home, the types, and where a filter stands (`filterStandsAt`). **Not taken:** Vaskikas' filter, a figure for each overtone, which also brightens above home. Its class `OvertoneFilter` is still in `ToneFilter.h` and nothing uses it; comments that say reeds go through it are wrong. Why it was left is written nowhere. Inferred: reeds play finished waves (`ReedWaves`), with no overtones left to weigh one by one.
 Status: holds. **OPEN (Q3):** most presets have no home ([STATUS](STATUS.md)).
+
+### D19. Floating point stays strict
+Never written down before 31 December; the code depended on it all along. Rejected: `-ffast-math` and its like, for speed. Tried on that day: the safety net no longer sees a value that is no number (render test 6b fails), and the hashes of six presets of six changed, so that no later change could be proven silent.
+Status: holds.

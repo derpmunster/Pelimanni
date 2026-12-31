@@ -10,6 +10,8 @@ What went wrong before, or would, how it shows, and what to do instead. Search i
 
 **T3. A preset ignores a setting.** Its id is misspelled, and the plugin passes over ids it does not know. "Wobble Box" and "Breathing Filter" had `lfoSync1` for `lfo1Sync` and ran free at 0.2 Hz (mended in `cb77e7f`). `checked` in `tools/make_presets.py` catches that now for LFOs, but it ignores digits in the names of the matrix, gate steps and colors: `modSrc1` for `mod1Src` still passes.
 
+**T21. After an effect was added, songs have lost their own order of the effects.** The saved order has a digit for each effect; an old one looks damaged and gives way to the default ([effects](playbooks/effects.md#add-a-whole-effect), step 3).
+
 **T4. A new parameter works in the plugin but not in render tests, bench or preset leveling.** It is missing in `Tests/PresetLoader.h:parametersFromValues`. Nothing reports it.
 
 ## Sound
@@ -49,6 +51,10 @@ What went wrong before, or would, how it shows, and what to do instead. Search i
 **T16. The About page names an older commit.** It is taken when CMake configures. Configure again (seen in `CMakeLists.txt`). "local" means that git was not found.
 
 **T17. All presets have moved a little in level.** `tools/make_presets.py` ran without `--last N` or `--keep`. Take back `Presets/Factory.jbank` and `tools/preset_trims.json`.
+
+**T22. A renamed preset is too loud, or `make_presets.py` stops with a KeyError.** Levels go by name ([presets](playbooks/presets.md#change-one-that-exists)).
+
+**T23. Every hash differs, or render test 6b fails, and no sound was touched.** Another compiler, machine or flag: relaxed floating point does both ([D19](DECISIONS.md)).
 
 **T18. A tag starts no workflow.** Its commit has `[skip ci]` in the message (inferred from GitHub's rule). Tag a commit without it.
 

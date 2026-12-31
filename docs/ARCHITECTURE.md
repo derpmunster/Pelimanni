@@ -86,10 +86,12 @@ Change the source and run the generator. Never edit the result.
 
 ## Shared code
 
-Compared on 2026-12-31, product names aside, with Vaskikas `d136171` and Jousimies `aae77e0`. Compare again before you rely on it.
+Compared on 2026-12-31 at `3a03685`, product names aside, with Vaskikas `d136171` and Jousimies `f12cd19`. Compare again before you rely on it.
 
-- **The same in both:** `AnalogDrift`, `Ensemble`, `Envelope`, `Granular`, `Hits`, `LadderFilter`, `MasterBus`, `TranceGate` (all `Source/DSP`), `ControllerMap`, `FxPage.h`, `StandaloneApp`, `Tests/DenormalsOff.h`, `tools/release.sh`.
-- **The same in Vaskikas too:** `Chamber`, `Four`, `FxExtras`, `FxSuite`, `StagePlaces`, `MidiExpressionRouter`, `FxPage`, `KeyboardView`, `tools/port_fx.py`, the build workflow.
-- **A few lines apart from Vaskikas:** `PerNoteVoice`, `ToneFilter`, `DspUtils`, `FxParams`, `PluginProcessor`, `PresetManager`, `Widgets`, `Pelimanni_FL.cpp`.
+- **The same in all three:** `AnalogDrift`, `Ensemble`, `Envelope`, `Granular`, `Hits`, `LadderFilter`, `MasterBus`, `TranceGate` (all `Source/DSP`), `ControllerMap`, `FxPage.h`, `StandaloneApp`, `Tests/DenormalsOff.h`, `cmake/FetchFLSDK.cmake`, `tools/release.sh`, `load.cpp`, `diff_presets.cpp`, `build_window.py`.
+- **The same in Vaskikas too:** `Chamber`, `Four`, `FxExtras`, `FxSuite`, `StagePlaces`, `MidiExpressionRouter`, `FxPage`, `KeyboardView`, `tools/port_fx.py`, the build workflow; `FxParams`, but for a comment.
+- **A few lines apart from Vaskikas:** `PerNoteVoice`, `ToneFilter`, `DspUtils`, `BowshotsMidi`, `PluginProcessor`, `PresetManager`, `Widgets`, `Pelimanni_FL.cpp`.
 - **Different on purpose:** the engine, reeds against winds, parameters, look, tunes and preset tools.
 - **Only here:** `Tests/FrozenLists.h` and its list, the Play page, `keepsToSong` (a tried tune follows a moved tempo), the build number in About.
+
+Which fix is where: [carry-over](playbooks/carry-over.md#who-has-what).

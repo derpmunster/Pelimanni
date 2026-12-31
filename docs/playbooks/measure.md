@@ -33,7 +33,8 @@ build/bench Presets/Factory.jbank cpu "Piano Accordion" /tmp/x.wav     # held no
 ```
 
 - `NOTES` sets how many (8). The mode switches denormals off, as the plugin does, and runs **once**: repeat it, old and new in turn, one thread, and take the least of each. A busy machine reads half as much again.
-- The whole bank: `tools/bench/load.cpp`, about twenty minutes (its header).
+- The whole bank: `tools/bench/load.cpp`, about twenty minutes. Its column `silent` is what an instance costs without a note, and a song pays that for each instance: 0.7 to 1.2 % in six presets on 2026-12-31. Eight held keys took 9 to 12 % by `cpu`, on a busy machine.
+- These `g++` lines do not read `CMakeLists.txt`: a compiler flag set there is neither measured nor hashed ([build](build.md#compiler-flags)).
 - Render test 15 fails above 20 % of a core with everything on, after three tries (7 has a limit of 15 %, 19 of 5 % for a silent instance). It failed once on GitHub's Mac at 22 to 24 % with a commit that read 12.5 % in another run. Run the job again and compare the figure before you look for a cause.
 
 ## One sound

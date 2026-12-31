@@ -41,6 +41,12 @@ What the flags do:
 
 Change its line, then `--keep`. If its level has to follow: `--last 504 --only "Its Name"`, the first number being the size of the bank (`--keep` prints it). It is leveled by the target for all, -19 dB.
 
+**A new name** moves neither its place nor its opening tune, but:
+
+- **Rename its key in `tools/preset_trims.json` too.** Levels are kept by name. With `--keep` a renamed preset gets 0 instead, without a word ("First Set": 4.5 dB too loud); `--last` stops with a KeyError (both tried).
+- `git grep -n "Old Name"`: tunes written for it, tests, `docs/website/page-text.md`, the guide.
+- Stars and Recent go by `Factory/<name>`, and nothing looks for old names. Before 0.1.0 only testers lose them. **After it, a rename, a new place or a removal needs the owner's second yes** ([CLAUDE.md](../../CLAUDE.md#rules-that-must-hold)): a removal or a new place also moves program numbers in VST3 and Audio Unit hosts. Songs keep their sound, since they store values. Offer a new description, or a new preset at the end.
+
 ## What the tools do on their own
 
 - **The opening tune.** `preset_rows.py` deals out each style's tunes in turn, by the order of presets in the bank. To give a new preset a tune of your choice, add a letter to `LETTERS` in `preset_rows.py`, such as `tn="bowPhrase"`, and write `tn100` in its line (tried on 2026-12-31).
