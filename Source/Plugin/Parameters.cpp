@@ -128,6 +128,14 @@ namespace
 
 juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
 {
+    // Every list has places left for more, "-": a host keeps a choice as a share of the whole list, so its length is for good
+    const auto withRoom = [] (juce::StringArray names, int places)
+    {
+        jassert (names.size() < places);
+        while (names.size() < places) names.add ("-");
+        return names;
+    };
+
     using namespace ParamIDs;
     std::vector<std::unique_ptr<juce::RangedAudioParameter>> p;
 
@@ -213,7 +221,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         addFloat (toneMorph,    "Tone Morph",     Range (0.0f, 1.0f),  0.0f, percent());
         addFloat (toneLfoRate,  "Tone LFO Rate",  Range (0.05f, 0.2f), 0.1f, withLabel ("Hz", 3));
         addFloat (toneLfoDepth, "Tone LFO Depth", Range (0.0f, 1.0f),  0.0f, percent());
-        choice (toneEnvSrc, "Tone Envelope", juce::StringArray { "Off", "Filter Env", "Volume Env", "Mod Env" }, 0);
+        choice (toneEnvSrc, "Tone Envelope", withRoom ({ "Off", "Filter Env", "Volume Env", "Mod Env" }, 8), 0);
         addFloat (toneEnvAmt,   "Tone Envelope Amount", Range (-1.0f, 1.0f), 0.5f, percent());
 
         const auto lanes = listed ((int) dsp::ReedLane::count, dsp::kReedLaneSlots, [] (int i) { return dsp::kReedLaneNames[i]; });
@@ -239,8 +247,8 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         addFloat (reedEndsThin, "Note Ends Low Cut", whole, reed.endsThin, percent());
         addFloat (reedRoom,     "Room",            whole, reed.room,     named ({ { 0.02f, "Dry" }, { 0.35f, "Close" }, { 0.7f, "In the hall" }, { 1.0f, "Far" } }));
         addFloat (reedChamber,  "Case Ring",       whole, reed.chamber,  percent());
-        choice (reedBends, "Bends", juce::StringArray { "Free", "Real", "Natural", "-" }, 2);
-        choice (reedWay,   "Bellows Way", juce::StringArray { "Turning", "Opening", "Closing", "Endless" }, 0);
+        choice (reedBends, "Bends", withRoom ({ "Free", "Real", "Natural" }, 8), 2);
+        choice (reedWay,   "Bellows Way", withRoom ({ "Turning", "Opening", "Closing", "Endless" }, 8), 0);
         choice (reedShake, "Shake Rate", listed (dsp::kShakes, 12, [] (int i) { return dsp::kShakeNames[i]; }), reed.shakeRate);
         toggle (reedOverlap,  "Slur Overlaps", true);
         toggle (reedEnsemble, "Reeds In Ensemble", false);
@@ -253,7 +261,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         addFloat (hybEdge,      "Case Edge",       whole, hybrid.edge,      percent());
         addFloat (hybStart,     "Start From",      Range (-1.0f, 1.0f),  hybrid.start,     named ({ { -0.05f, "Synth starts" }, { 0.05f, "Both" }, { 1.0f, "Reeds start" } }));
         addFloat (hybStartTime, "Start Time",      Range (0.02f, 3.0f, 0.0f, 0.4f), hybrid.startTime, seconds());
-        choice (granFrom, "Grains From", juce::StringArray { "Everything", "Synth", "Reeds" }, 0);
+        choice (granFrom, "Grains From", withRoom ({ "Everything", "Synth", "Reeds" }, 8), 0);
     }
 
     // ---- Modulation ---------------------------------------------------------------
@@ -262,6 +270,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     for (auto* n : dsp::kLfoSyncNames)   divisions.add (n);
     for (auto* n : dsp::kModSourceNames) sources.add (n);
     for (auto* n : dsp::kModDestNames)   dests.add (n);
+    shapes = withRoom (shapes, 16);  divisions = withRoom (divisions, 24);  sources = withRoom (sources, 32);  dests = withRoom (dests, 32);
 
     for (int i = 0; i < 2; ++i)
     {
@@ -294,6 +303,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     bowScales.add ("As written");
     for (auto* n : dsp::kBowScaleNames)     bowScales.add (n);
     for (auto* n : dsp::kFlairPositions)    flairPositions.add (n);
+    gateDivs = withRoom (gateDivs, 16);  bowRates = withRoom (bowRates, 8);  bowScales = withRoom (bowScales, 24);  flairPositions = withRoom (flairPositions, 8);   // (Key has all twelve)
 
     p.push_back (std::make_unique<juce::AudioParameterBool>   (juce::ParameterID { gateOn, 1 },  "Gate", false));
     p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { gateDiv, 1 }, "Gate Rate", gateDivs, 2));
@@ -370,7 +380,8 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         {
             juce::StringArray names;
             for (int c = 0; c <= (int) info.hi && info.choices[c] != nullptr; ++c) names.add (info.choices[c]);
-            p.push_back (std::make_unique<juce::AudioParameterChoice> (pid, info.name, names, (int) info.def));
+            const int places = i == dsp::fx::DistType ? 32 : i == dsp::fx::ChType ? 24 : i == dsp::fx::DlTime || i == dsp::fx::DlFilter ? 16 : 8;
+            p.push_back (std::make_unique<juce::AudioParameterChoice> (pid, info.name, withRoom (names, places), (int) info.def));
         }
         else
         {
@@ -406,12 +417,13 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
 
     // Bowshots Automation: as the phrase was written (most have none), off, or four lanes of the player's own that move something
     // of the sound along with the phrase. A lane that moves nothing leaves no trace.
-    p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowAuto, 1 }, "Tunebook Automation", juce::StringArray { "As written", "Off", "Your own" }, 0));
+    p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { bowAuto, 1 }, "Tunebook Automation", withRoom ({ "As written", "Off", "Your own" }, 8), 0));
     {
         juce::StringArray targets, shapes, times;
         for (auto* n : dsp::kBowMoveNames)  targets.add (n);
         for (auto* n : dsp::kBowShapeNames) shapes.add (n);
         for (auto* n : dsp::kBowOverNames)  times.add (n);
+        targets = withRoom (targets, 32);  shapes = withRoom (shapes, 16);  times = withRoom (times, 16);
         for (int i = 0; i < dsp::kBowLanes; ++i)
         {
             const juce::String lane = "Tunebook Automation " + juce::String (i + 1);
@@ -426,14 +438,14 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     {
         juce::StringArray kinds;
         for (auto* n : dsp::kFilterTypeNames) kinds.add (n);
-        p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { filterType, 1 }, "Filter Type", kinds, 0));
+        p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { filterType, 1 }, "Filter Type", withRoom (kinds, 16), 0));
     }
 
     // What makes a hit of one key (Hits.h)
     {
         juce::StringArray chords;
         for (auto* n : dsp::kHitChordNames) chords.add (n);
-        p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { hitChord, 1 }, "Chord on a Key", chords, 0));
+        p.push_back (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { hitChord, 1 }, "Chord on a Key", withRoom (chords, 16), 0));
         p.push_back (std::make_unique<juce::AudioParameterBool> (juce::ParameterID { hitOneShot, 1 }, "One Shot", false));
         addFloat (hitTail, "Tail", Range (0.0f, 1.0f), 0.0f, percent());
     }
@@ -638,7 +650,7 @@ void ParameterReader::read (dsp::EngineParameters& out) const noexcept
     L.granularSpread  = granSpread->load();
     L.toneLfoRateHz   = toneLfoRate->load();
     L.toneLfoDepth    = toneLfoDepth->load();
-    L.toneEnvSource   = choice (toneEnvSrc);
+    L.toneEnvSource   = juce::jlimit (0, 3, choice (toneEnvSrc));
     L.toneEnvAmount   = toneEnvAmt->load();
     L.reedsInEnsemble = reedEnsemble->load() > 0.5f;
     L.synthLevel      = synthLevel->load();
@@ -692,7 +704,7 @@ void ParameterReader::read (dsp::EngineParameters& out) const noexcept
         lp.shape   = (dsp::LfoShape) juce::jlimit (0, (int) dsp::LfoShape::count - 1, choice (lfoShape[i]));
         lp.rateHz  = lfoRate[i]->load();
         lp.sync    = lfoSync[i]->load() > 0.5f;
-        lp.syncDiv = choice (lfoDiv[i]);
+        lp.syncDiv = juce::jlimit (0, (int) std::size (dsp::kLfoSyncNames) - 1, choice (lfoDiv[i]));
     }
 
     auto& m = out.modulation;
@@ -712,7 +724,7 @@ void ParameterReader::read (dsp::EngineParameters& out) const noexcept
 
     auto& gt = out.gate;
     gt.on        = gateOn->load() > 0.5f;
-    gt.division  = choice (gateDiv);
+    gt.division  = juce::jlimit (0, (int) std::size (dsp::kGateDivisionNames) - 1, choice (gateDiv));
     gt.steps     = choice (gateSteps);
     gt.depth     = gateDepth->load();
     gt.length    = gateLength->load();
@@ -752,7 +764,8 @@ void ParameterReader::read (dsp::EngineParameters& out) const noexcept
 
     // FX: values in real units; an effect that is switched off gets mix 0 (= bypassed).
     for (size_t i = 0; i < (size_t) dsp::fx::kNumFxParams; ++i)
-        out.fx.v[i] = fxValue[i]->load();
+        out.fx.v[i] = dsp::fx::kFxParams[i].kind == dsp::fx::FxKind::choice ? juce::jmin (dsp::fx::kFxParams[i].hi, fxValue[i]->load())   // (a spare place plays the last entry)
+                                                                            : fxValue[i]->load();
     for (int f = 0; f < dsp::fx::kNumFx; ++f)
         if (dsp::fx::kFxMixParam[f] >= 0 && fxOn[(size_t) f]->load() < 0.5f)
             out.fx.v[(size_t) dsp::fx::kFxMixParam[f]] = 0.0f;
