@@ -34,7 +34,7 @@ The owner is GitHub `derpmunster`. Work goes on in `main`. Released, open: [STAT
 
 "No test" means that only you can catch the mistake.
 
-**When a request goes against one of these rules,** the owner's too, change nothing yet. Say what would be lost and for whom, offer the nearest way that loses nothing, and go on only after the owner's explicit second yes. Then note it in DECISIONS.
+**When a request goes against one of these rules,** the owner's too, change nothing yet. Say what would be lost, offer the nearest way that loses nothing, and go on only after the owner's second yes. (Proposed 2026-12-31; the owner hasn't confirmed it yet.)
 
 1. **The order of parameters is frozen** (owner, 2026-12-31): append at the very end of `createParameterLayout()`, never rename, reorder or remove, nor change a default or range. FL Studio stores automation by position, projects by id. Guard: the MIDI test, with `Tests/FrozenLists.txt`, but not for defaults and ranges.
 2. **Do not just append to the `FxParam` enum:** its loop stands mid-list, as do those of `Fx`, matrix slots and colors. [The safe way](docs/playbooks/effects.md). Guard: the same test.
