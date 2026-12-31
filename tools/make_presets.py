@@ -77,7 +77,7 @@ def checked():
     wrong = []
     for p in BANK:
         for k, x in p["values"].items():
-            if not (k in names or re.sub(r"\d+", "", k) in ("modSrc", "modDst", "modAmt", "gateStep", "reedLane", "lfoRate", "lfoDiv", "lfoSync", "lfoShape") or k[:-1] in ("ampCurve", "fCurve", "modCurve")): wrong.append(f"{p['name']}: no parameter {k}")
+            if not (k in names or re.sub(r"\d+", "", k) in ("modSrc", "modDst", "modAmt", "gateStep", "reedLane") or re.fullmatch(r"lfo[12](Rate|Div|Sync|Shape)", k) or k[:-1] in ("ampCurve", "fCurve", "modCurve")): wrong.append(f"{p['name']}: no parameter {k}")
             lo, hi = ranges.get(k, (-1e9, 1e9))
             if not lo <= x <= hi: wrong.append(f"{p['name']}: {k} = {x} is outside {lo} to {hi}")
     assert not wrong, "\n".join(wrong)

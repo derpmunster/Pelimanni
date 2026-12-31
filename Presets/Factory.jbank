@@ -11109,8 +11109,8 @@
     <Param id="mod1Src" value="1"/>
     <Param id="mod1Dst" value="1"/>
     <Param id="mod1Amt" value="0.45"/>
-    <Param id="lfoSync1" value="1"/>
-    <Param id="lfoDiv1" value="4"/>
+    <Param id="lfo1Sync" value="1"/>
+    <Param id="lfo1Div" value="4"/>
     <Param id="fxDistOn" value="1"/>
     <Param id="fxDistMix" value="0.25"/>
     <Param id="fxDistType" value="6"/>
@@ -12300,8 +12300,8 @@
     <Param id="mod1Src" value="1"/>
     <Param id="mod1Dst" value="1"/>
     <Param id="mod1Amt" value="0.45"/>
-    <Param id="lfoSync1" value="1"/>
-    <Param id="lfoDiv1" value="4"/>
+    <Param id="lfo1Sync" value="1"/>
+    <Param id="lfo1Div" value="4"/>
     <Param id="fxRvOn" value="1"/>
     <Param id="fxRvMix" value="0.09"/>
     <Param id="fxRvSize" value="0.35"/>
@@ -12310,7 +12310,7 @@
     <Param id="bowMelody" value="0"/>
     <Param id="reedWho" value="3"/>
     <Param id="bowPhrase" value="390"/>
-    <Param id="outputGain" value="-9.44"/>
+    <Param id="outputGain" value="-10.22"/>
   </PelimanniPreset>
   <PelimanniPreset name="Grains of Reed" category="Synth Blends" genre="Ambient" character="Moving" version="1"
                    description="The reeds broken into small pieces.">

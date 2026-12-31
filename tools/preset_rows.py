@@ -19,7 +19,7 @@ MACROS = dict(room=room(.16, .55, 1.6), hall=room(.24, .8, 2.8), church=room(.32
               chorus=chorus(.32, 1, .45), phaser=phaser(.35, .16, .6), dirt=dirt(.25, 6, .35), grit=dirt(.35, 3, .45), tape=chorus(.45, 0, .7) | dirt(.3, 4, .3) | dict(fxEHiCut=7500, fxELoCut=70),
               dust=dirt(.22, 11, .3) | dict(fxEHiCut=6500, fxELoCut=60), radio=dict(fxELoCut=320, fxEHiCut=3600, fxE1F=1100, fxE1G=4, fxE1Q=.8) | dirt(.3, 7, .2), ens=dict(reedEnsemble=1, ensMix=.6),
               gateA=gate("9.6.9.76", length=.7), gateB=gate("9669669666966966", div=2, length=.55), gateC=gate("9.79.79.", length=.6), gateD=gate("9..6..9.6.9..7..", length=.6), gateE=gate("9.679.67", length=.55),
-              wobble=mods(("lfo1", "cutoff", .45)) | dict(lfoSync1=1, lfoDiv1=4))
+              wobble=mods(("lfo1", "cutoff", .45)) | dict(lfo1Sync=1, lfo1Div=4))
 PARTS = dict(chords=dict(bowMelody=0), melody=dict(bowChords=0, bowBass=0), bass=dict(bowMelody=0, bowChords=0))
 
 def settings(words, blend):
