@@ -205,6 +205,7 @@ endif()
 if (PELIMANNI_BUILD_PLUGIN AND PELIMANNI_BUILD_TESTS)
     add_executable (PelimanniMidiTest Tests/MidiTest.cpp)
     target_include_directories (PelimanniMidiTest PRIVATE Source $<TARGET_PROPERTY:Pelimanni,INCLUDE_DIRECTORIES>)
+    target_compile_definitions (PelimanniMidiTest PRIVATE PELIMANNI_TEST_DIR="${CMAKE_CURRENT_SOURCE_DIR}/Tests")
     target_link_libraries (PelimanniMidiTest PRIVATE Pelimanni)
 endif()
 
