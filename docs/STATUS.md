@@ -31,7 +31,7 @@ As of 2026-12-31.
 
 ## Known faults, not fixed
 
-- **The guide promises per-note pan and volume in every MPE host** (Expression); only FL Studio's own version has them. It also says that Cutoff makes reeds brighter to the right; it does not ([D18](DECISIONS.md)). Its source is with the owner.
+- **The guide promises per-note pan and volume in every MPE host** (Expression); only FL Studio's own version has them. **Owner, 2027-01-01: correct it with the next version.** Under Expression, write: "In FL Studio's native version, pitch, pan, volume, Mod X and Mod Y belong to the note they are given to. In every MPE host, pitch, pressure and slide do." It also says that Cutoff makes reeds brighter to the right; it does not ([D18](DECISIONS.md)). Its source is with the owner: ask for it.
 - Harmless leftovers: `PelimanniProcessor()` looks for "Analog Night Pad", which is not in this bank, and opens on the first preset; `PresetManager::valuesOf` sorts styles and characters by lists of Vaskikas.
 - **After a song is opened again the window names the first preset:** `presetName` is written and never read. The relatives too.
 - "licence" in `installer/mac/Pelimanni.xml` is British; the relatives too.
