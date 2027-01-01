@@ -17,7 +17,7 @@ Read this to store something new, change how sounds are loaded or saved, or expl
 
 1. Decide whose it is. What is heard belongs to project **and** preset; what the window looks like to the computer; what is wanted for one song to the project (as `keyboard`).
 2. If a host should automate it, it is a parameter ([parameters](parameters.md)). Otherwise a property of `apvts.state`, as `fxOrder`: a name that never changes, set in the constructor, read into an atomic for the audio thread by `valueTreePropertyChanged` and `setStateInformation`, written and read by both preset functions.
-3. **A file without it must sound as before.** Say what its absence means: without `cutoffHome` the stored Cutoff counts. (A preset without either gets 0, and that is a fault: [STATUS](../STATUS.md), Q3.) A value out of range or no number falls back to that.
+3. **A file without it must sound as before.** Say what its absence means: without `cutoffHome` the stored Cutoff counts. (A preset without either gets the default of Cutoff.) A value out of range or no number falls back to that.
 4. `Tests/PresetLoader.h` reads presets by itself: `fxOrderOf` is the pattern. It looks for `cutoffHome` among the parameters, so the property of a preset file is unknown to it; no factory preset has one.
 5. In FL a property change marks the project as changed (`dirty`). Nothing else is needed there.
 

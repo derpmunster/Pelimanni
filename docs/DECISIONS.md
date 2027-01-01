@@ -18,12 +18,12 @@ A new decision gets the next number at the end and a line in the index. A replac
 | D10 | The look is a tanssilava | Holds |
 | D11 | Tunebook for users, Bowshots in code | Holds |
 | D12 | Order free until the first test build | Superseded by D13 |
-| D13 | The order of parameters and lists is frozen | Holds; one exception OPEN (Q1) |
+| D13 | The order of parameters and lists is frozen | Holds; one exception, 31 December |
 | D14 | The site is the home of the plugin | Holds |
 | D15 | US English everywhere a user reads | Holds |
 | D16 | Agents make the reel by script, the owner approves it | Holds |
 | D17 | The guide's source is a private document of the owner's | Holds |
-| D18 | Cutoff on reeds is a filter for each note, at rest from home upward | Holds; a fault with it is OPEN (Q3) |
+| D18 | Cutoff on reeds is a filter for each note, at rest from home upward | Holds |
 | D19 | Floating point stays strict | Holds |
 
 ### D1. A repository of its own, sharing code by copies
@@ -76,7 +76,8 @@ Status: Superseded by D13.
 
 ### D13. The order of parameters and lists is frozen
 31 December. **Owner.** Builds had been played in FL Studio, which stores automation by position and as a share of the list. New parameters and tunes go to the end, new list entries into spare places. `Tests/FrozenLists.txt` holds the order, the MIDI test compares it (`0367fe5`). Supersedes D12.
-Status: holds. **OPEN (Q1):** may lists without spare places get some once, before 0.1.0?
+**Owner,** 31 December, one exception before 0.1.0: every list without spare places got some, once, and `reedBends` more ([table](playbooks/choice-lists.md)). Automation of those lists made with test builds shifts; presets and saved songs keep their numbers.
+Status: holds.
 
 ### D14. The site is the home of the plugin
 29 December. **Owner:** everything made for the plugin names eetusalin.fi and never points to GitHub alone; direct download links are fine; an address in a reel is always the site's.
@@ -102,7 +103,7 @@ Status: holds.
 - It is mixed in and out over 12 ms, so that it does not click.
 
 Taken from Vaskikas: home, the types, and where a filter stands (`filterStandsAt`). **Not taken:** Vaskikas' filter, a figure for each overtone, which also brightens above home. Its class `OvertoneFilter` is still in `ToneFilter.h` and nothing uses it; comments that say reeds go through it are wrong. Why it was left is written nowhere. Inferred: reeds play finished waves (`ReedWaves`), with no overtones left to weigh one by one.
-Status: holds. **OPEN (Q3):** most presets have no home ([STATUS](STATUS.md)).
+Status: holds. Until 31 December 394 presets, which store no Cutoff, had no home, so Cutoff did nothing there; `loadPresetFromXml` now takes the default ([T20](TRAPS.md)).
 
 ### D19. Floating point stays strict
 Never written down before 31 December; the code depended on it all along. Rejected: `-ffast-math` and its like, for speed. Tried on that day: the safety net no longer sees a value that is no number (render test 6b fails), and the hashes of six presets of six changed, so that no later change could be proven silent.

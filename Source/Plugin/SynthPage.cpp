@@ -258,7 +258,7 @@ void SynthPage::timerCallback()
 
     dsp::BowSettings pass;
     pass.phrase = juce::roundToInt (state.getRawParameterValue (ParamIDs::bowPhrase)->load());
-    pass.speed  = juce::roundToInt (state.getRawParameterValue (ParamIDs::bowRate)->load());
+    pass.speed  = juce::jlimit (0, 2, juce::roundToInt (state.getRawParameterValue (ParamIDs::bowRate)->load()));
     const float beats = processor.getBowshotsPosition();
     phrase->setPlayed (beats < 0.0f ? -1.0f : beats / (float) dsp::bowPassBeats (pass));
 }

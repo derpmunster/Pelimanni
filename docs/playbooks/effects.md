@@ -17,7 +17,7 @@ Read this to add an effect knob, a type of effect, or a whole effect, or to take
 
 ## Add an effect type
 
-A type is an entry in a list without spare places, and such a list never grows ([choice-lists](choice-lists.md), Q1): a switch of its own at the end of the parameters can turn it on instead. Only the chorus has hooks that let a type of ours take over within 8 ms, as Smoke does (`chorusType`, `chorusShare`). Any other effect needs one made first, by a replacement in `tools/port_fx.py`.
+A type takes the first spare place of its list, and `hi` in `kFxParams` goes up by one ([choice-lists](choice-lists.md)). Only the chorus has hooks that let a type of ours take over within 8 ms, as Smoke does (`chorusType`, `chorusShare`). Any other effect needs one made first, by a replacement in `tools/port_fx.py`.
 
 ## Add a whole effect
 

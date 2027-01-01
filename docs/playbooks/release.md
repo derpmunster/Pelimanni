@@ -4,7 +4,7 @@ Read this to prepare a version, or to update the guide, the website or the reel.
 
 ## Steps
 
-1. **Settle what is in it:** [STATUS](../STATUS.md), "Before 0.1.0", and `git log`. **Open questions about frozen lists come first (Q1): after the tag it is too late.**
+1. **Settle what is in it:** [STATUS](../STATUS.md), "Before 0.1.0", and `git log`.
 2. **Freeze what was added:** `PelimanniMidiTest write-lists`, commit `Tests/FrozenLists.txt`.
 3. **The version number,** in all of these. `tools/check_docs.py` checks that they agree, but for the guide:
    - `CMakeLists.txt` (names the packages) and `kVersionString` in `Source/Plugin/PluginProcessor.h`;
@@ -42,7 +42,7 @@ A reel alone needs no new build. The approved files go into `Reel/` as `Pelimann
 ## A complete answer or change also covers
 
 - All four packages, the guide inside them, INSTALL for Windows and Mac, and an installer that updates an older version.
-- **Promises against the code.** Per-note pan and volume work in FL Studio's own version only; that version exists on Windows only, Audio Unit on Mac only. [STATUS](../STATUS.md) has the sentences that are wrong today.
+- **Promises against the code.** Per-note pan and volume work in FL Studio's own version only; that version exists on Windows only, Audio Unit on Mac only. [STATUS](../STATUS.md) has what is still wrong in the guide.
 - Every count in README, release notes, guide and website text.
 - What changes in songs made with test builds; sounds the owner has not heard yet, named; what nobody has tried by hand (the Mac version).
 - Fixes the relatives may need. Afterwards: website text, STATUS, version hints.
